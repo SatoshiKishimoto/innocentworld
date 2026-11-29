@@ -4,27 +4,38 @@ const japan = 'Asia/Tokyo';
 const dateKey = new Intl.DateTimeFormat('sv-SE', { timeZone: japan, dateStyle: 'short' });
 const dateLabel = new Intl.DateTimeFormat('ja-JP', { timeZone: japan, dateStyle: 'full' });
 const region = document.querySelector('#region');
-const sign = document.querySelector('#sign');
 const today = document.querySelector('#today');
 const forecast = document.querySelector('#forecast');
 const weatherSource = document.querySelector('#weather-source');
 const newsItems = document.querySelector('#news-items');
 
-const fortunes = [
-  '慣れた道を少し外れて歩くと、新しいお気に入りが見つかりそう。',
-  '返事を急がず、一呼吸おいてから言葉を選んでみて。',
-  '気になっていた小さな用事を一つ済ませると、気分が軽くなりそう。',
-  'お礼を伝えたい人に、短いメッセージを送ってみて。',
-  '予定の間に少し余白を。温かい飲み物でひと息つくとよさそう。',
-  '久しぶりの曲を一曲。耳に残るフレーズが今日の気分に合いそう。',
-  '身の回りで好きな色を探すと、見慣れた風景が少し変わりそう。',
-  '思いついたことを紙に書き出すと、最初の一歩が見えてきそう。',
-  '一人で考えていたことを、信頼できる人に話してみて。',
-  '気になった本を数ページ。ふと目に留まる言葉がありそう。',
-  'いつもより丁寧にあいさつすると、会話が自然に広がりそう。',
-  '空を見上げる時間をつくってみて。季節の変化に気づけそう。'
+const villagers = [
+  { image: 'niko', name: 'ニコ', fortunes: [
+    ['朝のパンを選ぶように、今日は小さな楽しみをひとつ先に決めておこう。', '焼きたてのパン'],
+    ['気の合う人と何かひとつ分け合うと、会話がはずみそう。', '小さなおやつ'],
+    ['時間をかけて準備したことが、そろそろ形になりそう。', '木のトレー']
+  ] },
+  { image: 'mimi', name: 'ミミ', fortunes: [
+    ['気になっていた道をちょっとのぞいてみて。思いがけない発見がありそう。', '歩きやすい靴'],
+    ['楽しそうと思ったことは、まず小さく試してみよう。', '明るい色のハンカチ'],
+    ['思いついたら忘れないうちにメモ。あとで見返すと面白いかも。', '小さなメモ帳']
+  ] },
+  { image: 'luke', name: 'ルーク', fortunes: [
+    ['時計台の鐘が鳴る頃には、先延ばしにしていた用事をひとつ片づけられそう。', '腕時計'],
+    ['予定と予定の間に余白をつくろう。次のことに落ち着いて取りかかれそう。', 'カレンダー'],
+    ['迷ったら、いちばん簡単に始められるところから。', '鉛筆']
+  ] },
+  { image: 'lily', name: 'リリィ', fortunes: [
+    ['図書館で本を選ぶつもりで、ふだん手に取らない一冊を開いてみて。', 'しおり'],
+    ['花壇の手入れをするように、好きなことに少しだけ時間を使ってみよう。', '小さな花'],
+    ['気に入った言葉があったら、誰かと分け合うと話が広がりそう。', '便箋']
+  ] },
+  { image: 'jiiji', name: 'じいじ', fortunes: [
+    ['急がず、いつものやり方を丁寧に。見落としていたことに気づけそう。', '温かいお茶'],
+    ['久しぶりの人に短い便りを。昔の話が今のヒントになるかも。', '古い写真'],
+    ['一日の終わりに、うまくいったことをひとつ思い出してみよう。', 'お気に入りの湯のみ']
+  ] }
 ];
-const colors = ['若草色', '水色', '薄紫', '山吹色', '茜色', '生成り', '深緑', '紺色', '桜色', '琥珀色', '銀色', '青緑'];
 const regionCodes = {
   '270000': '270000', '260000': '260010', '280000': '280010',
   '130000': '130010', '230000': '230010', '400000': '400010'
@@ -69,9 +80,15 @@ function remember(key, select) {
 
 function showFortune() {
   const day = Date.parse(today.dateTime) / 86400000;
-  const offset = day + Math.floor(day / 12) + sign.selectedIndex;
-  document.querySelector('#fortune-text').textContent = fortunes[offset % fortunes.length];
-  document.querySelector('#fortune-color').textContent = 'ラッキーカラー　' + colors[(offset + Math.floor(day / 3)) % colors.length];
+  const villager = villagers[day % villagers.length];
+  const [message, item] = villager.fortunes[Math.floor(day / villagers.length) % villager.fortunes.length];
+  const portrait = document.querySelector('#fortune-image');
+  portrait.src = 'characters2/' + villager.image + '.png';
+  portrait.hidden = false;
+  document.querySelector('#fortune-label').textContent = '今日のラッキーキャラクター';
+  document.querySelector('#fortune-name').textContent = villager.name;
+  document.querySelector('#fortune-text').textContent = message;
+  document.querySelector('#fortune-luck').textContent = 'ラッキーアイテム　' + item;
 }
 
 let pendingWeather;
@@ -177,9 +194,7 @@ function refresh() {
 }
 
 remember('region', region);
-remember('sign', sign);
 region.addEventListener('change', showWeather);
-sign.addEventListener('change', showFortune);
 document.addEventListener('visibilitychange', () => {
   if (!document.hidden) refresh();
 });
