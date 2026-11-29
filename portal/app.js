@@ -91,6 +91,93 @@ function showFortune() {
   document.querySelector('#fortune-luck').textContent = 'ラッキーアイテム　' + item;
 }
 
+const quizQuestions = [
+  ['休みの日、いちばん楽しみなのは？', ['好きな料理やお菓子を作る', '初めての場所へ出かける', '机や道具を整える', '本を読むか植物の世話をする', '気の合う人とお茶を飲む']],
+  ['友だちが困っていたら、どうする？', ['温かい食べ物を持っていく', '気分転換に誘う', '何から手をつけるか一緒に考える', '静かに話を聞く', '落ち着くまでそばにいる']],
+  ['村のお祭りで、やってみたい係は？', ['みんなが食べるものを作る', '新しい遊びを考える', '当日の進行を担当する', '花や飾りで会場を彩る', '来た人を入口で迎える']],
+  ['初めてのことを始めるときは？', ['誰かと一緒にやる', 'まずやってみる', '段取りを考えてから始める', '本や資料で調べる', '前に似たことをした人に話を聞く']],
+  ['どんなときに「いい一日だった」と思う？', ['自分が作ったものを喜んでもらえた', '思いがけない発見があった', 'やりかけのことをやり遂げた', '好きなことにじっくり向き合えた', '大切な人とゆっくり話せた']]
+];
+
+const quizDescriptions = [
+  'あなたは、身近な人が喜ぶことを考え、それを手を動かして形にするタイプ。ニコがパンを焼くように、あなたのちょっとした気遣いが、誰かの一日をあたたかくします。',
+  'あなたは、気になったことに一歩踏み出せるタイプ。ミミのように、好奇心で動いているうちに、まわりの人まで新しいことを試したくなります。',
+  'あなたは、やることを整理して着実に進めるタイプ。時計台のルークのように、段取りが見えにくい場面で、みんなが動きやすくなるよう支えられます。',
+  'あなたは、好きなことをじっくり育て、人の話にも耳を傾けるタイプ。図書館や花壇で過ごすリリィのように、小さな変化や魅力に気づけます。',
+  'あなたは、人が安心して話せる時間をつくるタイプ。村の長老じいじのように、相手のペースを尊重しながら、自分の経験をそっと役立てられます。'
+];
+
+function setupQuiz() {
+  const form = document.querySelector('#quiz-form');
+  const choices = document.querySelector('#quiz-choices');
+  const progress = document.querySelector('#quiz-progress');
+  const back = document.querySelector('#quiz-back');
+  const next = document.querySelector('#quiz-next');
+  const result = document.querySelector('#quiz-result');
+  const answers = [];
+  let step = 0;
+
+  function showQuestion(moveFocus = true) {
+    const [question, options] = quizQuestions[step];
+    progress.textContent = (step + 1) + ' / ' + quizQuestions.length;
+    const title = element('legend', question);
+    title.tabIndex = -1;
+    choices.replaceChildren(title);
+    options.forEach((_, position) => {
+      const index = (position + step * 2) % options.length;
+      const label = element('label', '', 'quiz-option');
+      const radio = document.createElement('input');
+      radio.type = 'radio';
+      radio.name = 'quiz-choice';
+      radio.value = index;
+      radio.required = true;
+      radio.checked = answers[step] === index;
+      radio.addEventListener('change', () => { answers[step] = index; });
+      label.append(radio, element('span', options[index]));
+      choices.append(label);
+    });
+    next.textContent = step + 1 === quizQuestions.length ? '診断結果を見る' : '次の質問';
+    back.hidden = step === 0;
+    if (moveFocus) title.focus();
+  }
+
+  function showResult() {
+    const scores = villagers.map((_, index) => answers.filter(answer => answer === index).length);
+    const highest = Math.max(...scores);
+    const winner = [...answers].reverse().find(index => scores[index] === highest);
+    const villager = villagers[winner];
+    document.querySelector('#quiz-image').src = 'characters2/' + villager.image + '.png';
+    const heading = document.querySelector('#quiz-character');
+    heading.textContent = villager.name;
+    document.querySelector('#quiz-description').textContent = quizDescriptions[winner];
+    form.hidden = true;
+    result.hidden = false;
+    heading.focus();
+  }
+
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    if (step + 1 === quizQuestions.length) {
+      showResult();
+      return;
+    }
+    step++;
+    showQuestion();
+  });
+  back.addEventListener('click', () => {
+    step--;
+    showQuestion();
+  });
+  document.querySelector('#quiz-restart').addEventListener('click', () => {
+    answers.length = 0;
+    step = 0;
+    form.hidden = false;
+    result.hidden = true;
+    showQuestion();
+  });
+  showQuestion(false);
+}
+
 let pendingWeather;
 async function showWeather() {
   pendingWeather?.abort();
@@ -193,6 +280,7 @@ function refresh() {
   showNews();
 }
 
+setupQuiz();
 remember('region', region);
 region.addEventListener('change', showWeather);
 document.addEventListener('visibilitychange', () => {

@@ -7,14 +7,14 @@
 <meta name="description" content="季節のニュース、今日の天気と占い。レンガ村の物語とARパレードも楽しめる innocent world の公式ページ。">
 <title>innocent world｜季節の便りとレンガ村</title>
 <link rel="icon" href="icon-192.png">
-<link rel="stylesheet" href="portal/style.css?v=3">
+<link rel="stylesheet" href="portal/style.css?v=4">
 <script>
   const query = new URLSearchParams(location.search);
   if (['ar', 'chars', 'check', 'v'].some(key => query.has(key))) {
     location.replace('ar.html' + location.search + location.hash);
   }
 </script>
-<script src="portal/app.js?v=3" defer></script>
+<script src="portal/app.js?v=4" defer></script>
 </head>
 <body>
 <header class="masthead">
@@ -57,8 +57,34 @@
             <p id="fortune-luck" class="meta"></p>
           </div>
         </div>
-        <a href="story/">レンガ村の物語を読む</a>
+        <a href="#character-quiz">自分に近い住人を診断する</a>
       </article>
+    </div>
+  </section>
+  <section id="character-quiz" class="section" aria-labelledby="quiz-title">
+    <h2 id="quiz-title">レンガ村のキャラクター性格診断</h2>
+    <p>もしレンガ村に住んでいたら、あなたは誰に似ている？ 5つの質問に答えてみよう。</p>
+    <div class="card quiz-card">
+      <form id="quiz-form">
+        <p id="quiz-progress" class="meta"></p>
+        <fieldset id="quiz-choices"></fieldset>
+        <div class="quiz-actions">
+          <button id="quiz-back" type="button" hidden>前の質問</button>
+          <button id="quiz-next" type="submit" class="button">次の質問</button>
+        </div>
+      </form>
+      <div id="quiz-result" hidden>
+        <div class="fortune-result">
+          <img id="quiz-image" alt="" width="144" height="144">
+          <div>
+            <p class="meta">あなたに近い住人</p>
+            <h3 id="quiz-character" tabindex="-1"></h3>
+            <p id="quiz-description"></p>
+            <a href="story/">レンガ村の物語で会いに行く</a>
+          </div>
+        </div>
+        <button id="quiz-restart" type="button" class="button">もう一度診断する</button>
+      </div>
     </div>
   </section>
   <section id="news" class="section" aria-labelledby="news-title">
