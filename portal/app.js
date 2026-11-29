@@ -34,6 +34,31 @@ const villagers = [
     ['急がず、いつものやり方を丁寧に。見落としていたことに気づけそう。', '温かいお茶'],
     ['久しぶりの人に短い便りを。昔の話が今のヒントになるかも。', '古い写真'],
     ['一日の終わりに、うまくいったことをひとつ思い出してみよう。', 'お気に入りの湯のみ']
+  ] },
+  { image: 'esper', name: 'エスパー', fortunes: [
+    ['しばらく話していない人に声をかけると、次の楽しみが見つかりそう。', '絵本'],
+    ['初めて来た人にひと声かけてみて。あなたのひとことで場が和みそう。', 'ポストカード'],
+    ['誰かを誘うなら、今日がよさそう。短い散歩でも話が広がるかも。', '小さな地図']
+  ] },
+  { image: 'hal', name: 'ハル', fortunes: [
+    ['気が進まないことがあれば、いったん足を止めて。別の道が見つかりそう。', '上着'],
+    ['外の音に耳を澄ますと、急いでいるときには聞こえない音に気づけそう。', 'どんぐり'],
+    ['無理のない予定に変えると、かえってのびのび楽しめそう。', '水筒']
+  ] },
+  { image: 'arika', name: 'アリカ', fortunes: [
+    ['聞き慣れた言葉も、今日は別の意味に聞こえるかも。心に残ったら書き留めて。', '小さなベル'],
+    ['自分の予想と違うことが起きたら、周りの様子をもう一度見てみよう。', '手帳'],
+    ['ふと気づいたことを伝えてみて。誰かが探していた手がかりかもしれません。', '色鉛筆']
+  ] },
+  { image: 'nuru', name: 'ヌール', fortunes: [
+    ['調べものは、いつもと違う棚から。思いがけない一冊に出会えそう。', '古い本'],
+    ['よくわからなかったことは、時間をおいて読み返すとすっと入ってきそう。', '読書灯'],
+    ['静かな場所で考えを整理すると、小さな疑問がひとつ解けそう。', 'ノート']
+  ] },
+  { image: 'mock', name: 'モック', fortunes: [
+    ['一緒に出かける人に、どんな道を歩きたいか聞いてみよう。', '歩き慣れた靴'],
+    ['楽しみにしていたことは、相手と歩調を合わせるともっと楽しめそう。', '肩掛けかばん'],
+    ['予定が変わったら、その場所でできる楽しみをひとつ探してみて。', 'お弁当']
   ] }
 ];
 const regionCodes = {
@@ -79,8 +104,8 @@ function remember(key, select) {
 }
 
 function showFortune() {
-  const day = Date.parse(today.dateTime) / 86400000;
-  const villager = villagers[day % villagers.length];
+  const day = (Date.parse(today.dateTime) - Date.parse("1900-01-01")) / 86400000;
+  const villager = villagers[birthdayVillager(today.dateTime)];
   const [message, item] = villager.fortunes[Math.floor(day / villagers.length) % villager.fortunes.length];
   const portrait = document.querySelector('#fortune-image');
   portrait.src = 'characters2/' + villager.image + '.png';
@@ -91,91 +116,52 @@ function showFortune() {
   document.querySelector('#fortune-luck').textContent = 'ラッキーアイテム　' + item;
 }
 
-const quizQuestions = [
-  ['休みの日、いちばん楽しみなのは？', ['好きな料理やお菓子を作る', '初めての場所へ出かける', '机や道具を整える', '本を読むか植物の世話をする', '気の合う人とお茶を飲む']],
-  ['友だちが困っていたら、どうする？', ['温かい食べ物を持っていく', '気分転換に誘う', '何から手をつけるか一緒に考える', '静かに話を聞く', '落ち着くまでそばにいる']],
-  ['村のお祭りで、やってみたい係は？', ['みんなが食べるものを作る', '新しい遊びを考える', '当日の進行を担当する', '花や飾りで会場を彩る', '来た人を入口で迎える']],
-  ['初めてのことを始めるときは？', ['誰かと一緒にやる', 'まずやってみる', '段取りを考えてから始める', '本や資料で調べる', '前に似たことをした人に話を聞く']],
-  ['どんなときに「いい一日だった」と思う？', ['自分が作ったものを喜んでもらえた', '思いがけない発見があった', 'やりかけのことをやり遂げた', '好きなことにじっくり向き合えた', '大切な人とゆっくり話せた']]
-];
-
 const quizDescriptions = [
   'あなたは、身近な人が喜ぶことを考え、それを手を動かして形にするタイプ。ニコがパンを焼くように、あなたのちょっとした気遣いが、誰かの一日をあたたかくします。',
   'あなたは、気になったことに一歩踏み出せるタイプ。ミミのように、好奇心で動いているうちに、まわりの人まで新しいことを試したくなります。',
   'あなたは、やることを整理して着実に進めるタイプ。時計台のルークのように、段取りが見えにくい場面で、みんなが動きやすくなるよう支えられます。',
   'あなたは、好きなことをじっくり育て、人の話にも耳を傾けるタイプ。図書館や花壇で過ごすリリィのように、小さな変化や魅力に気づけます。',
-  'あなたは、人が安心して話せる時間をつくるタイプ。村の長老じいじのように、相手のペースを尊重しながら、自分の経験をそっと役立てられます。'
+  'あなたは、人が安心して話せる時間をつくるタイプ。村の長老じいじのように、相手のペースを尊重しながら、自分の経験をそっと役立てられます。',
+  'あなたは、人と人の間に入って輪を広げるタイプ。レンガ村へ案内してくれるエスパーのように、初めての人にも自然に声をかけ、居場所をつくれます。',
+  'あなたは、小さな違和感を見逃さず、立ち止まって考えられるタイプ。森で風の強さに気づくハルのように、安心して進める道を見つけるのが得意です。',
+  'あなたは、言葉の響きや小さな手がかりから、別の見方を見つけるタイプ。時計台のアリカのように、ふと気づいたことが周りの人の視野を広げます。',
+  'あなたは、気になったことを掘り下げ、点と点をつなぐタイプ。図書館のヌールのように、じっくり調べるうちに、意外な答えにたどり着けます。',
+  'あなたは、楽しみに向かって一歩踏み出し、仲間と歩くことを大切にするタイプ。森のモックのように、相手の声を聞けば、その場に合う楽しみ方を探せます。'
 ];
+
+function birthdayVillager(date) {
+  const days = Date.parse(date) / 86400000;
+  return ((days % villagers.length) + villagers.length) % villagers.length;
+}
 
 function setupQuiz() {
   const form = document.querySelector('#quiz-form');
-  const choices = document.querySelector('#quiz-choices');
-  const progress = document.querySelector('#quiz-progress');
-  const back = document.querySelector('#quiz-back');
-  const next = document.querySelector('#quiz-next');
+  const birthday = document.querySelector('#quiz-birthday');
   const result = document.querySelector('#quiz-result');
-  const answers = [];
-  let step = 0;
-
-  function showQuestion(moveFocus = true) {
-    const [question, options] = quizQuestions[step];
-    progress.textContent = (step + 1) + ' / ' + quizQuestions.length;
-    const title = element('legend', question);
-    title.tabIndex = -1;
-    choices.replaceChildren(title);
-    options.forEach((_, position) => {
-      const index = (position + step * 2) % options.length;
-      const label = element('label', '', 'quiz-option');
-      const radio = document.createElement('input');
-      radio.type = 'radio';
-      radio.name = 'quiz-choice';
-      radio.value = index;
-      radio.required = true;
-      radio.checked = answers[step] === index;
-      radio.addEventListener('change', () => { answers[step] = index; });
-      label.append(radio, element('span', options[index]));
-      choices.append(label);
-    });
-    next.textContent = step + 1 === quizQuestions.length ? '診断結果を見る' : '次の質問';
-    back.hidden = step === 0;
-    if (moveFocus) title.focus();
-  }
-
-  function showResult() {
-    const scores = villagers.map((_, index) => answers.filter(answer => answer === index).length);
-    const highest = Math.max(...scores);
-    const winner = [...answers].reverse().find(index => scores[index] === highest);
-    const villager = villagers[winner];
-    document.querySelector('#quiz-image').src = 'characters2/' + villager.image + '.png';
-    const heading = document.querySelector('#quiz-character');
-    heading.textContent = villager.name;
-    document.querySelector('#quiz-description').textContent = quizDescriptions[winner];
-    form.hidden = true;
-    result.hidden = false;
-    heading.focus();
-  }
+  birthday.max = dateKey.format(new Date());
 
   form.addEventListener('submit', event => {
     event.preventDefault();
-    if (step + 1 === quizQuestions.length) {
-      showResult();
-      return;
-    }
-    step++;
-    showQuestion();
+    birthday.max = dateKey.format(new Date());
+    if (!form.reportValidity()) return;
+    const winner = birthdayVillager(birthday.value);
+    const villager = villagers[winner];
+    document.querySelector('#quiz-image').src = 'characters2/' + villager.image + '.png';
+    const heading = document.querySelector('#quiz-character');
+    heading.textContent = villager.name + 'タイプ';
+    document.querySelector('#quiz-description').textContent = quizDescriptions[winner];
+    form.reset();
+    form.hidden = true;
+    result.hidden = false;
+    heading.focus();
   });
-  back.addEventListener('click', () => {
-    step--;
-    showQuestion();
-  });
+
   document.querySelector('#quiz-restart').addEventListener('click', () => {
-    answers.length = 0;
-    step = 0;
     form.hidden = false;
     result.hidden = true;
-    showQuestion();
+    birthday.max = dateKey.format(new Date());
+    birthday.focus();
   });
-  showQuestion(false);
 }
 
 let pendingWeather;
