@@ -1,7 +1,7 @@
 {
   "name": "innocent world ARパレード",
   "short_name": "innocent world",
-  "start_url": "./",
+  "start_url": "./ar.html",
   "scope": "./",
   "display": "fullscreen",
   "orientation": "any",

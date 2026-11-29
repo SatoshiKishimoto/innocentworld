@@ -3,5 +3,5 @@
    arUrl … 物語のエンディングから開く AR のページ */
 window.STORY_CONFIG = {
   api: 'https://script.google.com/macros/s/AKfycbyOImJAosDLg6l4FC41N1Pkvr1jscI5Hd43pPkhopJ4VB-Vcsu5oF7mDE1xLAr0r2EI/exec',
-  arUrl: '../index.html'
+  arUrl: '../ar.html'
 };

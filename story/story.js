@@ -10,7 +10,7 @@
   const CFG = window.STORY_CONFIG || {};
   // テスト用：自分のパソコン（localhost）で開いたときだけ ?api= で接続先を変えられる
   const API = (() => { try{ const q = new URLSearchParams(location.search).get('api'); if(q && /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) return q; }catch(e){} return CFG.api || ''; })();
-  const AR_URL = CFG.arUrl || '../index.html';
+  const AR_URL = CFG.arUrl || '../ar.html';
   // 住人の色味の調整（story/art/manifest.js の characterTone）。手元の確認用：localhost では ?tone=1 / ?tone=0 で切りかえられる
   try{ const q = new URLSearchParams(location.search).get('tone'); if(q !== null && /^(localhost|127\.0\.0\.1)$/.test(location.hostname) && window.IW_ART) window.IW_ART.characterTone = q === '1'; }catch(e){}
   if(window.IW_ART && window.IW_ART.characterTone) document.documentElement.classList.add('iwtone');
