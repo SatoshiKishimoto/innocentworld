@@ -47,6 +47,14 @@ h3 { line-height: 1.45; }
 .fortune { background: #edf0ea; }
 #forecast, #fortune-text { margin-top: .85rem; }
 #forecast p + p, #fortune-color { margin-top: .4rem; }
+.rain-periods {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  column-gap: .35rem;
+  margin: 0 0 .65rem;
+  font-size: .9rem;
+}
+.rain-periods dd { margin: 0; text-align: end; font-variant-numeric: tabular-nums; }
 .category { color: #684819; font-size: .9rem; margin-bottom: .4rem; }
 .experience { display: grid; overflow: hidden; position: relative; isolation: isolate; min-height: 13rem; border-radius: .75rem; align-items: end; color: white; background: #293e39; }
 .experience img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -1; }

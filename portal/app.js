@@ -30,6 +30,26 @@ const regionCodes = {
   '130000': '130010', '230000': '230010', '400000': '400010'
 };
 
+const temperatureStations = {
+  '270000': '62078', '260000': '61286', '280000': '63518',
+  '130000': '44132', '230000': '51106', '400000': '82182'
+};
+const rainHours = [0, 6, 12, 18];
+
+function forecastSeries(bulletin, code, field) {
+  for (const series of bulletin.timeSeries) {
+    const area = series.areas.find(item => item.area.code === code && Array.isArray(item[field]));
+    if (area) return { times: series.timeDefines, values: area[field], name: area.area.name };
+  }
+  return { times: [], values: [] };
+}
+
+function forecastValue(series, date, hour) {
+  const index = series.times.findIndex(time => time.startsWith(date + 'T' + String(hour).padStart(2, '0') + ':'));
+  const value = series.values[index];
+  return /^-?\d+$/.test(value ?? '') ? value : null;
+}
+
 function element(tag, value, className) {
   const node = document.createElement(tag);
   node.textContent = value;
@@ -72,21 +92,39 @@ async function showWeather() {
     if (!response.ok) throw new Error('Forecast unavailable');
     const [bulletin] = await response.json();
     if (request.signal.aborted) return;
-    const series = bulletin.timeSeries.find(item => item.areas.some(area => area.weathers));
-    const weather = series?.areas.find(area => area.area.code === regionCodes[code])?.weathers;
-    if (!weather) throw new Error('Region unavailable');
+    const weather = forecastSeries(bulletin, regionCodes[code], 'weathers');
+    const rain = forecastSeries(bulletin, regionCodes[code], 'pops');
+    const temperature = forecastSeries(bulletin, temperatureStations[code], 'temps');
+    if (!weather.times.length) throw new Error('Region unavailable');
 
     const list = element('div', '', 'forecast-grid');
     const tomorrow = new Date(Date.parse(start) + 86400000).toISOString().slice(0, 10);
     [start, tomorrow].forEach((date, position) => {
-      const index = series.timeDefines.findIndex(time => time.startsWith(date));
+      const index = weather.times.findIndex(time => time.startsWith(date));
       const item = element('div', '');
       item.append(element('p', position ? '明日' : '今日', 'meta'));
-      item.append(element('strong', weather[index]?.replaceAll('　', ' ') || '予報データなし'));
+      item.append(element('strong', weather.values[index]?.replaceAll('　', ' ') || '予報データなし'));
+      const maximum = forecastValue(temperature, date, 9);
+      const minIndex = temperature.times.findIndex(time => time.startsWith(date + 'T00:'));
+      const maxIndex = temperature.times.findIndex(time => time.startsWith(date + 'T09:'));
+      // In the morning bulletin, a same-day midnight slot after the high repeats the high.
+      const minimum = maxIndex >= 0 && minIndex > maxIndex ? null : forecastValue(temperature, date, 0);
+      const degrees = value => value === null ? '—' : value + '℃';
+      item.append(element('p', '最高 ' + degrees(maximum) + '　最低 ' + degrees(minimum)));
+      item.append(element('p', '降水確率', 'meta'));
+      const periods = element('dl', '', 'rain-periods');
+      for (const hour of rainHours) {
+        const probability = forecastValue(rain, date, hour);
+        periods.append(element('dt', hour + '〜' + (hour + 6) + '時'),
+          element('dd', probability === null ? '—' : probability + '%'));
+      }
+      item.append(periods);
       list.append(item);
     });
     const issued = new Intl.DateTimeFormat('ja-JP', { timeZone: japan, month: 'numeric', day: 'numeric', hour: 'numeric', minute: '2-digit' });
-    forecast.replaceChildren(list, element('p', issued.format(new Date(bulletin.reportDatetime)) + '発表', 'meta'));
+    const notes = [issued.format(new Date(bulletin.reportDatetime)) + '発表'];
+    if (temperature.name) notes.push('気温は' + temperature.name + 'の予報');
+    forecast.replaceChildren(list, element('p', notes.join(' ／ '), 'meta'));
   } catch {
     if (pendingWeather === request) forecast.replaceChildren(element('p', '予報を取得できませんでした。下の気象庁リンクからご確認ください。'));
   } finally {

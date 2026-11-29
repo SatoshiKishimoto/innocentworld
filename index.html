@@ -7,14 +7,14 @@
 <meta name="description" content="季節のニュース、今日の天気と占い。レンガ村の物語とARパレードも楽しめる innocent world の公式ページ。">
 <title>innocent world｜季節の便りとレンガ村</title>
 <link rel="icon" href="icon-192.png">
-<link rel="stylesheet" href="portal/style.css">
+<link rel="stylesheet" href="portal/style.css?v=2">
 <script>
   const query = new URLSearchParams(location.search);
   if (['ar', 'chars', 'check', 'v'].some(key => query.has(key))) {
     location.replace('ar.html' + location.search + location.hash);
   }
 </script>
-<script src="portal/app.js" defer></script>
+<script src="portal/app.js?v=2" defer></script>
 </head>
 <body>
 <header class="masthead">
