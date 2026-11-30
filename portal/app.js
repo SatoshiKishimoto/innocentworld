@@ -2,12 +2,68 @@
 
 const japan = 'Asia/Tokyo';
 const dateKey = new Intl.DateTimeFormat('sv-SE', { timeZone: japan, dateStyle: 'short' });
-const dateLabel = new Intl.DateTimeFormat('ja-JP', { timeZone: japan, dateStyle: 'full' });
 const region = document.querySelector('#region');
 const today = document.querySelector('#today');
 const forecast = document.querySelector('#forecast');
 const weatherSource = document.querySelector('#weather-source');
 const newsItems = document.querySelector('#news-items');
+
+const languagePicker = document.querySelector('#portal-language');
+const staticLabels = [...document.querySelectorAll('[data-text]')].map(node => [node, node.textContent]);
+const descriptionMeta = document.querySelector('meta[name="description"]');
+const japaneseTitle = document.title;
+const japaneseDescription = descriptionMeta.content;
+const navigation = document.querySelector('[data-nav-label]');
+const japaneseNavigation = navigation.getAttribute('aria-label');
+const supportedLanguages = ['ja', ...portalLanguages];
+const weatherPattern = new RegExp(Object.keys(weatherTerms).sort((a, b) => b.length - a.length).join('|'), 'g');
+let language = 'ja';
+let languageIndex = -1;
+let quizWinner = null;
+
+function translate(key, japanese, values = {}) {
+  const template = portalText[key]?.[languageIndex] ?? japanese;
+  return template.replace(/\{(\w+)\}/g, (_, name) => values[name] ?? '');
+}
+
+function setLanguage(next) {
+  language = next;
+  languageIndex = portalLanguages.indexOf(next);
+  document.documentElement.lang = next;
+  languagePicker.value = next;
+  document.title = translate('title', japaneseTitle);
+  descriptionMeta.content = translate('description', japaneseDescription);
+  navigation.setAttribute('aria-label', translate('nav', japaneseNavigation));
+  for (const [node, japanese] of staticLabels) node.textContent = translate(node.dataset.text, japanese);
+  if (quizWinner !== null) renderQuizResult(quizWinner);
+  refresh(true);
+}
+
+function setupLanguage() {
+  const requested = new URL(location.href).searchParams.get('lang');
+  let stored;
+  try { stored = localStorage.getItem('iw-language'); } catch {}
+  const browser = navigator.language?.split('-')[0];
+  const initial = [requested, stored, browser].find(value => supportedLanguages.includes(value));
+  setLanguage(initial ?? 'ja');
+  languagePicker.addEventListener('change', () => {
+    const next = languagePicker.value;
+    try { localStorage.setItem('iw-language', next); } catch {}
+    const url = new URL(location.href);
+    url.searchParams.set('lang', next);
+    history.replaceState(null, '', url);
+    setLanguage(next);
+  });
+}
+
+function weatherLabel(text, code) {
+  if (!text) return translate('noForecast', '予報データなし');
+  if (languageIndex < 0) return text.replaceAll('　', ' ');
+  const matches = text.match(weatherPattern) ?? [];
+  const condition = matches.some(term => ['晴れ', 'くもり', '雨', '雪', '霧', 'みぞれ'].includes(term));
+  if (condition) return matches.map(term => weatherTerms[term][languageIndex]).join(' ');
+  return weatherGroups[Number(String(code)[0])]?.[languageIndex] ?? translate('noForecast', '予報データなし');
+}
 
 const villagers = [
   { image: 'niko', name: 'ニコ', fortunes: [
@@ -105,15 +161,18 @@ function remember(key, select) {
 
 function showFortune() {
   const day = (Date.parse(today.dateTime) - Date.parse("1900-01-01")) / 86400000;
-  const villager = villagers[birthdayVillager(today.dateTime)];
-  const [message, item] = villager.fortunes[Math.floor(day / villagers.length) % villager.fortunes.length];
+  const index = birthdayVillager(today.dateTime);
+  const villager = villagers[index];
+  const edition = Math.floor(day / villagers.length) % villager.fortunes.length;
+  const [message, item] = villager.fortunes[edition];
+  const [names, , messages] = villagerLanguages[index];
   const portrait = document.querySelector('#fortune-image');
   portrait.src = 'characters2/' + villager.image + '.png';
   portrait.hidden = false;
-  document.querySelector('#fortune-label').textContent = '今日のラッキーキャラクター';
-  document.querySelector('#fortune-name').textContent = villager.name;
-  document.querySelector('#fortune-text').textContent = message;
-  document.querySelector('#fortune-luck').textContent = 'ラッキーアイテム　' + item;
+  document.querySelector('#fortune-label').textContent = translate('luckyCharacter', '今日のラッキーキャラクター');
+  document.querySelector('#fortune-name').textContent = names[languageIndex] ?? villager.name;
+  document.querySelector('#fortune-text').textContent = messages[edition][languageIndex] ?? message;
+  document.querySelector('#fortune-luck').textContent = translate('luckyItem', 'ラッキーアイテム　{item}', { item: messages[edition][languageIndex >= 0 ? languageIndex + 3 : -1] ?? item });
 }
 
 const quizDescriptions = [
@@ -134,6 +193,15 @@ function birthdayVillager(date) {
   return ((days % villagers.length) + villagers.length) % villagers.length;
 }
 
+function renderQuizResult(index) {
+  const villager = villagers[index];
+  const [names, descriptions] = villagerLanguages[index];
+  document.querySelector('#quiz-image').src = 'characters2/' + villager.image + '.png';
+  document.querySelector('#quiz-character').textContent =
+    translate('type', '{name}タイプ', { name: names[languageIndex] ?? villager.name });
+  document.querySelector('#quiz-description').textContent = descriptions[languageIndex] ?? quizDescriptions[index];
+}
+
 function setupQuiz() {
   const form = document.querySelector('#quiz-form');
   const birthday = document.querySelector('#quiz-birthday');
@@ -144,19 +212,16 @@ function setupQuiz() {
     event.preventDefault();
     birthday.max = dateKey.format(new Date());
     if (!form.reportValidity()) return;
-    const winner = birthdayVillager(birthday.value);
-    const villager = villagers[winner];
-    document.querySelector('#quiz-image').src = 'characters2/' + villager.image + '.png';
-    const heading = document.querySelector('#quiz-character');
-    heading.textContent = villager.name + 'タイプ';
-    document.querySelector('#quiz-description').textContent = quizDescriptions[winner];
+    quizWinner = birthdayVillager(birthday.value);
+    renderQuizResult(quizWinner);
     form.reset();
     form.hidden = true;
     result.hidden = false;
-    heading.focus();
+    document.querySelector('#quiz-character').focus();
   });
 
   document.querySelector('#quiz-restart').addEventListener('click', () => {
+    quizWinner = null;
     form.hidden = false;
     result.hidden = true;
     birthday.max = dateKey.format(new Date());
@@ -173,7 +238,7 @@ async function showWeather() {
   const code = region.value;
   const start = today.dateTime;
   weatherSource.href = 'https://www.jma.go.jp/bosai/forecast/#area_type=offices&area_code=' + code;
-  forecast.replaceChildren(element('p', '予報を読み込んでいます。'));
+  forecast.replaceChildren(element('p', translate('weatherLoading', '予報を読み込んでいます。')));
 
   try {
     const response = await fetch('https://www.jma.go.jp/bosai/forecast/data/forecast/' + code + '.json', {
@@ -183,6 +248,7 @@ async function showWeather() {
     const [bulletin] = await response.json();
     if (request.signal.aborted) return;
     const weather = forecastSeries(bulletin, regionCodes[code], 'weathers');
+    const codes = forecastSeries(bulletin, regionCodes[code], 'weatherCodes');
     const rain = forecastSeries(bulletin, regionCodes[code], 'pops');
     const temperature = forecastSeries(bulletin, temperatureStations[code], 'temps');
     if (!weather.times.length) throw new Error('Region unavailable');
@@ -192,31 +258,31 @@ async function showWeather() {
     [start, tomorrow].forEach((date, position) => {
       const index = weather.times.findIndex(time => time.startsWith(date));
       const item = element('div', '');
-      item.append(element('p', position ? '明日' : '今日', 'meta'));
-      item.append(element('strong', weather.values[index]?.replaceAll('　', ' ') || '予報データなし'));
+      item.append(element('p', position ? translate('tomorrow', '明日') : translate('today', '今日'), 'meta'));
+      item.append(element('strong', weatherLabel(weather.values[index], codes.values[index])));
       const maximum = forecastValue(temperature, date, 9);
       const minIndex = temperature.times.findIndex(time => time.startsWith(date + 'T00:'));
       const maxIndex = temperature.times.findIndex(time => time.startsWith(date + 'T09:'));
       // In the morning bulletin, a same-day midnight slot after the high repeats the high.
       const minimum = maxIndex >= 0 && minIndex > maxIndex ? null : forecastValue(temperature, date, 0);
       const degrees = value => value === null ? '—' : value + '℃';
-      item.append(element('p', '最高 ' + degrees(maximum) + '　最低 ' + degrees(minimum)));
-      item.append(element('p', '降水確率', 'meta'));
+      item.append(element('p', translate('high', '最高') + ' ' + degrees(maximum) + '　' + translate('low', '最低') + ' ' + degrees(minimum)));
+      item.append(element('p', translate('rain', '降水確率'), 'meta'));
       const periods = element('dl', '', 'rain-periods');
       for (const hour of rainHours) {
         const probability = forecastValue(rain, date, hour);
-        periods.append(element('dt', hour + '〜' + (hour + 6) + '時'),
+        periods.append(element('dt', String(hour).padStart(2, '0') + ':00–' + String(hour + 6).padStart(2, '0') + ':00'),
           element('dd', probability === null ? '—' : probability + '%'));
       }
       item.append(periods);
       list.append(item);
     });
-    const issued = new Intl.DateTimeFormat('ja-JP', { timeZone: japan, month: 'numeric', day: 'numeric', hour: 'numeric', minute: '2-digit' });
-    const notes = [issued.format(new Date(bulletin.reportDatetime)) + '発表'];
-    if (temperature.name) notes.push('気温は' + temperature.name + 'の予報');
+    const issued = new Intl.DateTimeFormat(language, { timeZone: japan, month: 'numeric', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+    const notes = [translate('issued', '{time}発表', { time: issued.format(new Date(bulletin.reportDatetime)) })];
+    if (temperature.name) notes.push(translate('station', '気温は{place}の予報', { place: translate(temperatureStations[code], temperature.name) }));
     forecast.replaceChildren(list, element('p', notes.join(' ／ '), 'meta'));
   } catch {
-    if (pendingWeather === request) forecast.replaceChildren(element('p', '予報を取得できませんでした。下の気象庁リンクからご確認ください。'));
+    if (pendingWeather === request) forecast.replaceChildren(element('p', translate('weatherError', '予報を取得できませんでした。下の気象庁リンクからご確認ください。')));
   } finally {
     clearTimeout(timeout);
   }
@@ -236,31 +302,33 @@ async function showNews() {
     const visible = articles.filter(article => article.date <= date)
       .sort((first, second) => second.date.localeCompare(first.date)).slice(0, 3);
     const cards = visible.map(article => {
+      const copy = article.translations?.[language] ?? article;
       const card = element('article', '', 'card');
-      const time = element('time', article.date);
+      if (language !== 'ja' && copy === article) card.lang = 'ja';
+      const time = element('time', new Intl.DateTimeFormat(language, { timeZone: japan, dateStyle: 'medium' }).format(new Date(article.date)));
       time.dateTime = article.date;
-      const source = element('a', article.source);
+      const source = element('a', copy.source);
       const url = new URL(article.url);
       if (url.protocol !== 'https:') throw new Error('Invalid news source');
       source.href = url.href;
-      const published = element('p', '掲載日　', 'meta');
+      const published = element('p', translate('published', '掲載日　'), 'meta');
       published.append(time);
-      card.append(element('p', article.category, 'category'), element('h3', article.title),
-        element('p', article.summary), source, published);
+      card.append(element('p', copy.category, 'category'), element('h3', copy.title),
+        element('p', copy.summary), source, published);
       return card;
     });
-    newsItems.replaceChildren(...(cards.length ? cards : [element('p', '掲載中のニュースはありません。')]));
+    newsItems.replaceChildren(...(cards.length ? cards : [element('p', translate('newsEmpty', '掲載中のニュースはありません。'))]));
   } catch {
-    if (!request.signal.aborted) newsItems.replaceChildren(element('p', 'ニュースを読み込めませんでした。'));
+    if (!request.signal.aborted) newsItems.replaceChildren(element('p', translate('newsError', 'ニュースを読み込めませんでした。')));
   }
 }
 
-function refresh() {
+function refresh(force = false) {
   const now = new Date();
   const date = dateKey.format(now);
-  if (today.dateTime === date) return;
+  if (!force && today.dateTime === date) return;
   today.dateTime = date;
-  today.textContent = dateLabel.format(now);
+  today.textContent = new Intl.DateTimeFormat(language, { timeZone: japan, dateStyle: 'full' }).format(now);
   showFortune();
   showWeather();
   showNews();
@@ -275,4 +343,4 @@ document.addEventListener('visibilitychange', () => {
 setInterval(() => {
   if (!document.hidden) refresh();
 }, 60000);
-refresh();
+setupLanguage();

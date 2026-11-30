@@ -7,93 +7,104 @@
 <meta name="description" content="季節のニュース、今日の天気と占い。レンガ村の物語とARパレードも楽しめる innocent world の公式ページ。">
 <title>innocent world｜季節の便りとレンガ村</title>
 <link rel="icon" href="icon-192.png">
-<link rel="stylesheet" href="portal/style.css?v=5">
+<link rel="stylesheet" href="portal/style.css?v=6">
 <script>
   const query = new URLSearchParams(location.search);
   if (['ar', 'chars', 'check', 'v'].some(key => query.has(key))) {
     location.replace('ar.html' + location.search + location.hash);
   }
 </script>
-<script src="portal/app.js?v=5" defer></script>
+<script src="portal/languages.js?v=6" defer></script>
+<script src="portal/characters-languages.js?v=6" defer></script>
+<script src="portal/app.js?v=6" defer></script>
 </head>
 <body>
 <header class="masthead">
   <a class="brand" href="./">innocent world</a>
-  <nav aria-label="サイト内ナビゲーション">
-    <a href="#daily">今日の情報</a><a href="#news">美しいニュース</a><a href="#explore">物語とAR</a>
+  <nav aria-label="サイト内ナビゲーション" data-nav-label>
+    <a href="#daily" data-text="daily">今日の情報</a><a href="#news" data-text="news">美しいニュース</a><a href="#explore" data-text="explore">物語とAR</a>
   </nav>
+  <div class="language-picker">
+    <label for="portal-language" data-text="language">言語</label>
+    <select id="portal-language">
+      <option value="ja" lang="ja">日本語</option>
+      <option value="en" lang="en">English</option>
+      <option value="bn" lang="bn">বাংলা</option>
+      <option value="ne" lang="ne">नेपाली</option>
+    </select>
+  </div>
 </header>
 <main>
   <section class="hero" aria-labelledby="hero-title">
     <div class="hero-content">
-      <p>季節の便りとレンガ村</p>
+      <p data-text="hero">季節の便りとレンガ村</p>
       <h1 id="hero-title">innocent world</h1>
-      <a class="button" href="ar.html">ARパレードを体験する</a>
-      <a class="hero-link" href="story/">レンガ村の物語</a>
+      <a class="button" href="ar.html" data-text="startAR">ARパレードを体験する</a>
+      <a class="hero-link" href="story/" data-text="story">レンガ村の物語</a>
     </div>
   </section>
   <section id="daily" class="section" aria-labelledby="daily-title">
-    <div class="section-heading"><h2 id="daily-title">今日の情報</h2><time id="today"></time></div>
+    <div class="section-heading"><h2 id="daily-title" data-text="daily">今日の情報</h2><time id="today"></time></div>
     <div class="daily-grid">
       <article class="card">
-        <h3>天気予報</h3>
-        <label for="region">地域</label>
+        <h3 data-text="weather">天気予報</h3>
+        <label for="region" data-text="region">地域</label>
         <select id="region">
-          <option value="270000">大阪府</option><option value="260000">京都府南部</option>
-          <option value="280000">兵庫県南部</option><option value="130000">東京地方</option>
-          <option value="230000">愛知県西部</option><option value="400000">福岡地方</option>
+          <option value="270000" data-text="270000">大阪府</option><option value="260000" data-text="260000">京都府南部</option>
+          <option value="280000" data-text="280000">兵庫県南部</option><option value="130000" data-text="130000">東京地方</option>
+          <option value="230000" data-text="230000">愛知県西部</option><option value="400000" data-text="400000">福岡地方</option>
         </select>
-        <div id="forecast" aria-live="polite"><p>予報を読み込んでいます。</p></div>
-        <a id="weather-source" href="https://www.jma.go.jp/bosai/forecast/#area_type=offices&amp;area_code=270000">気象庁の天気予報</a>
+        <div id="forecast" aria-live="polite"><p data-text="weatherLoading">予報を読み込んでいます。</p></div>
+        <a id="weather-source" href="https://www.jma.go.jp/bosai/forecast/#area_type=offices&amp;area_code=270000" data-text="weatherLink">気象庁の天気予報</a>
       </article>
       <article class="card fortune">
-        <h3>レンガ村のキャラクター占い</h3>
+        <h3 data-text="fortune">レンガ村のキャラクター占い</h3>
         <div class="fortune-result" aria-live="polite">
           <img id="fortune-image" alt="" width="144" height="144" hidden>
           <div>
             <p class="meta" id="fortune-label"></p>
             <p id="fortune-name"></p>
-            <p id="fortune-text">今日の占いを読み込んでいます。</p>
+            <p id="fortune-text" data-text="fortuneLoading">今日の占いを読み込んでいます。</p>
             <p id="fortune-luck" class="meta"></p>
           </div>
         </div>
-        <a href="#character-quiz">自分に近い住人を診断する</a>
+        <a href="#character-quiz" data-text="findType">自分に近い住人を診断する</a>
       </article>
     </div>
   </section>
   <section id="character-quiz" class="section" aria-labelledby="quiz-title">
-    <h2 id="quiz-title">レンガ村のキャラクター性格診断</h2>
-    <p>生年月日から、レンガ村の10人の中であなたに重なるキャラクターを占います。</p>
+    <h2 id="quiz-title" data-text="quizTitle">レンガ村のキャラクター性格診断</h2>
+    <p data-text="quizIntro">生年月日から、レンガ村の10人の中であなたに重なるキャラクターを占います。</p>
     <div class="card quiz-card">
       <form id="quiz-form">
-        <label for="quiz-birthday">生年月日</label>
+        <label for="quiz-birthday" data-text="birthday">生年月日</label>
         <input id="quiz-birthday" type="date" required aria-describedby="quiz-privacy">
-        <p id="quiz-privacy" class="meta">生年月日はブラウザ内で判定に使います。</p>
-        <button type="submit" class="button">自分のキャラクターを見る</button>
+        <p id="quiz-privacy" class="meta" data-text="privacy">生年月日はブラウザ内で判定に使います。</p>
+        <button type="submit" class="button" data-text="showType">自分のキャラクターを見る</button>
       </form>
       <div id="quiz-result" hidden>
         <div class="fortune-result">
           <img id="quiz-image" alt="" width="144" height="144">
           <div>
-            <p class="meta">あなたのレンガ村タイプ</p>
+            <p class="meta" data-text="yourType">あなたのレンガ村タイプ</p>
             <h3 id="quiz-character" tabindex="-1"></h3>
             <p id="quiz-description"></p>
-            <a href="story/">レンガ村の物語で会いに行く</a>
+            <a href="story/" data-text="meet">レンガ村の物語で会いに行く</a>
           </div>
         </div>
-        <button id="quiz-restart" type="button" class="button">別の生年月日で占う</button>
+        <button id="quiz-restart" type="button" class="button" data-text="retry">別の生年月日で占う</button>
       </div>
     </div>
   </section>
   <section id="news" class="section" aria-labelledby="news-title">
-    <div class="section-heading"><h2 id="news-title">美しいニュース</h2><p>自然、文化、人のやさしさを伝える便り。</p></div>
-    <div class="news-grid" id="news-items"><p>記事を読み込んでいます。</p></div>
+    <div class="section-heading"><h2 id="news-title" data-text="news">美しいニュース</h2><p data-text="newsIntro">自然、文化、人のやさしさを伝える便り。</p></div>
+    <div class="news-grid" id="news-items"><p data-text="newsLoading">記事を読み込んでいます。</p></div>
   </section>
   <section id="explore" class="section" aria-labelledby="explore-title">
-    <div class="section-heading"><h2 id="explore-title">物語とAR</h2></div>
+    <div class="section-heading"><h2 id="explore-title" data-text="explore">物語とAR</h2></div>
     <div class="daily-grid">
-      <a class="experience" href="story/"><img src="story/art/scenes/plaza/far.webp" alt="" loading="lazy"><span>レンガ村の物語</span></a>
-      <a class="experience" href="ar.html"><img src="poster.jpg" alt="" loading="lazy"><span>ARパレード</span></a>
+      <a class="experience" href="story/"><img src="story/art/scenes/plaza/far.webp" alt="" loading="lazy"><span data-text="story">レンガ村の物語</span></a>
+      <a class="experience" href="ar.html"><img src="poster.jpg" alt="" loading="lazy"><span data-text="parade">ARパレード</span></a>
     </div>
   </section>
   <noscript><p class="section">天気や占い、ニュースの表示にはJavaScriptが必要です。</p></noscript>

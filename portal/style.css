@@ -89,3 +89,8 @@ footer { padding: 1.4rem 5vw; background: #192c2a; color: #fff9e8; font-family: 
 .quiz-card button { font: inherit; cursor: pointer; }
 .quiz-card button.button { font-weight: 700; }
 #quiz-restart { margin-top: 1rem; }
+
+.language-picker { display: flex; align-items: center; gap: .45rem; font-size: .9rem; }
+.language-picker select { padding: .35rem .45rem; font: inherit; color: var(--ink); background: white; border: 1px solid var(--line); border-radius: .3rem; }
+.rain-periods dt { white-space: nowrap; }
+.forecast-grid { gap: .65rem; }

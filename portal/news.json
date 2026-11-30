@@ -5,7 +5,27 @@
     "title": "京都・醍醐寺、紅葉を照らす秋の夜",
     "summary": "京都の醍醐寺では、2026年12月6日まで秋の夜間拝観が予定されています。灯りに浮かぶ紅葉が、昼間とは違う表情を見せます。",
     "source": "京都市公式 京都観光Navi",
-    "url": "https://ja.kyoto.travel/event/single.php?event_id=3779"
+    "url": "https://ja.kyoto.travel/event/single.php?event_id=3779",
+    "translations": {
+      "en": {
+        "category": "Seasonal scenery",
+        "title": "An autumn evening at Kyoto’s Daigoji Temple",
+        "summary": "Daigoji Temple in Kyoto is scheduled to open for evening visits through December 6, 2026. The illuminated autumn leaves offer a different view from daytime.",
+        "source": "Kyoto City’s official tourism guide"
+      },
+      "bn": {
+        "category": "ঋতুর দৃশ্য",
+        "title": "কিয়োতোর দাইগোজি মন্দিরে শরতের সন্ধ্যা",
+        "summary": "কিয়োতোর দাইগোজি মন্দিরে ২০২৬ সালের ৬ ডিসেম্বর পর্যন্ত সন্ধ্যায় দর্শনের ব্যবস্থা থাকার কথা। আলোয় শরতের পাতা দিনের চেয়ে অন্য রকম দেখায়।",
+        "source": "কিয়োতো শহরের সরকারি পর্যটন গাইড"
+      },
+      "ne": {
+        "category": "मौसमी दृश्य",
+        "title": "क्योटोको दाइगोजी मन्दिरमा शरद् साँझ",
+        "summary": "क्योटोको दाइगोजी मन्दिरमा ६ डिसेम्बर २०२६ सम्म साँझको दर्शन तय गरिएको छ। बत्तीले उज्यालिएका शरद्का पात दिनको भन्दा फरक देखिन्छन्।",
+        "source": "क्योटो सहरको आधिकारिक पर्यटन गाइड"
+      }
+    }
   },
   {
     "date": "2026-11-30",
@@ -13,7 +33,27 @@
     "title": "12月の夜空に、ふたご座流星群",
     "summary": "国立天文台によると、流星の活動は2026年12月14日23時ごろに最も活発になる見込み。14日の夜から15日の明け方にかけてが観察の好機です。",
     "source": "国立天文台",
-    "url": "https://www.nao.ac.jp/astro/sky/2026/12-topics02.html"
+    "url": "https://www.nao.ac.jp/astro/sky/2026/12-topics02.html",
+    "translations": {
+      "en": {
+        "category": "Night sky",
+        "title": "The Geminid meteor shower in December",
+        "summary": "Japan’s National Astronomical Observatory expects the shower to peak at around 11 p.m. Japan time on December 14, 2026. The best viewing window runs from that evening into the early hours of December 15.",
+        "source": "National Astronomical Observatory of Japan"
+      },
+      "bn": {
+        "category": "রাতের আকাশ",
+        "title": "ডিসেম্বরের আকাশে জেমিনিড উল্কাবৃষ্টি",
+        "summary": "জাপানের জাতীয় জ্যোতির্বিজ্ঞান পর্যবেক্ষণাগারের মতে, ২০২৬ সালের ১৪ ডিসেম্বর জাপান সময় রাত ১১টার দিকে উল্কাবৃষ্টি সবচেয়ে সক্রিয় হবে। ১৪ তারিখের রাত থেকে ১৫ তারিখের ভোর পর্যন্ত দেখার ভালো সময়।",
+        "source": "জাপানের জাতীয় জ্যোতির্বিজ্ঞান পর্যবেক্ষণাগার"
+      },
+      "ne": {
+        "category": "रातको आकाश",
+        "title": "डिसेम्बरको आकाशमा जेमिनिड उल्का वर्षा",
+        "summary": "जापानको राष्ट्रिय खगोलीय वेधशालाअनुसार उल्का वर्षा १४ डिसेम्बर २०२६ मा जापानी समय राति ११ बजेतिर चरममा पुग्ने अनुमान छ। १४ तारिखको साँझदेखि १५ तारिखको बिहान सबेरैसम्म हेर्न राम्रो समय हो।",
+        "source": "जापानको राष्ट्रिय खगोलीय वेधशाला"
+      }
+    }
   },
   {
     "date": "2026-11-30",
@@ -21,6 +61,26 @@
     "title": "大阪・御堂筋を彩る冬のイルミネーション",
     "summary": "大阪の御堂筋で2026年12月31日まで行われる冬のイルミネーション。街路樹の灯りが冬の街を彩ります。",
     "source": "大阪来てな！サイト",
-    "url": "https://osaka-kitena.jp/event/hikari-kyoen/"
+    "url": "https://osaka-kitena.jp/event/hikari-kyoen/",
+    "translations": {
+      "en": {
+        "category": "City scenes",
+        "title": "Winter lights on Osaka’s Midosuji avenue",
+        "summary": "The trees along Osaka’s Midosuji avenue are lit up for winter through December 31, 2026.",
+        "source": "Osaka Kitena tourism site"
+      },
+      "bn": {
+        "category": "শহরের দৃশ্য",
+        "title": "ওসাকার মিদোসুজি সড়কে শীতের আলো",
+        "summary": "২০২৬ সালের ৩১ ডিসেম্বর পর্যন্ত ওসাকার মিদোসুজি সড়কের পাশের গাছগুলো শীতের আলোয় সাজানো থাকবে।",
+        "source": "ওসাকা কিতেনা পর্যটন সাইট"
+      },
+      "ne": {
+        "category": "सहरका दृश्य",
+        "title": "ओसाकाको मिदोसुजी सडकमा हिउँदे झिलिमिली",
+        "summary": "३१ डिसेम्बर २०२६ सम्म ओसाकाको मिदोसुजी सडकछेउका रूखहरू हिउँदे बत्तीले सजाइनेछन्।",
+        "source": "ओसाका कितेना पर्यटन साइट"
+      }
+    }
   }
 ]
