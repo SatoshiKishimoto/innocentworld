@@ -82,5 +82,33 @@
         "source": "ओसाका कितेना पर्यटन साइट"
       }
     }
+  },
+  {
+    "date": "2026-12-05",
+    "category": "文化・自然",
+    "title": "冬の京都府立植物園で、植物をかたどる彫刻展",
+    "summary": "京都府立植物園と京都彫刻家協会が、植物を題材にした小さな彫刻を展示します。会期は2026年12月5日から13日まで。会場は園内の植物園会館1階です。",
+    "source": "京都府立植物園",
+    "url": "https://www.kyotobotanicalgardens.jp/ibentoqing-bao-2/%E3%80%90125%E5%9C%9F%EF%BD%9E1213%E6%97%A5%E6%97%A5%E3%80%91%E5%BD%AB%E5%88%BB%E5%B0%8F%E5%93%81%E5%B1%95",
+    "translations": {
+      "en": {
+        "category": "Culture and nature",
+        "title": "Plant-inspired sculptures at Kyoto Botanical Garden",
+        "summary": "Kyoto Botanical Garden and the Kyoto Sculptors Association are exhibiting small sculptures inspired by plants from December 5 to 13, 2026. The exhibition is on the first floor of the garden’s main hall.",
+        "source": "Kyoto Botanical Garden"
+      },
+      "bn": {
+        "category": "সংস্কৃতি ও প্রকৃতি",
+        "title": "কিয়োতো উদ্ভিদ উদ্যানে উদ্ভিদ-প্রেরিত ভাস্কর্য প্রদর্শনী",
+        "summary": "কিয়োতো উদ্ভিদ উদ্যান ও কিয়োতো ভাস্কর সমিতি ২০২৬ সালের ৫ থেকে ১৩ ডিসেম্বর পর্যন্ত উদ্ভিদ থেকে অনুপ্রাণিত ছোট ভাস্কর্য প্রদর্শন করবে। প্রদর্শনীটি উদ্যানের প্রধান ভবনের নিচতলায়।",
+        "source": "কিয়োতো উদ্ভিদ উদ্যান"
+      },
+      "ne": {
+        "category": "संस्कृति र प्रकृति",
+        "title": "क्योटो वनस्पति उद्यानमा वनस्पतिबाट प्रेरित मूर्तिकला",
+        "summary": "क्योटो वनस्पति उद्यान र क्योटो मूर्तिकार संघले ५ देखि १३ डिसेम्बर २०२६ सम्म वनस्पतिबाट प्रेरित साना मूर्तिहरू प्रदर्शनीमा राख्दैछन्। प्रदर्शनी उद्यानको मुख्य भवनको भुइँतलामा छ।",
+        "source": "क्योटो वनस्पति उद्यान"
+      }
+    }
   }
 ]
