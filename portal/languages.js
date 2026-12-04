@@ -11,6 +11,7 @@ const portalText = {
   explore: ['Story and AR', 'গল্প ও এআর', 'कथा र एआर'],
   hero: ['Seasonal notes and Brick Village', 'ঋতুর খবর ও ইটের গ্রাম', 'मौसमी खबर र इँटाको गाउँ'],
   startAR: ['Experience the AR parade', 'এআর প্যারেড দেখুন', 'एआर परेड हेर्नुहोस्'],
+  library: ['Lily & Noor’s Library', 'লিলি ও নূরের গ্রন্থাগার', 'लिली र नूरको पुस्तकालय'],
   story: ['The Brick Village story', 'ইটের গ্রামের গল্প', 'इँटाको गाउँको कथा'],
   parade: ['AR parade', 'এআর প্যারেড', 'एआर परेड'],
   weather: ['Weather forecast', 'আবহাওয়ার পূর্বাভাস', 'मौसम पूर्वानुमान'],

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>innocent world | リリィとヌールの図書館</title>
+  <style>
+    body{margin:0;background:#fff9ed;color:#273a49;font-family:system-ui,sans-serif;text-align:center}
+    header{padding:24px 12px}
+    h1{font-size:clamp(22px,5vw,36px);margin:8px}
+    button,select{font:inherit;padding:12px 18px;border:1px solid #c6b493;border-radius:12px;background:white;color:#273a49;cursor:pointer}
+    button:disabled{opacity:.4}
+    main{max-width:1100px;margin:auto;padding:12px}
+    img{display:block;max-width:100%;max-height:72vh;margin:auto;border-radius:5px;box-shadow:0 4px 18px #5b452322}
+    #cover{max-height:340px}
+    nav{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;margin:18px}
+    a{color:inherit}
+    #reader[hidden],#shelf[hidden]{display:none}
+    footer{padding:24px;color:#756c5b}
+    #page{touch-action:pan-y}
+  </style>
+  <script src="reader.js" defer></script>
+</head>
+<body>
+  <header>
+    <a id="home" href="../#explore">innocent world</a>
+    <h1 id="heading">リリィとヌールの図書館</h1>
+    <p id="tag">ここは、やさしさでできた世界。</p>
+    <select id="lang" aria-label="言語">
+      <option value="ja" lang="ja">日本語</option>
+      <option value="en" lang="en">English</option>
+      <option value="bn" lang="bn">বাংলা</option>
+      <option value="ne" lang="ne">नेपाली</option>
+    </select>
+  </header>
+  <main>
+    <section id="shelf">
+      <p id="welcome" style="line-height:1.9;margin:0 auto 24px;max-width:36em"></p>
+      <button id="open" type="button">
+        <img id="cover" src="ja-0.webp" alt="">
+        <strong id="book" style="display:block;font-size:1.5em;margin:0.83em 0">ニコのちいさなパン</strong>
+        <span id="read">えほんをよむ</span>
+      </button>
+      <p id="edition" hidden></p>
+    </section>
+    <section id="reader" hidden>
+      <img id="page" alt="">
+      <nav>
+        <button id="back" type="button">本棚へ</button>
+        <button id="prev" type="button" aria-label="前のページ">‹</button>
+        <span id="count" aria-live="polite"></span>
+        <button id="next" type="button" aria-label="次のページ">›</button>
+      </nav>
+      <p id="note"></p>
+    </section>
+  </main>
+  <footer lang="en">innocent world · Little Stories from the Brick Village</footer>
+</body>
+</html>
