@@ -110,5 +110,33 @@
         "source": "क्योटो वनस्पति उद्यान"
       }
     }
+  },
+  {
+    "date": "2026-12-06",
+    "category": "季節の手仕事",
+    "title": "草花でつくるクリスマス飾り、大泉緑地で展示",
+    "summary": "大阪府営大泉緑地の「花と緑の相談所」で、草花や自然素材を使ったクリスマス飾りを展示しています。「クリスマスファンタジー展」は2026年12月25日まで。",
+    "source": "大阪府営大泉緑地",
+    "url": "https://oizumi.osaka-park.or.jp/cms/wp-content/uploads/2026/10/2026-12.pdf#page=1",
+    "translations": {
+      "en": {
+        "category": "Seasonal crafts",
+        "title": "Christmas decorations made with plants at Oizumi Ryokuchi Park",
+        "summary": "Christmas Fantasy, an exhibition of decorations made with flowers, plants and other natural materials, runs through December 25, 2026, at the park’s gardening information center in Osaka.",
+        "source": "Oizumi Ryokuchi Park"
+      },
+      "bn": {
+        "category": "ঋতুর হস্তশিল্প",
+        "title": "ওইজুমি রিয়োকুচি পার্কে ফুল ও গাছপালা দিয়ে তৈরি বড়দিনের সাজ",
+        "summary": "ওসাকার ওইজুমি রিয়োকুচি পার্কের উদ্যানতথ্য কেন্দ্রে ফুল, গাছপালা ও অন্যান্য প্রাকৃতিক উপকরণ দিয়ে তৈরি বড়দিনের সাজ প্রদর্শিত হচ্ছে। ‘ক্রিসমাস ফ্যান্টাসি’ প্রদর্শনী চলবে ২০২৬ সালের ২৫ ডিসেম্বর পর্যন্ত।",
+        "source": "ওইজুমি রিয়োকুচি পার্ক"
+      },
+      "ne": {
+        "category": "मौसमी हस्तकला",
+        "title": "ओइजुमी र्योकुची पार्कमा फूल र बोटबिरुवाबाट बनेका क्रिसमसका सजावट",
+        "summary": "ओसाकाको ओइजुमी र्योकुची पार्कको बागवानी सूचना केन्द्रमा फूल, बोटबिरुवा र अन्य प्राकृतिक सामग्रीबाट बनेका क्रिसमसका सजावट प्रदर्शनीमा छन्। ‘क्रिसमस फ्यान्टसी’ प्रदर्शनी २५ डिसेम्बर २०२६ सम्म चल्नेछ।",
+        "source": "ओइजुमी र्योकुची पार्क"
+      }
+    }
   }
 ]
