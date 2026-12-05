@@ -91,7 +91,9 @@ let expanded = false;
 let nativeEntered = false;
 
 function updateFullscreenLabel() {
-  fullscreenButton.textContent = fullscreenLabels[language][expanded ? 1 : 0];
+  const label = fullscreenLabels[language][expanded ? 1 : 0];
+  get('fullscreen-text').textContent = label;
+  fullscreenButton.setAttribute('aria-label', label);
   fullscreenButton.setAttribute('aria-pressed', String(expanded));
 }
 function setExpanded(value) {
@@ -163,13 +165,14 @@ languagePicker.addEventListener('change', () => {
   renderLanguage();
 });
 
-get('open').addEventListener('click', () => {
+function openBook(focusNext = true) {
   shelf.hidden = true;
   reader.hidden = false;
   page = 0;
   renderPage();
-  get('next').focus();
-});
+  if (focusNext) get('next').focus();
+}
+get('open').addEventListener('click', () => openBook());
 
 get('back').addEventListener('click', () => {
   if (expanded) closeFullscreen(false);
@@ -220,3 +223,9 @@ document.addEventListener('keydown', event => {
 });
 
 renderLanguage();
+
+if (url.searchParams.get('view') === 'fullscreen' || navigator.standalone === true ||
+    window.matchMedia('(display-mode: standalone)').matches) {
+  openBook(false);
+  setExpanded(true);
+}

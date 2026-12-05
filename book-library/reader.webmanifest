@@ -1,0 +1,19 @@
+{
+  "id": "./",
+  "name": "リリィとヌールの図書館",
+  "short_name": "レンガ村の絵本",
+  "lang": "ja",
+  "scope": "./",
+  "start_url": "./?view=fullscreen",
+  "display": "standalone",
+  "background_color": "#191713",
+  "theme_color": "#191713",
+  "icons": [
+    {
+      "src": "reader-icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
