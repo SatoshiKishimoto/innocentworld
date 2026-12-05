@@ -73,6 +73,13 @@ const languagePicker = get('lang');
 const shelf = get('shelf');
 const reader = get('reader');
 const pageImage = get('page');
+const fullscreenButton = get('fullscreen');
+const fullscreenLabels = {
+  ja: ['全画面表示', '全画面を閉じる'],
+  en: ['Full screen', 'Exit full screen'],
+  bn: ['পূর্ণ পর্দা', 'পূর্ণ পর্দা থেকে বের হন'],
+  ne: ['पूरा स्क्रिन', 'पूरा स्क्रिन बन्द गर्नुहोस्']
+};
 const url = new URL(location.href);
 let storedLanguage;
 try { storedLanguage = localStorage.getItem('iw-language'); } catch {}
@@ -80,6 +87,25 @@ let language = [url.searchParams.get('lang'), storedLanguage, navigator.language
   .find(value => Object.hasOwn(labels, value)) ?? 'ja';
 let page = 0;
 let touchStart = 0;
+let expanded = false;
+let nativeEntered = false;
+
+function updateFullscreenLabel() {
+  fullscreenButton.textContent = fullscreenLabels[language][expanded ? 1 : 0];
+  fullscreenButton.setAttribute('aria-pressed', String(expanded));
+}
+function setExpanded(value) {
+  expanded = value;
+  document.body.classList.toggle('reader-expanded', value);
+  updateFullscreenLabel();
+}
+function closeFullscreen(restoreFocus = true) {
+  setExpanded(false);
+  if (document.fullscreenElement === reader && typeof document.exitFullscreen === 'function') {
+    try { Promise.resolve(document.exitFullscreen()).catch(() => {}); } catch {}
+  }
+  if (restoreFocus && !reader.hidden) fullscreenButton.focus({ preventScroll: true });
+}
 
 function editionLanguage() {
   return Object.hasOwn(stories, language) ? language : 'en';
@@ -117,6 +143,7 @@ function renderLanguage() {
   get('book').textContent = stories[edition][0];
   get('book').lang = edition;
   get('cover').src = edition + '-0.webp';
+  updateFullscreenLabel();
   if (!reader.hidden) renderPage();
 }
 
@@ -145,9 +172,35 @@ get('open').addEventListener('click', () => {
 });
 
 get('back').addEventListener('click', () => {
+  if (expanded) closeFullscreen(false);
   shelf.hidden = false;
   reader.hidden = true;
   get('open').focus();
+});
+
+fullscreenButton.addEventListener('click', () => {
+  if (expanded) {
+    closeFullscreen();
+    return;
+  }
+  if (reader.hidden) return;
+  setExpanded(true);
+  fullscreenButton.focus({ preventScroll: true });
+  // Keep an immersive layout when this browser does not support element fullscreen.
+  if (document.fullscreenEnabled && typeof reader.requestFullscreen === 'function') {
+    try {
+      Promise.resolve(reader.requestFullscreen()).catch(() => {});
+    } catch {}
+  }
+});
+document.addEventListener('fullscreenchange', () => {
+  if (document.fullscreenElement === reader) {
+    nativeEntered = true;
+    if (!expanded) closeFullscreen();
+  } else if (nativeEntered) {
+    nativeEntered = false;
+    if (expanded) closeFullscreen();
+  }
 });
 
 get('prev').addEventListener('click', () => turn(-1));
@@ -161,6 +214,7 @@ pageImage.addEventListener('touchend', event => {
 }, { passive: true });
 document.addEventListener('keydown', event => {
   if (reader.hidden || event.target === languagePicker) return;
+  if (event.key === 'Escape' && expanded) { closeFullscreen(); return; }
   if (event.key === 'ArrowRight') turn(1);
   if (event.key === 'ArrowLeft') turn(-1);
 });

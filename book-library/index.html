@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <title>innocent world | リリィとヌールの図書館</title>
   <style>
     body{margin:0;background:#fff9ed;color:#273a49;font-family:system-ui,sans-serif;text-align:center}
@@ -18,8 +18,31 @@
     #reader[hidden],#shelf[hidden]{display:none}
     footer{padding:24px;color:#756c5b}
     #page{touch-action:pan-y}
+    #fullscreen{white-space:nowrap}
+    body.reader-expanded{overflow:hidden;overscroll-behavior:none}
+    body.reader-expanded > header, body.reader-expanded > footer{visibility:hidden}
+    .reader-expanded #reader{
+      position:fixed;inset:0;z-index:1000;margin:0;border:0;
+      width:100%;height:100%;height:100dvh;box-sizing:border-box;
+      display:grid;grid-template-rows:minmax(0,1fr) auto;gap:4px;
+      background:#191713;color:#fff9ed;
+      padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px)
+        env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);
+    }
+    .reader-expanded #page{
+      width:100%;height:100%;min-height:0;max-width:none;max-height:none;
+      object-fit:contain;border-radius:0;box-shadow:none;touch-action:pan-y;
+    }
+    .reader-expanded #reader nav{margin:0;padding:4px 8px 8px;gap:7px}
+    .reader-expanded #reader button{min-height:44px;padding:7px 11px;border-color:#a8987b}
+    .reader-expanded #reader #prev,.reader-expanded #reader #next{min-width:44px}
+    .reader-expanded #reader #note,.reader-expanded #reader #back{display:none}
+    @media (orientation:landscape) and (max-height:480px){
+      .reader-expanded #reader{gap:0}
+      .reader-expanded #reader nav{padding:2px 8px 4px}
+    }
   </style>
-  <script src="reader.js" defer></script>
+  <script src="reader.js?v=fullscreen-1" defer></script>
 </head>
 <body>
   <header>
@@ -50,6 +73,7 @@
         <button id="prev" type="button" aria-label="前のページ">‹</button>
         <span id="count" aria-live="polite"></span>
         <button id="next" type="button" aria-label="次のページ">›</button>
+        <button id="fullscreen" type="button" aria-pressed="false">全画面表示</button>
       </nav>
       <p id="note"></p>
     </section>
