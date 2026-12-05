@@ -22,7 +22,28 @@
     a{color:inherit}
     #reader[hidden],#shelf[hidden]{display:none}
     footer{padding:24px;color:#756c5b}
-    #page{touch-action:pan-y}
+    #spread{position:relative;min-width:0;min-height:0}
+    #page{width:auto;height:auto;object-fit:contain;touch-action:pan-y}
+    .flip-overlay{position:absolute;overflow:hidden;pointer-events:none;z-index:1}
+    .flip-scene{position:absolute;inset:0;perspective:1100px;perspective-origin:50% 50%}
+    .flip-fixed,.flip-leaf{position:absolute;top:0;width:50%;height:100%}
+    .flip-fixed,.flip-face{background-repeat:no-repeat;background-size:200% 100%}
+    .flip-leaf{z-index:1;transform-style:preserve-3d;will-change:transform}
+    .flip-face{
+      position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+      box-shadow:inset 0 0 12px #38240f40;
+    }
+    .flip-front{transform:translateZ(.2px)}
+    .flip-reverse{transform:rotateY(180deg) translateZ(.2px)}
+    .flip-next .flip-fixed,.flip-prev .flip-leaf{left:0}
+    .flip-next .flip-leaf,.flip-prev .flip-fixed{left:50%}
+    .flip-next .flip-fixed,.flip-prev .flip-front,.flip-next .flip-reverse{background-position:left top}
+    .flip-prev .flip-fixed,.flip-next .flip-front,.flip-prev .flip-reverse{background-position:right top}
+    .flip-next .flip-leaf{transform-origin:left center;animation:flip-next 380ms cubic-bezier(.4,.05,.22,1) both}
+    .flip-prev .flip-leaf{transform-origin:right center;animation:flip-prev 380ms cubic-bezier(.4,.05,.22,1) both}
+    @keyframes flip-next{from{transform:rotateY(0)}to{transform:rotateY(-180deg)}}
+    @keyframes flip-prev{from{transform:rotateY(0)}to{transform:rotateY(180deg)}}
+    @media(prefers-reduced-motion:reduce){.flip-overlay{display:none}}
     #fullscreen{white-space:nowrap}
     #fullscreen-icon{display:none}
     body.reader-expanded{overflow:hidden;overscroll-behavior:none}
@@ -53,7 +74,7 @@
         grid-template-columns:var(--rail) minmax(0,1fr) var(--rail);
         grid-template-rows:minmax(0,1fr);gap:0;
       }
-      .reader-expanded #page{grid-column:2}
+      .reader-expanded #spread{grid-column:2}
       .reader-expanded #reader nav{
         position:absolute;
         inset:var(--safe-top) var(--safe-right) var(--safe-bottom) var(--safe-left);
@@ -76,7 +97,7 @@
       }
     }
   </style>
-  <script src="reader.js?v=fullscreen-2" defer></script>
+  <script src="reader.js?v=page-flip-1" defer></script>
 </head>
 <body>
   <header>
@@ -101,7 +122,7 @@
       <p id="edition" hidden></p>
     </section>
     <section id="reader" hidden>
-      <img id="page" alt="">
+      <div id="spread"><img id="page" width="1296" height="648" alt=""></div>
       <nav>
         <button id="back" type="button">本棚へ</button>
         <button id="prev" type="button" aria-label="前のページ">‹</button>

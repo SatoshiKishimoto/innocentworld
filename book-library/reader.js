@@ -73,6 +73,12 @@ const languagePicker = get('lang');
 const shelf = get('shelf');
 const reader = get('reader');
 const pageImage = get('page');
+const spread = get('spread');
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+const pageCache = new Map();
+let activeFlip = null;
+let turnPending = false;
+let turnVersion = 0;
 const fullscreenButton = get('fullscreen');
 const fullscreenLabels = {
   ja: ['全画面表示', '全画面を閉じる'],
@@ -97,6 +103,7 @@ function updateFullscreenLabel() {
   fullscreenButton.setAttribute('aria-pressed', String(expanded));
 }
 function setExpanded(value) {
+  cancelTurn();
   expanded = value;
   document.body.classList.toggle('reader-expanded', value);
   updateFullscreenLabel();
@@ -125,6 +132,8 @@ function renderPage() {
     : (page * 2 - 1) + '–' + (page * 2) + ' / ' + ((last - 1) * 2);
   get('prev').disabled = page === 0;
   get('next').disabled = page === last;
+  if (page > 0) loadPage(edition + '-' + (page - 1) + '.webp');
+  if (page < last) loadPage(edition + '-' + (page + 1) + '.webp');
 }
 
 function renderLanguage() {
@@ -149,15 +158,90 @@ function renderLanguage() {
   if (!reader.hidden) renderPage();
 }
 
-function turn(offset) {
-  const last = stories[editionLanguage()].length - 1;
+function loadPage(src) {
+  if (pageCache.has(src)) return pageCache.get(src);
+  const image = new Image();
+  const ready = new Promise(resolve => {
+    image.onload = () => resolve(true);
+    image.onerror = () => { pageCache.delete(src); resolve(false); };
+    image.src = src;
+  });
+  const asset = { image, ready };
+  pageCache.set(src, asset);
+  return asset;
+}
+
+function cancelTurn() {
+  turnVersion++;
+  turnPending = false;
+  activeFlip?.remove();
+  activeFlip = null;
+}
+
+function addFlip(from, to, forwards) {
+  const stage = spread.getBoundingClientRect();
+  const rect = pageImage.getBoundingClientRect();
+  const ratio = pageImage.naturalWidth / pageImage.naturalHeight;
+  const width = Math.min(rect.width, rect.height * ratio);
+  const height = width / ratio;
+  if (!width || !height) return;
+
+  const make = (className, parent, source) => {
+    const element = document.createElement('div');
+    element.className = className;
+    if (source) element.style.backgroundImage = 'url("' + source + '")';
+    parent.appendChild(element);
+    return element;
+  };
+  const overlay = document.createElement('div');
+  overlay.className = 'flip-overlay ' + (forwards ? 'flip-next' : 'flip-prev');
+  overlay.setAttribute('aria-hidden', 'true');
+  overlay.style.left = (rect.left - stage.left + (rect.width - width) / 2) + 'px';
+  overlay.style.top = (rect.top - stage.top + (rect.height - height) / 2) + 'px';
+  overlay.style.width = width + 'px';
+  overlay.style.height = height + 'px';
+  const scene = make('flip-scene', overlay);
+  make('flip-fixed', scene, from);
+  const leaf = make('flip-leaf', scene);
+  make('flip-face flip-front', leaf, from);
+  make('flip-face flip-reverse', leaf, to);
+  const finish = () => {
+    overlay.remove();
+    if (activeFlip === overlay) activeFlip = null;
+  };
+  leaf.addEventListener('animationend', finish, { once: true });
+  setTimeout(finish, 500);
+  activeFlip = overlay;
+  spread.appendChild(overlay);
+}
+
+async function turn(offset) {
+  const edition = editionLanguage();
+  const last = stories[edition].length - 1;
   const next = Math.max(0, Math.min(last, page + offset));
-  if (next === page) return;
+  if (next === page || reader.hidden || turnPending) return;
+  activeFlip?.remove();
+  activeFlip = null;
+  const version = ++turnVersion;
+  const canAnimate = !reducedMotion.matches && pageImage.complete && pageImage.naturalWidth > 0;
+  if (canAnimate) {
+    const from = pageImage.currentSrc || pageImage.src;
+    const to = edition + '-' + next + '.webp';
+    const asset = loadPage(to);
+    turnPending = true;
+    const ready = asset.image.complete && asset.image.naturalWidth > 0 ||
+      await Promise.race([asset.ready, new Promise(resolve => setTimeout(() => resolve(false), 450))]);
+    if (version !== turnVersion) return;
+    turnPending = false;
+    if (ready && !reducedMotion.matches) addFlip(from, to, offset > 0);
+  }
   page = next;
   renderPage();
 }
 
+window.addEventListener('resize', cancelTurn);
 languagePicker.addEventListener('change', () => {
+  cancelTurn();
   language = languagePicker.value;
   try { localStorage.setItem('iw-language', language); } catch {}
   url.searchParams.set('lang', language);
@@ -166,6 +250,7 @@ languagePicker.addEventListener('change', () => {
 });
 
 function openBook(focusNext = true) {
+  cancelTurn();
   shelf.hidden = true;
   reader.hidden = false;
   page = 0;
@@ -175,6 +260,7 @@ function openBook(focusNext = true) {
 get('open').addEventListener('click', () => openBook());
 
 get('back').addEventListener('click', () => {
+  cancelTurn();
   if (expanded) closeFullscreen(false);
   shelf.hidden = false;
   reader.hidden = true;
