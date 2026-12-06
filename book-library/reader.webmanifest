@@ -4,7 +4,7 @@
   "short_name": "レンガ村の絵本",
   "lang": "ja",
   "scope": "./",
-  "start_url": "./?view=fullscreen",
+  "start_url": "./",
   "display": "standalone",
   "background_color": "#191713",
   "theme_color": "#191713",

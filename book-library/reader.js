@@ -267,7 +267,12 @@ function openBook(focusNext = true) {
   renderPage();
   if (focusNext) get('next').focus();
 }
-get('open').addEventListener('click', () => openBook());
+get('open').addEventListener('click', () => {
+  const immersive = navigator.standalone === true ||
+    window.matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches;
+  openBook(!immersive);
+  if (immersive) setExpanded(true);
+});
 
 get('back').addEventListener('click', () => {
   cancelTurn();
@@ -319,9 +324,3 @@ document.addEventListener('keydown', event => {
 });
 
 renderLanguage();
-
-if (url.searchParams.get('view') === 'fullscreen' || navigator.standalone === true ||
-    window.matchMedia('(display-mode: standalone)').matches) {
-  openBook(false);
-  setExpanded(true);
-}
