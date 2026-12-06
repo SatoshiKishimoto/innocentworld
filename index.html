@@ -4,25 +4,186 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#182c2a">
-<meta name="description" content="季節のニュース、今日の天気と占い。レンガ村の物語とARパレードも楽しめる innocent world の公式ページ。">
-<title>innocent world｜季節の便りとレンガ村</title>
+<meta name="description" content="岸本 暁（Satoshi Kishimoto）が手がける innocent world の公式サイト。レンガ村の絵本3冊、ARパレード、innocent world recordsの音楽を紹介します。">
+<title>innocent world｜岸本 暁の絵本・音楽・AR</title>
 <link rel="icon" href="icon-192.png">
-<link rel="stylesheet" href="portal/style.css?v=6">
+<link rel="stylesheet" href="portal/style.css?v=7">
 <script>
   const query = new URLSearchParams(location.search);
   if (['ar', 'chars', 'check', 'v'].some(key => query.has(key))) {
     location.replace('ar.html' + location.search + location.hash);
   }
 </script>
-<script src="portal/languages.js?v=7" defer></script>
+<script src="portal/languages.js?v=8" defer></script>
 <script src="portal/characters-languages.js?v=6" defer></script>
-<script src="portal/app.js?v=10" defer></script>
+<script src="portal/app.js?v=11" defer></script>
+<link rel="canonical" href="https://satoshikishimoto.github.io/innocentworld/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="innocent world">
+<meta property="og:title" content="innocent world｜岸本 暁の絵本・音楽・AR">
+<meta property="og:description" content="岸本 暁（Satoshi Kishimoto）が手がける innocent world の公式サイト。レンガ村の絵本3冊、ARパレード、innocent world recordsの音楽を紹介します。">
+<meta property="og:url" content="https://satoshikishimoto.github.io/innocentworld/">
+<meta property="og:image" content="https://satoshikishimoto.github.io/innocentworld/portal/innocent-world-logo.webp">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://satoshikishimoto.github.io/innocentworld/#website",
+      "url": "https://satoshikishimoto.github.io/innocentworld/",
+      "name": "innocent world",
+      "inLanguage": [
+        "ja",
+        "en",
+        "bn",
+        "ne"
+      ],
+      "creator": {
+        "@id": "https://satoshikishimoto.github.io/innocentworld/#satoshi-kishimoto"
+      },
+      "about": {
+        "@id": "https://satoshikishimoto.github.io/innocentworld/#project"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://satoshikishimoto.github.io/innocentworld/#satoshi-kishimoto",
+      "name": "岸本 暁",
+      "alternateName": "Satoshi Kishimoto",
+      "sameAs": [
+        "https://kishimotoland.com/",
+        "https://note.com/kishimotoland"
+      ]
+    },
+    {
+      "@type": "CreativeWorkSeries",
+      "@id": "https://satoshikishimoto.github.io/innocentworld/#project",
+      "name": "innocent world",
+      "url": "https://satoshikishimoto.github.io/innocentworld/#about",
+      "creator": {
+        "@id": "https://satoshikishimoto.github.io/innocentworld/#satoshi-kishimoto"
+      },
+      "hasPart": [
+        {
+          "@id": "https://satoshikishimoto.github.io/innocentworld/book-library/#niko"
+        },
+        {
+          "@id": "https://satoshikishimoto.github.io/innocentworld/book-library/red-bookmark/"
+        },
+        {
+          "@id": "https://satoshikishimoto.github.io/innocentworld/book-library/luke-rain/"
+        },
+        {
+          "@id": "https://satoshikishimoto.github.io/innocentworld/ar.html"
+        },
+        {
+          "@id": "https://satoshikishimoto.github.io/innocentworld/#nicoha"
+        },
+        {
+          "@id": "https://satoshikishimoto.github.io/innocentworld/#kanoria"
+        }
+      ]
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://satoshikishimoto.github.io/innocentworld/#records",
+      "name": "innocent world records",
+      "url": "https://satoshikishimoto.github.io/innocentworld/#records"
+    },
+    {
+      "@type": "Book",
+      "@id": "https://satoshikishimoto.github.io/innocentworld/book-library/#niko",
+      "name": "ニコのちいさなパン",
+      "url": "https://satoshikishimoto.github.io/innocentworld/book-library/#niko",
+      "creator": {
+        "@id": "https://satoshikishimoto.github.io/innocentworld/#satoshi-kishimoto"
+      },
+      "inLanguage": [
+        "ja",
+        "en"
+      ],
+      "alternateName": "Niko’s Little Loaf"
+    },
+    {
+      "@type": "Book",
+      "@id": "https://satoshikishimoto.github.io/innocentworld/book-library/red-bookmark/",
+      "name": "リリィと ヌールと あかいしおり",
+      "url": "https://satoshikishimoto.github.io/innocentworld/book-library/red-bookmark/",
+      "creator": {
+        "@id": "https://satoshikishimoto.github.io/innocentworld/#satoshi-kishimoto"
+      },
+      "alternateName": "Lily, Noor, and the Red Bookmark",
+      "inLanguage": [
+        "ja",
+        "en"
+      ]
+    },
+    {
+      "@type": "Book",
+      "@id": "https://satoshikishimoto.github.io/innocentworld/book-library/luke-rain/",
+      "name": "ルークと あめあがりの おと",
+      "url": "https://satoshikishimoto.github.io/innocentworld/book-library/luke-rain/",
+      "creator": {
+        "@id": "https://satoshikishimoto.github.io/innocentworld/#satoshi-kishimoto"
+      },
+      "alternateName": "Luke and the Sound After the Rain",
+      "inLanguage": [
+        "ja",
+        "en"
+      ]
+    },
+    {
+      "@type": "CreativeWork",
+      "@id": "https://satoshikishimoto.github.io/innocentworld/ar.html",
+      "name": "レンガ村のARパレード",
+      "url": "https://satoshikishimoto.github.io/innocentworld/ar.html",
+      "creator": {
+        "@id": "https://satoshikishimoto.github.io/innocentworld/#satoshi-kishimoto"
+      },
+      "alternateName": "Renga Village AR Parade"
+    },
+    {
+      "@type": "MusicRecording",
+      "@id": "https://satoshikishimoto.github.io/innocentworld/#nicoha",
+      "name": "Merry Christmas for me",
+      "url": "https://www.youtube.com/watch?v=oeRi5Lj0in8",
+      "byArtist": {
+        "@type": "MusicGroup",
+        "name": "NICOHA"
+      },
+      "publisher": {
+        "@id": "https://satoshikishimoto.github.io/innocentworld/#records"
+      }
+    },
+    {
+      "@type": "MusicRecording",
+      "@id": "https://satoshikishimoto.github.io/innocentworld/#kanoria",
+      "name": "青信号の向こう",
+      "byArtist": {
+        "@type": "MusicGroup",
+        "name": "KANORIA"
+      },
+      "publisher": {
+        "@id": "https://satoshikishimoto.github.io/innocentworld/#records"
+      },
+      "alternateName": "Beyond the Green Light",
+      "subjectOf": {
+        "@type": "Article",
+        "url": "https://kishimotoland.com/archives/1083869403.html",
+        "name": "【innocent world records】クリスマスソングを作ってみました"
+      }
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <header class="masthead">
   <a class="brand" href="./">innocent world</a>
   <nav aria-label="サイト内ナビゲーション" data-nav-label>
-    <a href="#daily" data-text="daily">今日の情報</a><a href="#news" data-text="news">美しいニュース</a><a href="#explore" data-text="explore">物語とAR</a>
+    <a href="#about"><span class="iw-ja">作品と制作者</span><span class="iw-en" lang="en">About &amp; works</span></a><a href="#daily" data-text="daily">今日の情報</a><a href="#news" data-text="news">美しいニュース</a><a href="#explore" data-text="explore">物語とAR</a>
   </nav>
   <div class="language-picker">
     <label for="portal-language" data-text="language">言語</label>
@@ -41,6 +202,38 @@
       <h1 id="hero-title">innocent world</h1>
       <a class="button" href="ar.html" data-text="startAR">ARパレードを体験する</a>
       <a class="hero-link" href="story/" data-text="story">レンガ村の物語</a>
+    </div>
+  </section>
+  <section id="about" class="section iw-about" aria-labelledby="iw-about-title">
+    <div class="iw-intro">
+      <p class="iw-kicker"><span class="iw-ja">innocent world について</span><span class="iw-en" lang="en">About innocent world</span></p>
+      <h2 id="iw-about-title"><span class="iw-ja">岸本 暁が手がける絵本・音楽・AR</span><span class="iw-en" lang="en">Picture books, music, and AR by Satoshi Kishimoto</span></h2>
+      <div class="iw-ja">
+        <p>innocent worldは、岸本 暁（Satoshi Kishimoto）が手がける創作プロジェクトです。レンガ村を舞台にした絵本とARパレードを公開しています。音楽は innocent world records として、NICOHAとKANORIAの作品を発表しています。</p>
+      </div>
+      <div class="iw-en" lang="en">
+        <p>innocent world is a creative project by Satoshi Kishimoto (岸本 暁). Explore the picture books and augmented-reality parade set in Renga Village, or discover music by NICOHA and KANORIA, released through innocent world records.</p>
+      </div>
+      <p class="iw-author"><a href="https://kishimotoland.com/">Kishimotoland</a><a href="https://note.com/kishimotoland">岸本 暁の note</a></p>
+    </div>
+    <div class="iw-works">
+      <section class="card">
+        <h3><span class="iw-ja">レンガ村の絵本・AR</span><span class="iw-en" lang="en">Renga Village books and AR</span></h3>
+        <ul>
+          <li><a href="book-library/index.html?shelf=4#niko" data-iw-book="niko"><span class="iw-ja">ニコのちいさなパン</span><span class="iw-en" lang="en">Niko’s Little Loaf</span></a></li>
+          <li><a href="book-library/red-bookmark/" data-iw-book="red-bookmark"><span class="iw-ja">リリィと ヌールと あかいしおり</span><span class="iw-en" lang="en">Lily, Noor, and the Red Bookmark</span></a></li>
+          <li><a href="book-library/luke-rain/" data-iw-book="luke-rain"><span class="iw-ja">ルークと あめあがりの おと</span><span class="iw-en" lang="en">Luke and the Sound After the Rain</span></a></li>
+          <li><a href="ar.html"><span class="iw-ja">レンガ村のARパレード</span><span class="iw-en" lang="en">Renga Village AR Parade</span></a></li>
+        </ul>
+      </section>
+      <section class="card" id="records">
+        <h3>innocent world records</h3>
+        <p><span class="iw-ja">発表作品</span><span class="iw-en" lang="en">Music releases</span></p>
+        <ul>
+          <li><a href="https://www.youtube.com/watch?v=oeRi5Lj0in8">NICOHA「Merry Christmas for me」</a></li>
+          <li><a href="https://kishimotoland.com/archives/1083869403.html">KANORIA<span class="iw-ja">「青信号の向こう」の作品紹介</span><span class="iw-en" lang="en"> “Beyond the Green Light” (about the song)</span></a> <small class="iw-ja">（MVは現在非公開）</small><small class="iw-en" lang="en">(Music video is currently private)</small></li>
+        </ul>
+      </section>
     </div>
   </section>
   <section id="daily" class="section" aria-labelledby="daily-title">

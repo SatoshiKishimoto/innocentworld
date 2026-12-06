@@ -23,6 +23,7 @@
     img{display:block;max-width:100%;max-height:72vh;margin:auto;border-radius:5px;box-shadow:0 4px 18px #5b452322}
     .shelf-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;max-width:910px;margin:auto}
     .book-card{display:grid;grid-template-rows:auto 1fr auto;gap:12px;justify-items:center;align-items:center;box-sizing:border-box;font:inherit;min-width:0;padding:14px;border:1px solid #c6b493;border-radius:12px;background:white;color:#273a49;text-decoration:none}
+    .niko-anchor{position:absolute}
     .book-card:hover{background:#fff6e6}
     .book-card:focus-visible{outline:3px solid #355774;outline-offset:3px}
     .book-card img{width:100%;height:clamp(150px,28vw,265px);object-fit:contain;max-height:none;box-shadow:none}
@@ -107,7 +108,9 @@
       }
     }
   </style>
-  <script src="reader.js?v=luke-library-1" defer></script>
+  <script src="reader.js?v=official-links-1" defer></script>
+<link rel="canonical" href="https://satoshikishimoto.github.io/innocentworld/book-library/">
+<meta name="description" content="レンガ村の絵本を日本語・英語で読める公式図書館。『ニコのちいさなパン』『リリィと ヌールと あかいしおり』『ルークと あめあがりの おと』。">
 </head>
 <body>
   <header>
@@ -126,6 +129,7 @@
       <p id="welcome" style="line-height:1.9;margin:0 auto 24px;max-width:36em"></p>
       <div class="shelf-grid">
         <button class="book-card" id="open" type="button">
+          <span id="niko" class="niko-anchor" aria-hidden="true"></span>
           <img id="cover" src="ja-0.webp" alt="">
           <strong id="book">ニコのちいさなパン</strong>
           <span id="read">えほんをよむ</span>

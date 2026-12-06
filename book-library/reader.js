@@ -279,6 +279,10 @@ get('back').addEventListener('click', () => {
   if (expanded) closeFullscreen(false);
   shelf.hidden = false;
   reader.hidden = true;
+  if (url.hash === '#niko') {
+    url.hash = '';
+    history.replaceState(null, '', url);
+  }
   get('open').focus();
 });
 
@@ -324,3 +328,4 @@ document.addEventListener('keydown', event => {
 });
 
 renderLanguage();
+if (url.hash === '#niko') openBook(false);

@@ -2,8 +2,8 @@
 
 const portalLanguages = ['en', 'bn', 'ne'];
 const portalText = {
-  title: ['innocent world | Seasonal notes and Brick Village', 'innocent world | ঋতুর খবর ও ইটের গ্রাম', 'innocent world | मौसमी खबर र इँटाको गाउँ'],
-  description: ['Seasonal news, weather, daily fortunes, the Brick Village story and an AR parade.', 'ঋতুর খবর, আবহাওয়া, দৈনিক ভাগ্যফল, ইটের গ্রামের গল্প ও এআর প্যারেড।', 'मौसमी खबर, मौसम, दैनिक भाग्यफल, इँटाको गाउँको कथा र एआर परेड।'],
+  title: ['innocent world | Picture books, music, and AR by Satoshi Kishimoto', 'innocent world | ঋতুর খবর ও ইটের গ্রাম', 'innocent world | मौसमी खबर र इँटाको गाउँ'],
+  description: ['The official innocent world site by Satoshi Kishimoto, featuring Renga Village picture books, an AR parade, and music from innocent world records.', 'ঋতুর খবর, আবহাওয়া, দৈনিক ভাগ্যফল, ইটের গ্রামের গল্প ও এআর প্যারেড।', 'मौसमी खबर, मौसम, दैनिक भाग्यफल, इँटाको गाउँको कथा र एआर परेड।'],
   nav: ['Main navigation', 'মূল নেভিগেশন', 'मुख्य नेभिगेसन'],
   language: ['Language', 'ভাষা', 'भाषा'],
   daily: ['Today', 'আজকের তথ্য', 'आजको जानकारी'],

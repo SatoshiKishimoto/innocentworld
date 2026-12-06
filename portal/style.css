@@ -94,3 +94,16 @@ footer { padding: 1.4rem 5vw; background: #192c2a; color: #fff9e8; font-family: 
 .language-picker select { padding: .35rem .45rem; font: inherit; color: var(--ink); background: white; border: 1px solid var(--line); border-radius: .3rem; }
 .rain-periods dt { white-space: nowrap; }
 .forecast-grid { gap: .65rem; }
+
+/* Creator and direct work links. The default Japanese copy is readable without JS. */
+html:lang(ja) .iw-en,html:not(:lang(ja)) .iw-ja{display:none}
+.iw-about{scroll-margin-top:1rem}
+.iw-intro{max-width:48rem;margin-bottom:1.2rem}
+.iw-intro h2{font-size:clamp(1.3rem,3.3vw,1.85rem);line-height:1.4;margin:.28rem 0 .55rem}
+.iw-intro p,.iw-works p{line-height:1.7}
+.iw-kicker{font-weight:700;margin:0;color:var(--muted)}
+.iw-author{display:flex;flex-wrap:wrap;gap:.35rem 1.15rem}
+.iw-works{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:1rem}
+.iw-works ul{padding-inline-start:1.3rem;margin:.5rem 0 0}
+.iw-works a,.iw-author a{overflow-wrap:anywhere;text-decoration-thickness:.08em;text-underline-offset:.18em}
+.iw-works a{display:inline-block;padding:.25rem 0}
