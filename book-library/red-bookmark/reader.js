@@ -59,7 +59,7 @@ function turn(dir){const t=i+dir;if(t<0||t>=count)return;
 function localize(){
  const s=STORY[lang];document.documentElement.lang=lang;
  document.title=s.title+' | innocent world';get('lang').value=lang;
- get('library').textContent=s.library;get('library').href='../?lang='+lang;
+ get('library').textContent=s.library;get('library').href='../index.html?shelf=2&lang='+lang;
  get('prev').textContent=s.prev;get('next').textContent=s.next;
  get('full').textContent=document.body.classList.contains('expanded')?s.exit:s.full;
  controls.setAttribute('aria-label',lang==='ja'?'ページ':'Page');

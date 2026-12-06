@@ -31,7 +31,7 @@ function setLanguage(next) {
   languageIndex = portalLanguages.indexOf(next);
   document.documentElement.lang = next;
   languagePicker.value = next;
-  document.querySelector('#library-link').href = 'book-library/?lang=' + next;
+  document.querySelector('#library-link').href = 'book-library/index.html?shelf=2&lang=' + next;
   document.title = translate('title', japaneseTitle);
   descriptionMeta.content = translate('description', japaneseDescription);
   navigation.setAttribute('aria-label', translate('nav', japaneseNavigation));
