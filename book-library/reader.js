@@ -1,6 +1,7 @@
 'use strict';
 
 function pageSrc(index) {
+  const edition = editionLanguage();
   return edition + '-' + index + '.webp' + (edition === 'ja' && index === 13 ? '?v=hiragana-1' : '');
 }
 
