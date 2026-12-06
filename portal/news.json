@@ -138,5 +138,33 @@
         "source": "ओइजुमी र्योकुची पार्क"
       }
     }
+  },
+  {
+    "date": "2026-12-07",
+    "category": "自然",
+    "title": "新潟・鳥屋野潟の冬空に、コハクチョウの群れ",
+    "summary": "新潟県立鳥屋野潟公園の12月4日の調査で、コハクチョウ2,125羽が確認されました。公園の公式サイトでは、観察舎の上をV字の隊列で飛ぶハクチョウの写真も紹介しています。",
+    "source": "新潟県立鳥屋野潟公園",
+    "url": "https://www.toyanogata-park.com/9046/",
+    "translations": {
+      "en": {
+        "category": "Nature",
+        "title": "Tundra swans take to the winter skies over Niigata",
+        "summary": "Toyanogata Park recorded 2,125 tundra swans on December 4, 2026. The park’s official website also shares a photograph of swans flying in a V formation above the observation shelter.",
+        "source": "Niigata Prefectural Toyanogata Park"
+      },
+      "bn": {
+        "category": "প্রকৃতি",
+        "title": "নিইগাতার শীতের আকাশে টুন্ড্রা রাজহাঁসের ঝাঁক",
+        "summary": "তোয়ানোগাতা পার্কের ২০২৬ সালের ৪ ডিসেম্বরের গণনায় ২,১২৫টি টুন্ড্রা রাজহাঁস দেখা গেছে। পার্কের সরকারি ওয়েবসাইটে পর্যবেক্ষণকক্ষের ওপর দিয়ে V-আকৃতিতে উড়ে যাওয়া রাজহাঁসের ছবিও রয়েছে।",
+        "source": "নিইগাতা প্রিফেকচারের তোয়ানোগাতা পার্ক"
+      },
+      "ne": {
+        "category": "प्रकृति",
+        "title": "निइगाताको हिउँदे आकाशमा टुन्ड्रा हंसको बथान",
+        "summary": "तोयानोगाता पार्कले ४ डिसेम्बर २०२६ को गणनामा २,१२५ वटा टुन्ड्रा हंस अभिलेख गरेको छ। पार्कको आधिकारिक वेबसाइटमा अवलोकन कक्षमाथि V आकारमा उडिरहेका हंसको तस्बिर पनि छ।",
+        "source": "निइगाता प्रिफेक्चरको तोयानोगाता पार्क"
+      }
+    }
   }
 ]
