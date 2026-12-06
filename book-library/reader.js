@@ -1,5 +1,9 @@
 'use strict';
 
+function pageSrc(index) {
+  return edition + '-' + index + '.webp' + (edition === 'ja' && index === 13 ? '?v=hiragana-1' : '');
+}
+
 const stories = {
   "ja": [
     "ニコのちいさなパン",
@@ -37,7 +41,7 @@ const stories = {
 
 const labels = {
   ja: {
-    heading: 'リリィとヌールの図書館', tag: 'ここは、やさしさでできた世界。',
+    heading: 'リリィとヌールの図書館', tag: 'ここは、やさしさでできたせかい。',
     read: 'えほんをよむ', back: '本棚へ', cover: '表紙', backCover: '裏表紙',
     welcome: 'きょうは、どんなおはなしをよみましょうか。だいすきなひとと、いっしょに。',
     note: '左右のボタン、またはスワイプでページをめくれます。',
@@ -124,7 +128,7 @@ function renderPage() {
   const edition = editionLanguage();
   const text = labels[language];
   const last = stories[edition].length - 1;
-  pageImage.src = edition + '-' + page + '.webp';
+  pageImage.src = pageSrc(page);
   pageImage.lang = edition;
   pageImage.alt = stories[edition][page] || stories[edition][0];
   get('count').textContent = page === 0 ? text.cover
@@ -132,8 +136,8 @@ function renderPage() {
     : (page * 2 - 1) + '–' + (page * 2) + ' / ' + ((last - 1) * 2);
   get('prev').disabled = page === 0;
   get('next').disabled = page === last;
-  if (page > 0) loadPage(edition + '-' + (page - 1) + '.webp');
-  if (page < last) loadPage(edition + '-' + (page + 1) + '.webp');
+  if (page > 0) loadPage(pageSrc(page - 1));
+  if (page < last) loadPage(pageSrc(page + 1));
 }
 
 function renderLanguage() {
@@ -153,7 +157,7 @@ function renderLanguage() {
   get('edition').textContent = text.edition ?? '';
   get('book').textContent = stories[edition][0];
   get('book').lang = edition;
-  get('cover').src = edition + '-0.webp';
+  get('cover').src = pageSrc(0);
   updateFullscreenLabel();
   if (!reader.hidden) renderPage();
 }
@@ -226,7 +230,7 @@ async function turn(offset) {
   const canAnimate = !reducedMotion.matches && pageImage.complete && pageImage.naturalWidth > 0;
   if (canAnimate) {
     const from = pageImage.currentSrc || pageImage.src;
-    const to = edition + '-' + next + '.webp';
+    const to = pageSrc(next);
     const asset = loadPage(to);
     turnPending = true;
     const ready = asset.image.complete && asset.image.naturalWidth > 0 ||
