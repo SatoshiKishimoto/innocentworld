@@ -34,9 +34,56 @@ h1,h2,p{margin:0}h1{font-size:clamp(1.5rem,3.9vw,3rem);line-height:1.34;margin:.
 @keyframes fixed-half{0%,49.999%{opacity:1}50%,100%{opacity:0}}
 @keyframes paper-shadow{0%,100%{opacity:0}50%{opacity:1}}
 @media(max-width:690px) and (orientation:portrait){#reader{align-content:start}.paper{grid-template-columns:1fr;min-height:0}.cover .illustration{order:0}.letters{padding:19px 20px 23px}.back{min-height:min(430px,70svh)}.illustration{max-height:min(47svh,410px)}}
-body.expanded{overflow:hidden}body.expanded #reader{background:#efe3cd;position:fixed;inset:0;max-width:none;width:100%;overflow:auto}
-body.expanded .book{max-width:1090px}
+
 @media(orientation:landscape) and (max-height:570px){
  #reader{align-content:start;min-height:100svh;gap:6px}.tools{font-size:.76rem}.paper{min-height:0}.settings :is(select,button),.tools a,#controls button{min-height:36px;padding:.25rem .65rem}.illustration{max-height:calc(100svh - 108px)}.letters{padding:12px clamp(13px,3vw,38px)}.letters p{font-size:clamp(.88rem,2.14vh,1.1rem);line-height:1.48}.letters p+p{margin-top:.3em}h2{font-size:1.05rem;margin:0 0 .48em}h1{font-size:clamp(1.12rem,4vh,1.9rem);margin:.28em 0 .48em}.back{min-height:calc(100svh - 115px);padding:12px}.back img{max-width:55%;width:min(440px,55%)}
 }
 @media(prefers-reduced-motion:reduce){.flip-deck{display:none}}
+
+/* Fit the whole spread between safe-area controls, including standalone iOS. */
+body.expanded{overflow:hidden;overscroll-behavior:none;background:#efe3cd}
+body.expanded #reader{
+ position:fixed;inset:0;width:100%;height:100%;height:100dvh;min-height:0;overflow:hidden;
+ grid-template-rows:auto minmax(0,1fr) auto;align-content:stretch;gap:5px;
+ padding:max(4px,env(safe-area-inset-top)) max(4px,env(safe-area-inset-right))
+         max(4px,env(safe-area-inset-bottom)) max(4px,env(safe-area-inset-left));
+ background:#efe3cd;
+}
+.expanded .tools{max-width:1090px;justify-content:flex-end}
+.expanded #library,.expanded .settings label,.expanded #lang{display:none}
+.expanded #full,.expanded #controls button{min-height:44px;padding:.25rem .75rem}
+.expanded .book{max-width:1090px;min-height:0;align-self:stretch;border-radius:10px;box-shadow:none}
+.expanded .paper{height:100%;min-height:0;grid-template-rows:minmax(0,1fr)}
+.expanded .illustration{width:100%;height:100%;min-height:0;max-height:none;aspect-ratio:auto}
+.expanded .letters{max-height:100%;overflow:auto;overscroll-behavior:contain}
+.expanded .back img{max-height:100%;object-fit:contain}
+.expanded .back{grid-template-rows:auto minmax(0,1fr) auto;padding:clamp(12px,4vw,50px);align-content:center}
+.expanded .flip-fixed.left,.expanded .flip-front.left,.expanded .flip-back.left{border-radius:10px 0 0 10px}
+.expanded .flip-fixed.right,.expanded .flip-front.right,.expanded .flip-back.right{border-radius:0 10px 10px 0}
+@media(orientation:portrait){
+ .expanded .paper:not(.back){grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) fit-content(52%)}
+ .expanded .cover .illustration{order:0}
+ .expanded .letters{width:100%;max-width:42rem;justify-self:center;padding:clamp(9px,2.7vw,23px) clamp(14px,4vw,34px)}
+ .expanded .letters p{line-height:1.55}
+ .expanded h1{margin:.25em 0 .35em;font-size:clamp(1.2rem,5vw,2rem)}
+ .expanded h2{margin-bottom:.35em}
+}
+@media(orientation:landscape) and (max-height:500px){
+ body.expanded #reader{
+  --rail:48px;
+  grid-template-columns:var(--rail) minmax(0,1fr) var(--rail);
+  grid-template-rows:minmax(0,1fr);column-gap:4px;
+ }
+ .expanded .book{grid-column:2;grid-row:1}
+ .expanded .tools,.expanded #controls{
+  position:absolute;inset:max(4px,env(safe-area-inset-top)) max(4px,env(safe-area-inset-right))
+             max(4px,env(safe-area-inset-bottom)) max(4px,env(safe-area-inset-left));
+  width:auto;max-width:none;display:block;pointer-events:none;
+ }
+ .expanded #full,.expanded #prev,.expanded #next{position:absolute;width:44px;height:44px;padding:0;pointer-events:auto;font-size:0}
+ .expanded #full{right:2px;top:0;z-index:8}.expanded #full::after{content:"×";font-size:22px}
+ .expanded #prev,.expanded #next{top:50%;transform:translateY(-50%)}
+ .expanded #prev{left:2px}.expanded #prev::after{content:"‹";font-size:25px}
+ .expanded #next{right:2px}.expanded #next::after{content:"›";font-size:25px}
+ .expanded #count{position:absolute;right:0;bottom:3px;min-width:0;width:var(--rail);font-size:11px}
+}

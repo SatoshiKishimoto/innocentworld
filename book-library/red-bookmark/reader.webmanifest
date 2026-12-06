@@ -1,0 +1,12 @@
+{
+  "id": "./",
+  "name": "リリィと ヌールと あかいしおり",
+  "short_name": "あかいしおり",
+  "lang": "ja",
+  "scope": "./",
+  "start_url": "./?view=fullscreen",
+  "display": "standalone",
+  "background_color": "#efe3cd",
+  "theme_color": "#f5ead5",
+  "icons": [{"src": "../reader-icon.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}]
+}

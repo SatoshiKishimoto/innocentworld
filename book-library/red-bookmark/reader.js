@@ -2,6 +2,7 @@
 const get=id=>document.getElementById(id);
 const pageEl=get('page'), book=get('book'), controls=get('controls');
 const params=new URLSearchParams(location.search), requested=params.get('lang');
+const standalone=navigator.standalone===true || matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches;
 let lang=requested==='en'||requested==='bn'||requested==='ne'?'en':'ja',i=0,leaf,start=null;
 const count=STORY.pages.length+2;
 const motion=matchMedia('(prefers-reduced-motion: reduce)');
@@ -67,9 +68,9 @@ function localize(){
 get('lang').onchange=()=>{lang=get('lang').value;leaf?.remove();
  const u=new URL(location.href);u.searchParams.set('lang',lang);try{history.replaceState(null,'',u)}catch{}localize()};
 get('prev').onclick=()=>turn(-1);get('next').onclick=()=>turn(1);
-function setFull(on){document.body.classList.toggle('expanded',on);get('full').setAttribute('aria-pressed',String(on));get('full').textContent=STORY[lang][on?'exit':'full']}
+function setFull(on){leaf?.remove();leaf=null;document.body.classList.toggle('expanded',on);get('full').setAttribute('aria-pressed',String(on));get('full').textContent=STORY[lang][on?'exit':'full']}
 get('full').onclick=()=>{const on=!document.body.classList.contains('expanded');setFull(on);
- if(on&&get('reader').requestFullscreen){try{get('reader').requestFullscreen().catch(()=>{})}catch{}}
+ if(on&&!standalone&&get('reader').requestFullscreen){try{get('reader').requestFullscreen().catch(()=>{})}catch{}}
  if(!on&&document.fullscreenElement)document.exitFullscreen().catch(()=>{})};
 let entered=false;document.addEventListener('fullscreenchange',()=>{if(document.fullscreenElement)entered=true;else if(entered){entered=false;setFull(false)}});
 document.addEventListener('keydown',e=>{
@@ -80,3 +81,4 @@ book.addEventListener('pointerdown',e=>{if(e.isPrimary){start={id:e.pointerId,x:
 book.addEventListener('pointercancel',()=>{start=null});
 book.addEventListener('pointerup',e=>{if(!start||start.id!==e.pointerId)return;const dx=e.clientX-start.x,dy=e.clientY-start.y;start=null;if(Math.abs(dx)>40&&Math.abs(dx)>1.26*Math.abs(dy))turn(dx<0?1:-1)});
 localize();
+if(standalone || params.get('view')==='fullscreen')setFull(true);
