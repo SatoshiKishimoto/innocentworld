@@ -265,14 +265,9 @@ function openBook(focusNext = true) {
   reader.hidden = false;
   page = 0;
   renderPage();
-  if (focusNext) get('next').focus();
+  if (focusNext) get('next').focus({ preventScroll: true });
 }
-get('open').addEventListener('click', () => {
-  const immersive = navigator.standalone === true ||
-    window.matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches;
-  openBook(!immersive);
-  if (immersive) setExpanded(true);
-});
+get('open').addEventListener('click', () => openBook());
 
 get('back').addEventListener('click', () => {
   cancelTurn();
