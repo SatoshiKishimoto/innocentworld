@@ -164,6 +164,11 @@ function renderLanguage() {
     ? 'リリィと ヌールと あかいしおり' : 'Lily, Noor, and the Red Bookmark';
   get('red-bookmark-title').lang = edition;
   get('red-bookmark-read').textContent = text.read;
+  get('luke-rain').href = 'luke-rain/?lang=' + language;
+  get('luke-rain-title').textContent = edition === 'ja'
+    ? 'ルークと あめあがりの おと' : 'Luke and the Sound After the Rain';
+  get('luke-rain-title').lang = edition;
+  get('luke-rain-read').textContent = text.read;
   updateFullscreenLabel();
   if (!reader.hidden) renderPage();
 }
