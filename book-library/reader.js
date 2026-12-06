@@ -159,6 +159,11 @@ function renderLanguage() {
   get('book').textContent = stories[edition][0];
   get('book').lang = edition;
   get('cover').src = pageSrc(0);
+  get('red-bookmark').href = 'red-bookmark/?lang=' + language;
+  get('red-bookmark-title').textContent = edition === 'ja'
+    ? 'リリィと ヌールと あかいしおり' : 'Lily, Noor, and the Red Bookmark';
+  get('red-bookmark-title').lang = edition;
+  get('red-bookmark-read').textContent = text.read;
   updateFullscreenLabel();
   if (!reader.hidden) renderPage();
 }

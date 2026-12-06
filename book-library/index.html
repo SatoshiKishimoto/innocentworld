@@ -21,7 +21,13 @@
     button:disabled{opacity:.4}
     main{max-width:1100px;margin:auto;padding:12px}
     img{display:block;max-width:100%;max-height:72vh;margin:auto;border-radius:5px;box-shadow:0 4px 18px #5b452322}
-    #cover{max-height:340px}
+    .shelf-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:16px;max-width:820px;margin:auto}
+    .book-card{display:grid;grid-template-rows:auto 1fr auto;gap:12px;justify-items:center;align-items:center;box-sizing:border-box;font:inherit;min-width:0;padding:14px;border:1px solid #c6b493;border-radius:12px;background:white;color:#273a49;text-decoration:none}
+    .book-card:hover{background:#fff6e6}
+    .book-card:focus-visible{outline:3px solid #355774;outline-offset:3px}
+    .book-card img{width:100%;height:clamp(150px,28vw,265px);object-fit:contain;max-height:none;box-shadow:none}
+    .book-card strong{font-size:clamp(1.08rem,3vw,1.4rem);line-height:1.45}
+    .new-book-cover{background:#f9efe0}
     nav{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;margin:18px}
     a{color:inherit}
     #reader[hidden],#shelf[hidden]{display:none}
@@ -101,7 +107,7 @@
       }
     }
   </style>
-  <script src="reader.js?v=hiragana-2" defer></script>
+  <script src="reader.js?v=red-bookmark-1" defer></script>
 </head>
 <body>
   <header>
@@ -118,11 +124,18 @@
   <main>
     <section id="shelf">
       <p id="welcome" style="line-height:1.9;margin:0 auto 24px;max-width:36em"></p>
-      <button id="open" type="button">
-        <img id="cover" src="ja-0.webp" alt="">
-        <strong id="book" style="display:block;font-size:1.5em;margin:0.83em 0">ニコのちいさなパン</strong>
-        <span id="read">えほんをよむ</span>
-      </button>
+      <div class="shelf-grid">
+        <button class="book-card" id="open" type="button">
+          <img id="cover" src="ja-0.webp" alt="">
+          <strong id="book">ニコのちいさなパン</strong>
+          <span id="read">えほんをよむ</span>
+        </button>
+        <a class="book-card" id="red-bookmark" href="red-bookmark/?lang=ja">
+          <img class="new-book-cover" src="red-bookmark/art/p-0.webp" alt="" width="750" height="750">
+          <strong id="red-bookmark-title">リリィと ヌールと あかいしおり</strong>
+          <span id="red-bookmark-read">えほんをよむ</span>
+        </a>
+      </div>
       <p id="edition" hidden></p>
     </section>
     <section id="reader" hidden>
