@@ -61,7 +61,8 @@ body.expanded #reader{
 .expanded .flip-fixed.left,.expanded .flip-front.left,.expanded .flip-back.left{border-radius:10px 0 0 10px}
 .expanded .flip-fixed.right,.expanded .flip-front.right,.expanded .flip-back.right{border-radius:0 10px 10px 0}
 @media(orientation:portrait){
- .expanded .paper:not(.back){grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) fit-content(52%)}
+ .expanded .paper:not(.back){grid-template-columns:1fr;grid-template-rows:minmax(0,auto) fit-content(52%);align-content:center}
+ .expanded .illustration{height:auto;max-height:100%;aspect-ratio:1}
  .expanded .cover .illustration{order:0}
  .expanded .letters{width:100%;max-width:42rem;justify-self:center;padding:clamp(9px,2.7vw,23px) clamp(14px,4vw,34px)}
  .expanded .letters p{line-height:1.55}
