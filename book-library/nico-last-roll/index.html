@@ -33,6 +33,11 @@ main h1{margin:0;font-size:clamp(1.55rem,4.5vw,2.65rem);line-height:1.24;letter-
 .spread.feature .copy{padding:10px 20px 14px}.spread.feature .copy p{font-size:clamp(1.0rem,2vw,1.2rem)}
 .spread.feature .copy h2{margin-bottom:.2rem}
 .controls{margin-top:10px}.small{font-size:.86rem}.help{margin:.65rem 0;color:#594133;text-align:center;font-size:.82rem}
+.after-story{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px}
+.after-story a{display:inline-flex;align-items:center;min-height:44px;padding:8px 13px;border:1px solid #b99878;border-radius:12px;background:#fff9ed;text-decoration:none;font-weight:700;font-size:.9rem;line-height:1.35}
+.after-story a:first-child{flex-direction:column;align-items:flex-start;justify-content:center;background:var(--rose);border-color:var(--rose);color:white}
+.after-story small{font-size:.78em;margin-bottom:2px}
+@media(max-height:390px) and (orientation:landscape){body.immersive .after-story{margin-top:7px;gap:5px}body.immersive .after-story a{padding:4px 10px;font-size:.82rem}}
 .turn-live{visibility:hidden}
 .turn-stage{position:absolute;inset:0;z-index:3;pointer-events:none;perspective:1500px}
 .turn-half,.turn-sheet{position:absolute;top:0;bottom:0;width:50%;background:var(--paper)}
@@ -87,7 +92,7 @@ body.immersive .art{max-height:calc(100dvh - 112px)}
 <main><header class="head"><div class="kicker">innocent world ・ レンガ村のものがたり</div><h1>ニコと さいごの まるパン</h1><p>パンが ひとつ。おきゃくさんが ひとり。ニコは どうする？</p></header>
 <section class="reader" aria-label="絵本ビューワー">
 <div class="frame" id="frame">
-<article class="spread hero" id="spread" aria-label="絵本の表紙"><div class="copy"><h2 id="heading">ニコと さいごの まるパン</h2><p id="prose">レンガ村のものがたり</p><button class="begin" id="begin" type="button">よみはじめる</button></div>
+<article class="spread hero" id="spread" aria-label="絵本の表紙"><div class="copy"><h2 id="heading">ニコと さいごの まるパン</h2><p id="prose">レンガ村のものがたり</p><button class="begin" id="begin" type="button">よみはじめる</button><div class="after-story" id="after-story" hidden aria-label="つぎに よむ えほん"><a href="../red-bookmark/?lang=ja"><small>つぎの えほんを よむ →</small>リリィと ヌールと あかいしおり</a><a href="../index.html?lang=ja">ほんだなへ もどる</a></div></div>
 <img class="art" id="art" src="art/cover.webp" width="1536" height="1024" alt="夕焼けのレンガ村で、パン屋のニコが小さなお客さんを迎える"></article>
 </div>
 <div class="controls"><button id="prev" type="button" disabled>← まえ</button><span class="small" id="count">表紙</span><button id="next" type="button">つぎ →</button></div>
@@ -121,7 +126,7 @@ function snapshot(){
  node.classList.remove("turn-live");node.classList.add("turn-copy");
  node.removeAttribute("id");node.removeAttribute("aria-label");
  node.querySelectorAll("[id]").forEach(el=>el.removeAttribute("id"));
- node.querySelectorAll("button").forEach(el=>{el.tabIndex=-1});
+ node.querySelectorAll("button,a").forEach(el=>{el.tabIndex=-1});
  node.style.width=bounds.width+"px";node.style.height=bounds.height+"px";
  return {node,height:bounds.height};
 }
@@ -147,7 +152,7 @@ function render(i){
  live.className="spread "+layout;
  live.setAttribute("aria-label",i===0?"絵本の表紙":i===11?"絵本の裏表紙":`見開き ${i}：${title}`);
  q("heading").textContent=title;q("prose").textContent=story;art.src="art/"+img+".webp";art.alt=alt;
- q("begin").hidden=i!==0;prev.disabled=i===0;next.textContent=i===11?"もういちど ↻":"つぎ →";
+ q("begin").hidden=i!==0;q("after-story").hidden=i!==11;prev.disabled=i===0;next.textContent=i===11?"もういちど ↻":"つぎ →";
  q("count").textContent=i===0?"表紙":i===11?"裏表紙":`${i} / 10`;
  picture(i+1);picture(i-1);if(i===11)picture(0);
 }
