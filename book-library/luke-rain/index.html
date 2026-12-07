@@ -11,22 +11,23 @@
 <title>ルークと あめあがりの おと | innocent world</title>
 <link rel="stylesheet" href="style.css?v=luke-extended-1">
 <script defer src="book-data.js?v=ending-1"></script>
-<script defer src="reader.js?v=luke-extended-1"></script>
+<script defer src="reader.js?v=unified-1"></script>
 <link rel="canonical" href="https://satoshikishimoto.github.io/innocentworld/book-library/luke-rain/">
 <meta name="description" content="岸本 暁が手がけるレンガ村の絵本。雨上がり、ルークとじいじがしずくの音を一緒に聞く全13ページの物語。">
+<link rel="stylesheet" href="../reader-controls.css?v=1"><script src="../reader-controls.js?v=1"></script>
 </head>
-<body>
+<body class="iw-controls iw-album">
 <main id="reader">
-  <header class="tools">
+  <header class="tools iw-top">
     <a id="library" href="../index.html?shelf=4">としょかんへ</a>
-    <div class="settings">
+    <div class="settings iw-settings">
       <label class="sr" for="lang">Language / ことば</label>
       <select id="lang"><option value="ja">日本語</option><option value="en">English</option></select>
       <button id="full" type="button" aria-pressed="false">ぜんがめん</button>
     </div>
   </header>
   <div class="book" id="book"><article id="page" class="paper" aria-label="表紙"></article></div>
-  <nav aria-label="ページ" id="controls">
+  <nav aria-label="ページ" id="controls" class="iw-bottom">
     <button type="button" id="prev" aria-keyshortcuts="ArrowLeft">まえへ</button>
     <span id="count" aria-live="polite">1 / 13</span>
     <button type="button" id="next" aria-keyshortcuts="ArrowRight">つぎへ</button>

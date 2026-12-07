@@ -3,7 +3,7 @@ const get=id=>document.getElementById(id);
 const pageEl=get('page'), book=get('book'), controls=get('controls');
 const params=new URLSearchParams(location.search), requested=params.get('lang');
 const standalone=navigator.standalone===true || matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches;
-let lang=requested==='en'||requested==='bn'||requested==='ne'?'en':'ja',i=0,leaf,start=null;
+let lang=requested==='en'||requested==='bn'||requested==='ne'?'en':'ja',i=0,leaf;
 const count=STORY.pages.length+2;
 const motion=matchMedia('(prefers-reduced-motion: reduce)');
 const artUrl=k=>'art/p-'+k+'.webp';
@@ -25,7 +25,7 @@ function render(){
    pageEl.append(art(i),copy);
  }
  pageEl.setAttribute('aria-label',first?p.title:last?p.end:STORY.pages[i-1][lang][0]);
- get('count').textContent=(i+1)+' / '+count;
+ get('count').textContent=IWReaderUI.count(i,count-1,lang==='ja'?'表紙':'Cover',lang==='ja'?'裏表紙':'Back cover');
  get('prev').disabled=i===0;get('next').disabled=last;
  const neighbor=i+1;
  if(neighbor<count-1){const pre=new Image();pre.src=artUrl(neighbor)}
@@ -59,16 +59,20 @@ function turn(dir){const t=i+dir;if(t<0||t>=count)return;
 function localize(){
  const s=STORY[lang];document.documentElement.lang=lang;
  document.title=s.title+' | innocent world';get('lang').value=lang;
- get('library').textContent=s.library;get('library').href='../index.html?shelf=4&lang='+(lang==='en'&&(requested==='bn'||requested==='ne')?requested:lang);
- get('prev').textContent=s.prev;get('next').textContent=s.next;
- get('full').textContent=document.body.classList.contains('expanded')?s.exit:s.full;
+ get('library').textContent=lang==='ja'?'← ほんだな':'← Bookshelf';get('library').href='../index.html?shelf=4&lang='+(lang==='en'&&(requested==='bn'||requested==='ne')?requested:lang);
+ get('prev').textContent=lang==='ja'?'← まえ':'← Back';get('next').textContent=lang==='ja'?'つぎ →':'Next →';
+ updateFullLabel();
  controls.setAttribute('aria-label',lang==='ja'?'ページ':'Page');
  render();
 }
 get('lang').onchange=()=>{lang=get('lang').value;leaf?.remove();
  const u=new URL(location.href);u.searchParams.set('lang',lang);try{history.replaceState(null,'',u)}catch{}localize()};
 get('prev').onclick=()=>turn(-1);get('next').onclick=()=>turn(1);
-function setFull(on){leaf?.remove();leaf=null;document.body.classList.toggle('expanded',on);get('full').setAttribute('aria-pressed',String(on));get('full').textContent=STORY[lang][on?'exit':'full']}
+function updateFullLabel(){
+ const on=document.body.classList.contains('expanded');
+ get('full').textContent=lang==='ja'?(on?'全画面をとじる':'全画面で読む'):(on?'Exit full screen':'Full screen');
+}
+function setFull(on){leaf?.remove();leaf=null;document.body.classList.toggle('expanded',on);get('full').setAttribute('aria-pressed',String(on));updateFullLabel()}
 get('full').onclick=()=>{const on=!document.body.classList.contains('expanded');setFull(on);
  if(on&&!standalone&&get('reader').requestFullscreen){try{get('reader').requestFullscreen().catch(()=>{})}catch{}}
  if(!on&&document.fullscreenElement)document.exitFullscreen().catch(()=>{})};
@@ -77,8 +81,6 @@ document.addEventListener('keydown',e=>{
  if(e.altKey||e.ctrlKey||e.metaKey||e.target===get('lang'))return;
  if(e.key==='Escape'){if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});setFull(false);return}
  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();turn(e.key==='ArrowLeft'?-1:1)}});
-book.addEventListener('pointerdown',e=>{if(e.isPrimary){start={id:e.pointerId,x:e.clientX,y:e.clientY};book.setPointerCapture?.(e.pointerId)}});
-book.addEventListener('pointercancel',()=>{start=null});
-book.addEventListener('pointerup',e=>{if(!start||start.id!==e.pointerId)return;const dx=e.clientX-start.x,dy=e.clientY-start.y;start=null;if(Math.abs(dx)>40&&Math.abs(dx)>1.26*Math.abs(dy))turn(dx<0?1:-1)});
+IWReaderUI.swipe(book,turn);
 localize();
-if(standalone || params.get('view')==='fullscreen')setFull(true);
+if(params.get('view')==='fullscreen')setFull(true);

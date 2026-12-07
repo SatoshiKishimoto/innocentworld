@@ -1,0 +1,53 @@
+/* Shared library reading controls. Layout is the same in every book. */
+.iw-top,.iw-bottom{width:100%;max-width:1090px;min-width:0;display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 auto;color:#32271f}
+.iw-top .iw-settings{display:flex;align-items:center;gap:6px}
+.iw-controls .iw-top :is(a,button,select),.iw-controls .iw-bottom button{
+ display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;
+ padding:4px clamp(8px,2vw,14px);border:1px solid #ad9779;border-radius:24px;
+ background:#fff7e8;color:#32271f;font:700 clamp(.78rem,2.65vw,.88rem)/1.2 system-ui,-apple-system,sans-serif;
+ white-space:nowrap;text-decoration:none;cursor:pointer;
+}
+.iw-controls .iw-bottom button:last-child{background:#783d2c;color:#fff9ed;border-color:#783d2c}
+.iw-controls .iw-bottom button:disabled{opacity:.47;cursor:default}
+.iw-controls .iw-bottom #count{flex:1;min-width:0;color:inherit;font-size:.85rem;text-align:center;white-space:nowrap}
+.iw-controls .iw-top :is(a,button,select):focus-visible,.iw-controls .iw-bottom button:focus-visible{outline:3px solid #2185a8;outline-offset:2px}
+.iw-controls .iw-gesture{touch-action:pan-y pinch-zoom}
+/* Old reader: keep the entire original illustration inside its allotted area. */
+body.iw-original.reader-expanded #reader{
+ grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;gap:5px;
+ padding:max(4px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(4px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));
+}
+body.iw-original.reader-expanded #reader #spread{grid-column:1;grid-row:2;min-height:0}
+body.iw-original #reader .iw-bottom{margin:6px auto;padding:0}
+body.iw-original.reader-expanded #reader .iw-top{grid-row:1}
+body.iw-original.reader-expanded #reader .iw-bottom{grid-row:3}
+body.iw-original.reader-expanded #reader :is(.iw-top,.iw-bottom){
+ position:static;inset:auto;width:100%;max-width:1090px;display:flex;margin:0 auto;padding:0;gap:8px;pointer-events:auto;color:#fff9ed;
+}
+body.iw-original.reader-expanded #reader :is(.iw-top,.iw-bottom) :is(button,#count){
+ position:static;inset:auto;transform:none;width:auto;font-size:.85rem;pointer-events:auto;
+}
+body.iw-original.reader-expanded #reader #back{display:inline-flex}
+body.iw-original #reader #fullscreen-icon{display:none}
+body.iw-original #reader #fullscreen-text{display:inline}
+/* The two illustrated readers previously moved the buttons into the side gutters. */
+body.iw-album.expanded #reader{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;gap:5px}
+body.iw-album.expanded #reader .book{grid-column:1;grid-row:2}
+body.iw-album.expanded #reader .iw-top{grid-row:1;justify-content:space-between}
+body.iw-album.expanded #reader .iw-bottom{grid-row:3}
+body.iw-album.expanded #reader :is(.iw-top,.iw-bottom){position:static;inset:auto;width:100%;display:flex;pointer-events:auto;max-width:1090px}
+body.iw-album.expanded #reader :is(#library,#lang){display:inline-flex}
+body.iw-album.expanded #reader :is(#full,#prev,#next,#count){position:static;inset:auto;transform:none;width:auto;font-size:.85rem;pointer-events:auto}
+body.iw-album.expanded #reader :is(#full,#prev,#next)::after{content:none}
+body.iw-pantry.immersive .iw-top{justify-content:space-between}
+body.iw-pantry.immersive .iw-top .shelf{display:inline-flex}
+body.iw-pantry.immersive .iw-bottom{color:#fff9ed}
+@media(max-width:345px){
+ .iw-controls .iw-top{gap:4px}
+ .iw-controls .iw-top .iw-settings{gap:4px}
+ .iw-controls .iw-top :is(a,button,select){padding-inline:6px;font-size:.74rem}
+}
+body.iw-original.reader-expanded #reader .iw-bottom button{background:#fff7e8;color:#32271f;border-color:#ad9779;border-radius:24px;padding-inline:12px}
+body.iw-original.reader-expanded #reader .iw-bottom button:last-child{background:#783d2c;color:#fff9ed;border-color:#783d2c}
+.iw-original .flip-next .flip-leaf,.iw-original .flip-prev .flip-leaf,
+.iw-pantry .turn-sheet,.iw-pantry .turn-face::after{animation-duration:490ms}

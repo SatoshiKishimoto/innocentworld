@@ -43,14 +43,14 @@ const stories = {
 const labels = {
   ja: {
     heading: 'リリィとヌールの図書館', tag: 'ここは、やさしさでできたせかい。',
-    read: 'えほんをよむ', back: '本棚へ', cover: '表紙', backCover: '裏表紙',
+    read: 'えほんをよむ', back: '← ほんだな', cover: '表紙', backCover: '裏表紙',
     welcome: 'きょうは、どんなおはなしをよみましょうか。だいすきなひとと、いっしょに。',
     note: '左右のボタン、またはスワイプでページをめくれます。',
     language: '言語', previous: '前のページ', next: '次のページ'
   },
   en: {
     heading: 'Lily & Noor’s Library', tag: 'A world made of kindness.',
-    read: 'Read the book', back: 'Bookshelf', cover: 'Cover', backCover: 'Back cover',
+    read: 'Read the book', back: '← Bookshelf', cover: 'Cover', backCover: 'Back cover',
     welcome: 'What story shall we read today? Share a little story with someone you love.',
     note: 'Use the arrows or swipe to turn pages.',
     language: 'Language', previous: 'Previous page', next: 'Next page'
@@ -86,7 +86,7 @@ let turnPending = false;
 let turnVersion = 0;
 const fullscreenButton = get('fullscreen');
 const fullscreenLabels = {
-  ja: ['全画面表示', '全画面を閉じる'],
+  ja: ['全画面で読む', '全画面をとじる'],
   en: ['Full screen', 'Exit full screen'],
   bn: ['পূর্ণ পর্দা', 'পূর্ণ পর্দা থেকে বের হন'],
   ne: ['पूरा स्क्रिन', 'पूरा स्क्रिन बन्द गर्नुहोस्']
@@ -97,7 +97,6 @@ try { storedLanguage = localStorage.getItem('iw-language'); } catch {}
 let language = [url.searchParams.get('lang'), storedLanguage, navigator.language?.split('-')[0]]
   .find(value => Object.hasOwn(labels, value)) ?? 'ja';
 let page = 0;
-let touchStart = 0;
 let expanded = false;
 let nativeEntered = false;
 
@@ -132,9 +131,7 @@ function renderPage() {
   pageImage.src = pageSrc(page);
   pageImage.lang = edition;
   pageImage.alt = stories[edition][page] || stories[edition][0];
-  get('count').textContent = page === 0 ? text.cover
-    : page === last ? text.backCover
-    : (page * 2 - 1) + '–' + (page * 2) + ' / ' + ((last - 1) * 2);
+  get('count').textContent = IWReaderUI.count(page,last,text.cover,text.backCover);
   get('prev').disabled = page === 0;
   get('next').disabled = page === last;
   if (page > 0) loadPage(pageSrc(page - 1));
@@ -152,6 +149,8 @@ function renderLanguage() {
   for (const id of ['heading', 'tag', 'read', 'back', 'welcome', 'note']) {
     get(id).textContent = text[id];
   }
+  get('prev').textContent = language==='ja'?'← まえ':language==='en'?'← Back':'←';
+  get('next').textContent = language==='ja'?'つぎ →':language==='en'?'Next →':'→';
   get('prev').setAttribute('aria-label', text.previous);
   get('next').setAttribute('aria-label', text.next);
   get('edition').hidden = !text.edition;
@@ -313,18 +312,12 @@ document.addEventListener('fullscreenchange', () => {
 
 get('prev').addEventListener('click', () => turn(-1));
 get('next').addEventListener('click', () => turn(1));
-pageImage.addEventListener('touchstart', event => {
-  touchStart = event.changedTouches[0].clientX;
-}, { passive: true });
-pageImage.addEventListener('touchend', event => {
-  const distance = event.changedTouches[0].clientX - touchStart;
-  if (Math.abs(distance) > 45) turn(distance < 0 ? 1 : -1);
-}, { passive: true });
+IWReaderUI.swipe(spread, turn);
 document.addEventListener('keydown', event => {
-  if (reader.hidden || event.target === languagePicker) return;
+  if (reader.hidden || event.target === languagePicker || event.metaKey || event.altKey || event.ctrlKey) return;
   if (event.key === 'Escape' && expanded) { closeFullscreen(); return; }
-  if (event.key === 'ArrowRight') turn(1);
-  if (event.key === 'ArrowLeft') turn(-1);
+  if (event.key === 'ArrowRight') {event.preventDefault();turn(1);}
+  if (event.key === 'ArrowLeft') {event.preventDefault();turn(-1);}
 });
 
 renderLanguage();
