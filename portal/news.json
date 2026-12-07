@@ -166,5 +166,33 @@
         "source": "निइगाता प्रिफेक्चरको तोयानोगाता पार्क"
       }
     }
+  },
+  {
+    "date": "2026-12-08",
+    "category": "文化・手仕事",
+    "title": "陶器から藍染めまで、日本各地の手仕事が東京に",
+    "summary": "東京・目黒の日本民藝館で、各地から寄せられた新作工芸品を12月17日まで展示しています。苔色の吹きガラス鉢や藍染めの卓布など、素材と手仕事の表情を楽しめます。",
+    "source": "日本民藝館",
+    "url": "https://mingeikan.or.jp/exhibition/special/",
+    "translations": {
+      "en": {
+        "category": "Culture and crafts",
+        "title": "Handmade works from across Japan on view in Tokyo",
+        "summary": "The Japan Folk Crafts Museum in Meguro, Tokyo, is showing new craftwork from across Japan through December 17, 2026. The exhibition includes a moss-colored blown-glass bowl and an indigo-dyed tablecloth.",
+        "source": "Japan Folk Crafts Museum"
+      },
+      "bn": {
+        "category": "সংস্কৃতি ও হস্তশিল্প",
+        "title": "টোকিওতে জাপানের নানা অঞ্চলের হাতে তৈরি শিল্পকর্ম",
+        "summary": "টোকিওর মেগুরোতে জাপান লোকশিল্প জাদুঘরে দেশের নানা অঞ্চলের নতুন কারুশিল্প প্রদর্শিত হচ্ছে ২০২৬ সালের ১৭ ডিসেম্বর পর্যন্ত। প্রদর্শনীতে শ্যাওলা-রঙা ফুঁ দিয়ে তৈরি কাচের বাটি ও নীল রঙে রাঙানো টেবিলের কাপড় রয়েছে।",
+        "source": "জাপান লোকশিল্প জাদুঘর"
+      },
+      "ne": {
+        "category": "संस्कृति र हस्तकला",
+        "title": "टोकियोमा जापानभरिका हस्तकलाको प्रदर्शनी",
+        "summary": "टोकियोको मेगुरोस्थित जापान लोककला संग्रहालयमा देशभरिका नयाँ हस्तकला १७ डिसेम्बर २०२६ सम्म प्रदर्शनमा छन्। प्रदर्शनीमा फुकेर बनाइएको लेउ रङको सिसाको कचौरा र नीलले रङ्गाइएको टेबलपोश पनि छन्।",
+        "source": "जापान लोककला संग्रहालय"
+      }
+    }
   }
 ]
