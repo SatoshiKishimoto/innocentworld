@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#fffaf1">
-<title>レンガ村のご案内・開催日｜innocent world</title>
-<meta name="description" content="innocent worldのレンガ村へ。物語の舞台を紹介し、オンライン体験の開催日と入口、絵本・住人紹介・ARパレードをご案内します。">
+<title>レンガ村へようこそ｜innocent world</title>
+<meta name="description" content="innocent worldのレンガ村はいつでも入場できます。広場から絵本、音楽、ARパレードを楽しめます。イベント限定の物語の開催日もご案内します。">
 <link rel="canonical" href="https://satoshikishimoto.github.io/innocentworld/village/">
 <link rel="icon" href="../icon-192.png">
-<meta property="og:title" content="レンガ村のご案内・開催日｜innocent world">
+<meta property="og:title" content="レンガ村へようこそ｜innocent world">
 <meta property="og:image" content="https://satoshikishimoto.github.io/innocentworld/story/art/scenes/plaza/far.webp">
 <meta property="og:url" content="https://satoshikishimoto.github.io/innocentworld/village/">
 <style>
@@ -21,6 +21,24 @@ a{color:var(--accent);text-underline-offset:.22em}a:hover{text-decoration-thickn
 section.band{padding:clamp(1.75rem,4vw,3rem) 0}section.band+section.band{border-top:1px solid var(--line)}.sub{margin:.45rem 0 1rem;color:var(--muted)}.datebox{background:#fffcf6;border:1px solid var(--line);padding:clamp(.8rem,2vw,1.4rem);border-radius:1rem;max-width:52rem}.datebox ul{margin:0;padding:0;list-style:none}.datebox #event-dates>li+li{border-top:1px solid var(--line);margin-top:.75rem;padding-top:.75rem}.datebox time{font-weight:850}.datebox .works{margin:.25rem 0 0}.datebox .works li{padding-left:.9rem;border-left:2px solid #d5c7aa;margin:.3rem 0}.datebox .works small{color:var(--muted);margin-left:.5rem}.datebox [hidden]{display:none}#retry{border:1px solid var(--line);background:#fffaf1;color:#6f352b;font:inherit;font-weight:750;min-height:44px;padding:.3rem .85rem;border-radius:.6rem;cursor:pointer;margin-top:.45rem}
 .about{max-width:51rem}.about p+p{margin-top:.65rem}.card-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.75rem}.card{display:block;text-decoration:none;background:#fffcf6;border:1px solid var(--line);border-radius:.8rem;padding:1rem;color:inherit}.card:hover{border-color:#ab8571}.card p{margin:.3rem 0;color:var(--muted)}.card span{color:var(--accent);font-weight:800}.footer{border-top:1px solid var(--line);padding:1rem 0}
 @media(max-width:670px){.feature .wrap{width:100%;grid-template-columns:1fr}.cover{grid-row:1;min-height:0;height:auto;aspect-ratio:16/9}.copy{padding:1.25rem 4vw 1.4rem}.card-grid{grid-template-columns:1fr}}
+
+.square-kicker{font-size:.76rem;font-weight:850;letter-spacing:.14em;color:#843c31;margin-bottom:.3rem}
+.open-badge{display:inline-block;border-radius:999px;background:#334d3d;color:#f2f7ee;font-weight:780;padding:.2rem .7rem;font-size:.86rem}
+.park-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:start;gap:clamp(.65rem,1.8vw,1.3rem)}
+.place{background:#fffcf6;border:1px solid var(--line);border-radius:.88rem;box-shadow:0 4px 12px #49362712}
+.place summary{cursor:pointer;list-style:none;display:block;border-radius:inherit;color:#254136;font-weight:800}
+.place summary::-webkit-details-marker{display:none}
+.place summary:focus-visible{outline:3px solid #ae6a30;outline-offset:3px}
+.place summary img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;object-position:center;border-radius:.85rem .85rem 0 0;background:#f1e6d3}
+.place#place-music summary img{object-position:center 39%}
+.place#place-parade summary img{object-fit:contain;background:#26332c}
+.place-sign{display:flex;min-height:48px;gap:.5rem;align-items:center;justify-content:space-between;padding:.5rem .75rem;line-height:1.4}
+.place-icon::before{content:"＋";color:#863d31}.place[open] .place-icon::before{content:"−"}
+.place-body{border-top:1px solid var(--line);padding:.72rem;color:var(--muted);font-size:.9rem}
+.place-link{display:inline-flex;align-items:center;min-height:44px;font-weight:800;margin-top:.18rem}
+.place summary:hover .place-sign,.place[open] .place-sign{background:#f2eddc}
+@media(max-width:850px){.park-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.place-sign{padding-inline:.52rem;font-size:.9rem}.place-body{padding-inline:.52rem}}
 </style>
 <script src="../story/config.js" defer></script>
 </head>
@@ -34,18 +52,42 @@ section.band{padding:clamp(1.75rem,4vw,3rem) 0}section.band+section.band{border-
 <div class="wrap">
 <div class="copy">
 <p class="kicker">RENGA VILLAGE GUIDE</p>
-<h1 id="village-title" data-t="title">レンガ村のご案内</h1>
+<h1 id="village-title" data-t="title">レンガ村へようこそ</h1>
 <p class="leading" data-t="tag">ここは、やさしさでできたせかい。</p>
-<p data-t="hero">絵本をひらくと、赤い屋根のパン屋さん、青い扉の図書館、風車のある小さな村。ここが、innocent worldのレンガ村です。</p>
-<div class="buttons"><a class="button light" href="#schedule" data-t="datesLink">開催日を見る ↓</a><a class="button" href="../story/" target="_blank" rel="noopener" data-t="storyLink">レンガ村の物語へ（別タブ） ↗</a></div>
+<p data-t="hero">門の向こうには、赤い屋根のパン屋さんと青い扉の図書館。まずは広場に入って、行きたい場所を選んでみましょう。</p><p class="open-badge" data-t="openBadge">いつでも入場・登録不要</p>
+<div class="buttons"><a class="button light" href="#plaza" data-t="enter">村の広場に入る ↓</a><a class="button" href="#schedule" data-t="datesLink">イベント開催日を見る ↓</a></div>
 </div>
 <img class="cover" src="../story/art/scenes/plaza/far.webp" alt="" fetchpriority="high">
 </div>
 </section>
 <div class="wrap">
+<section class="band" id="plaza" aria-labelledby="plaza-title">
+<p class="square-kicker">VILLAGE SQUARE</p>
+<h2 id="plaza-title" data-t="plaza">レンガ村の広場</h2>
+<p class="sub" data-t="plazaLead">気になる場所を選ぶと、どんなところか見られます。開催日を待たず、ご自由にどうぞ。</p>
+<div class="park-grid">
+<details class="place" id="place-bakery" name="village-places">
+  <summary><img src="../story/art/scenes/bakery/far.webp" alt="" loading="lazy" decoding="async"><span class="place-sign"><span data-t="bakery">ニコのパン屋</span><span class="place-icon" aria-hidden="true"></span></span></summary>
+  <div class="place-body"><p data-t="bakeryDesc">石畳の道に、焼きたてのパンの香り。パン屋のニコが、さいごのまるパンのお話を用意しています。</p><a href="../book-library/nico-last-roll/" data-t="bakeryGo" class="place-link">ニコの絵本を読む →</a></div>
+</details>
+<details class="place" id="place-library" name="village-places">
+  <summary><img src="../story/art/scenes/library/far.webp" alt="" loading="lazy" decoding="async"><span class="place-sign"><span data-t="books">絵本の図書館</span><span class="place-icon" aria-hidden="true"></span></span></summary>
+  <div class="place-body"><p data-t="booksDesc">青い扉の向こうで、リリィとヌールが本を並べています。ほんだなから、好きなお話を選べます。</p><a href="../book-library/" data-t="booksGo" class="place-link">ほんだなから選ぶ →</a></div>
+</details>
+<details class="place" id="place-music" name="village-places">
+  <summary><img src="../portal/kanoria-green-light.webp" alt="" loading="lazy" decoding="async"><span class="place-sign"><span data-t="stage">音楽ステージ</span><span class="place-icon" aria-hidden="true"></span></span></summary>
+  <div class="place-body"><p data-t="stageDesc">innocent world recordsから楽曲を届けるニコハとカノリア。気になる曲を聴いてみましょう。</p><a href="../#records" data-t="stageGo" class="place-link">曲を聴く →</a></div>
+</details>
+<details class="place" id="place-parade" name="village-places">
+  <summary><img src="../poster.jpg" alt="" loading="lazy" decoding="async"><span class="place-sign"><span data-t="parade">パレード広場</span><span class="place-icon" aria-hidden="true"></span></span></summary>
+  <div class="place-body"><p data-t="arDesc">対応するスマホを使うと、目の前の空間にARパレードが現れます。</p><a href="../ar.html" data-t="paradeGo" class="place-link">ARパレードを開く →</a></div>
+</details>
+</div>
+<div class="buttons"><a class="button" href="../#villagers" data-t="peopleGo">10人の住人に会う →</a></div>
+</section>
 <section class="band" id="schedule" aria-labelledby="schedule-title">
-<h2 id="schedule-title" data-t="schedule">開催日・公開時間</h2>
-<p class="sub" data-t="when">オンラインの物語は、開催日の公開時間に体験できます。表示は日本時間です。</p>
+<h2 id="schedule-title" data-t="schedule">イベント限定の物語｜開催日・公開時間</h2>
+<p class="sub" data-t="when">リアルイベントと連動する「レンガ村の物語」は、開催日の公開時間に体験できます。表示は日本時間です。上の広場は開催日以外も入れます。</p>
 <div class="datebox">
 <p id="event-status" role="status" data-t="loading">開催日程を確認しています。</p>
 <ul id="event-dates" hidden></ul>
@@ -62,21 +104,13 @@ section.band{padding:clamp(1.75rem,4vw,3rem) 0}section.band+section.band{border-
 <p data-t="about3">「レンガ村の物語」では、絵本の中に迷い込んだ少年とともに、村の住人に出会い、会話や手がかりをたどります。物語を読むだけでなく、自分で村をめぐる体験です。</p>
 </div>
 </section>
-<section class="band" aria-labelledby="anytime-title">
-<h2 id="anytime-title" data-t="anytime">いつでも楽しめるレンガ村</h2>
-<p class="sub" data-t="anytimeSub">物語がお休みの日でも、絵本・住人紹介・ARパレードは楽しめます。</p>
-<div class="card-grid">
-<a class="card" href="../book-library/" ><h3 data-t="books">絵本の図書館</h3><p data-t="booksDesc">パン屋のニコや、図書館のリリィとヌールのお話。</p><span data-t="open">見る →</span></a>
-<a class="card" href="../#villagers"><h3 data-t="people">レンガ村の住人たち</h3><p data-t="peopleDesc">村の10人をイラストで紹介します。</p><span data-t="open">見る →</span></a>
-<a class="card" href="../ar.html"><h3 data-t="ar">ARパレード</h3><p data-t="arDesc">スマホで、目の前に広がるパレードを体験。</p><span data-t="open">見る →</span></a>
-</div>
-</section>
+
 </div>
 </main>
 <footer class="footer"><div class="wrap"><a href="../">innocent world</a></div></footer>
 <script>
 window.addEventListener('DOMContentLoaded',()=>{
-  const labels={"back":["← Official homepage","← মূল পাতায় ফিরুন","← आधिकारिक गृहपृष्ठ"],"title":["Renga Village Guide","রেঙ্গা গ্রামের পরিচিতি","रेङ्गा गाउँको परिचय"],"tag":["A little world made of kindness.","মমতায় গড়া এক ছোট্ট জগৎ।","मायाले बनेको सानो संसार।"],"hero":["Open a picture book and find a village with a red-roofed bakery, a blue library door and a windmill. This is innocent world’s Renga Village.","ছবির বই খুললেই লাল ছাদের রুটির দোকান, নীল দরজার গ্রন্থাগার আর বাতাসকলের এক ছোট্ট গ্রাম। এটাই innocent world-এর রেঙ্গা গ্রাম।","चित्रपुस्तक खोल्दा रातो छानाको पाउरोटी पसल, नीलो ढोकाको पुस्तकालय र पवनचक्की भएको सानो गाउँ भेटिन्छ। यही हो innocent world को रेङ्गा गाउँ।"],"datesLink":["See event dates ↓","অনুষ্ঠানের দিন দেখুন ↓","कार्यक्रमका मिति हेर्नुहोस् ↓"],"storyLink":["Enter the story (new tab) ↗","গল্পে প্রবেশ করুন (নতুন ট্যাব) ↗","कथामा प्रवेश गर्नुहोस् (नयाँ ट्याब) ↗"],"schedule":["Event dates and opening hours","অনুষ্ঠানের দিন ও সময়","कार्यक्रमका मिति र समय"],"when":["The online story is open during scheduled events. Times are shown in Japan time.","অনলাইনের গল্প নির্ধারিত অনুষ্ঠানের সময় খোলা থাকে। সময় জাপানের সময় অনুযায়ী।","अनलाइन कथा तोकिएको कार्यक्रमको समयमा खुल्छ। समय जापानको स्थानीय समय हो।"],"loading":["Checking event dates…","অনুষ্ঠানের দিন দেখা হচ্ছে…","कार्यक्रमका मिति जाँचिँदै छ…"],"empty":["No upcoming dates have been announced.","আগামী কোনো তারিখ এখনো ঘোষণা করা হয়নি।","आगामी मिति अझै घोषणा भएको छैन।"],"error":["Could not load the latest dates. Please try again.","সর্বশেষ তারিখ দেখা যায়নি। আবার চেষ্টা করুন।","पछिल्ला मिति ल्याउन सकिएन। फेरि प्रयास गर्नुहोस्।"],"retry":["Reload dates","তারিখ আবার দেখুন","मिति पुनः जाँच्नुहोस्"],"about":["innocent world and Renga Village","innocent world ও রেঙ্গা গ্রাম","innocent world र रेङ्गा गाउँ"],"about1":["innocent world is a creative project by Satoshi Kishimoto. Picture books and music are the first steps into an online theme park where you can explore the places in the stories.","innocent world সাতোশি কিশিমোতোর সৃজনশীল প্রকল্প। ছবির বই ও গান দিয়ে শুরু হয় এক অনলাইন থিম পার্কের যাত্রা, যেখানে গল্পের জায়গাগুলো ঘুরে দেখা যায়।","innocent world सातोशी किशिमोतोको सिर्जनात्मक परियोजना हो। चित्रपुस्तक र सङ्गीतबाट सुरु हुने यो अनलाइन थिम पार्कमा कथाका ठाउँहरू घुम्न सकिन्छ।"],"about2":["Fresh bread scents the cobbled lanes, and laughter drifts from the square. A small door or an unexpected sight might be the start of a new story.","পাথরের পথে ভেসে আসে নতুন রুটির গন্ধ, চত্বর থেকে আসে হাসির শব্দ। একটি ছোট দরজা বা অচেনা দৃশ্য নতুন গল্পের শুরু হতে পারে।","ढुङ्गा बिछ्याइएको बाटोमा ताजा पाउरोटीको बास्ना आउँछ र चोकबाट हाँसो सुनिन्छ। एउटा सानो ढोका वा अनौठो दृश्य नयाँ कथाको सुरुआत हुन सक्छ।"],"about3":["In the interactive story, follow a boy who wanders into a picture book. Meet villagers, listen to their conversations, and follow clues as you explore.","এই গল্পে ছবির বইয়ে ঢুকে পড়া এক ছেলের সঙ্গে গ্রাম ঘুরে দেখুন। বাসিন্দাদের সঙ্গে পরিচিত হন, কথা শুনুন ও সূত্র খুঁজুন।","अन्तरक्रियात्मक कथामा चित्रपुस्तकभित्र पुगेको एक बालकसँग गाउँ घुम्नुहोस्। बासिन्दालाई भेट्नुहोस् र उनीहरूका कुरा सुन्दै सुराक पछ्याउनुहोस्।"],"anytime":["Explore anytime","যেকোনো দিন ঘুরে দেখুন","जुनसुकै दिन हेर्न मिल्ने"],"anytimeSub":["The picture books, villager profiles and AR parade are available even when the story is closed.","গল্প বন্ধ থাকলেও ছবির বই, বাসিন্দাদের পরিচিতি ও এআর প্যারেড দেখা যায়।","कथा बन्द हुँदा पनि चित्रपुस्तक, बासिन्दाको परिचय र एआर परेड हेर्न सकिन्छ।"],"books":["Picture book library","ছবির বইয়ের গ্রন্থাগার","चित्रपुस्तक पुस्तकालय"],"booksDesc":["Read stories about Niko the baker, Lily, Noor and more.","নিকো, লিলি আর নুরের গল্প পড়ুন।","निको, लिली र नूरका कथा पढ्नुहोस्।"],"people":["Renga Village villagers","রেঙ্গা গ্রামের বাসিন্দারা","रेङ्गा गाउँका बासिन्दा"],"peopleDesc":["Meet all ten villagers through illustrated profiles.","ছবিসহ গ্রামের দশজনের পরিচিতি দেখুন।","चित्रसहित दसै जना बासिन्दाको परिचय हेर्नुहोस्।"],"ar":["AR parade","এআর প্যারেড","एआर परेड"],"arDesc":["See the parade appear around you on a smartphone.","স্মার্টফোনে আপনার চারপাশে প্যারেড দেখুন।","स्मार्टफोनबाट आफ्नै वरिपरि परेड हेर्नुहोस्।"],"open":["Explore →","দেখুন →","हेर्नुहोस् →"]};
+  const labels={"back":["← Official homepage","← মূল পাতায় ফিরুন","← आधिकारिक गृहपृष्ठ"],"title":["Welcome to Renga Village","রেঙ্গা গ্রামে স্বাগত","रेङ्गा गाउँमा स्वागत छ"],"tag":["A little world made of kindness.","মমতায় গড়া এক ছোট্ট জগৎ।","मायाले बनेको सानो संसार।"],"hero":["Beyond the gate are a red-roofed bakery and a library with a blue door. Step into the square and choose where to go.","ফটকের ওপারে লাল ছাদের রুটির দোকান ও নীল দরজার গ্রন্থাগার। চত্বরে এসে ঠিক করুন কোথায় যাবেন।","मूलढोकापारि रातो छानाको पाउरोटी पसल र नीलो ढोकाको पुस्तकालय छन्। चोकमा आएर कहाँ जाने रोज्नुहोस्।"],"datesLink":["See event dates ↓","অনুষ্ঠানের দিন দেখুন ↓","कार्यक्रमका मिति हेर्नुहोस् ↓"],"storyLink":["Enter the story (new tab) ↗","গল্পে প্রবেশ করুন (নতুন ট্যাব) ↗","कथामा प्रवेश गर्नुहोस् (नयाँ ट्याब) ↗"],"schedule":["Event-only story: dates and opening hours","অনুষ্ঠানের বিশেষ গল্প: দিন ও সময়","कार्यक्रमको विशेष कथा: मिति र समय"],"when":["The interactive event story is only open on event days. Times are shown in Japan time. The village square above is open any day.","বিশেষ গল্প শুধু অনুষ্ঠানের দিন খোলা থাকে। সময় জাপানের স্থানীয় সময়। উপরের গ্রামের চত্বর প্রতিদিন খোলা।","कार्यक्रमको विशेष कथा कार्यक्रमका दिन मात्र खुल्छ। समय जापानको स्थानीय समय हो। माथिको गाउँको चोक हरेक दिन खुल्छ।"],"loading":["Checking event dates…","অনুষ্ঠানের দিন দেখা হচ্ছে…","कार्यक्रमका मिति जाँचिँदै छ…"],"empty":["No upcoming dates have been announced.","আগামী কোনো তারিখ এখনো ঘোষণা করা হয়নি।","आगामी मिति अझै घोषणा भएको छैन।"],"error":["Could not load the latest dates. Please try again.","সর্বশেষ তারিখ দেখা যায়নি। আবার চেষ্টা করুন।","पछिल्ला मिति ल्याउन सकिएन। फेरि प्रयास गर्नुहोस्।"],"retry":["Reload dates","তারিখ আবার দেখুন","मिति पुनः जाँच्नुहोस्"],"about":["innocent world and Renga Village","innocent world ও রেঙ্গা গ্রাম","innocent world र रेङ्गा गाउँ"],"about1":["innocent world is a creative project by Satoshi Kishimoto. Picture books and music are the first steps into an online theme park where you can explore the places in the stories.","innocent world সাতোশি কিশিমোতোর সৃজনশীল প্রকল্প। ছবির বই ও গান দিয়ে শুরু হয় এক অনলাইন থিম পার্কের যাত্রা, যেখানে গল্পের জায়গাগুলো ঘুরে দেখা যায়।","innocent world सातोशी किशिमोतोको सिर्जनात्मक परियोजना हो। चित्रपुस्तक र सङ्गीतबाट सुरु हुने यो अनलाइन थिम पार्कमा कथाका ठाउँहरू घुम्न सकिन्छ।"],"about2":["Fresh bread scents the cobbled lanes, and laughter drifts from the square. A small door or an unexpected sight might be the start of a new story.","পাথরের পথে ভেসে আসে নতুন রুটির গন্ধ, চত্বর থেকে আসে হাসির শব্দ। একটি ছোট দরজা বা অচেনা দৃশ্য নতুন গল্পের শুরু হতে পারে।","ढुङ्गा बिछ्याइएको बाटोमा ताजा पाउरोटीको बास्ना आउँछ र चोकबाट हाँसो सुनिन्छ। एउटा सानो ढोका वा अनौठो दृश्य नयाँ कथाको सुरुआत हुन सक्छ।"],"about3":["In the interactive story, follow a boy who wanders into a picture book. Meet villagers, listen to their conversations, and follow clues as you explore.","এই গল্পে ছবির বইয়ে ঢুকে পড়া এক ছেলের সঙ্গে গ্রাম ঘুরে দেখুন। বাসিন্দাদের সঙ্গে পরিচিত হন, কথা শুনুন ও সূত্র খুঁজুন।","अन्तरक्रियात्मक कथामा चित्रपुस्तकभित्र पुगेको एक बालकसँग गाउँ घुम्नुहोस्। बासिन्दालाई भेट्नुहोस् र उनीहरूका कुरा सुन्दै सुराक पछ्याउनुहोस्।"],"anytime":["Explore anytime","যেকোনো দিন ঘুরে দেখুন","जुनसुकै दिन हेर्न मिल्ने"],"anytimeSub":["The picture books, villager profiles and AR parade are available even when the story is closed.","গল্প বন্ধ থাকলেও ছবির বই, বাসিন্দাদের পরিচিতি ও এআর প্যারেড দেখা যায়।","कथा बन्द हुँदा पनि चित्रपुस्तक, बासिन्दाको परिचय र एआर परेड हेर्न सकिन्छ।"],"books":["Picture book library","ছবির বইয়ের গ্রন্থাগার","चित्रपुस्तक पुस्तकालय"],"booksDesc":["Behind the blue door, Lily and Noor are putting books back on the shelf. Pick a story to read.","নীল দরজার ওপারে লিলি আর নুর বই সাজাচ্ছে। পড়ার জন্য একটি গল্প বেছে নিন।","नीलो ढोकापछाडि लिली र नूर किताब मिलाउँदै छन्। पढ्न एउटा कथा छान्नुहोस्।"],"people":["Renga Village villagers","রেঙ্গা গ্রামের বাসিন্দারা","रेङ्गा गाउँका बासिन्दा"],"peopleDesc":["Meet all ten villagers through illustrated profiles.","ছবিসহ গ্রামের দশজনের পরিচিতি দেখুন।","चित्रसहित दसै जना बासिन्दाको परिचय हेर्नुहोस्।"],"ar":["AR parade","এআর প্যারেড","एआर परेड"],"arDesc":["On a compatible smartphone, the AR parade appears in the space around you.","সমর্থিত স্মার্টফোনে আপনার চারপাশে এআর প্যারেড দেখা যাবে।","समर्थित स्मार्टफोनमा आफ्नै वरिपरि एआर परेड देख्न सक्नुहुन्छ।"],"open":["Explore →","দেখুন →","हेर्नुहोस् →"],"openBadge":["Open every day · No sign-up","প্রতিদিন খোলা · নিবন্ধন লাগবে না","हरेक दिन खुला · दर्ता पर्दैन"],"enter":["Enter the village square ↓","গ্রামের চত্বরে যান ↓","गाउँको चोकमा जानुहोस् ↓"],"plaza":["Village square","গ্রামের চত্বর","गाउँको चोक"],"plazaLead":["Choose a place to see what’s there. You can explore without waiting for an event.","কোন জায়গায় কী আছে দেখতে একটি জায়গা বেছে নিন। অনুষ্ঠানের জন্য অপেক্ষা করতে হবে না।","त्यहाँ के छ हेर्न कुनै ठाउँ छान्नुहोस्। कार्यक्रम पर्खनु पर्दैन।"],"bakery":["Niko’s bakery","নিকোর রুটির দোকান","निकोको पाउरोटी पसल"],"bakeryDesc":["Warm bread scents the cobbled street. Niko is waiting with the story of the last round roll.","পাথরের পথে তাজা রুটির গন্ধ। শেষ গোল পাউরুটির গল্প নিয়ে নিকো অপেক্ষা করছে।","ढुङ्गाको बाटोमा ताजा पाउरोटीको सुगन्ध छ। अन्तिम गोलो पाउरोटीको कथा लिएर निको पर्खिरहेका छन्।"],"bakeryGo":["Read Niko’s picture book (Japanese) →","নিকোর ছবির বই পড়ুন (জাপানি) →","निकोको चित्रपुस्तक पढ्नुहोस् (जापानी) →"],"booksGo":["Browse the bookshelf →","বইয়ের তাক দেখুন →","पुस्तकको दराज हेर्नुहोस् →"],"stage":["Music stage","সংগীতের মঞ্চ","सङ्गीत मञ्च"],"stageDesc":["Listen to NICOHA and KANORIA from the music label innocent world records.","innocent world records-এর NICOHA ও KANORIA-র গান শুনুন।","innocent world records का NICOHA र KANORIA का गीत सुन्नुहोस्।"],"stageGo":["Discover the music →","গান শুনুন →","सङ्गीत सुन्नुहोस् →"],"parade":["Parade square","প্যারেড চত্বর","परेड चोक"],"paradeGo":["Open the AR parade →","এআর প্যারেড খুলুন →","एआर परेड खोल्नुहोस् →"],"peopleGo":["Meet all ten villagers →","দশজন বাসিন্দার সঙ্গে পরিচিত হোন →","दसै जना बासिन्दालाई चिन्नुहोस् →"]};
   const j={loading:'開催日程を確認しています。',empty:'現在、公開されている開催予定はありません。',error:'最新の開催日程を取得できませんでした。時間をおいて再度お試しください。'};
   const supported=['ja','en','bn','ne'];
   let saved;
@@ -85,7 +119,7 @@ window.addEventListener('DOMContentLoaded',()=>{
   document.documentElement.lang=lang;
   const label=(key,ja)=>labels[key]?.[supported.indexOf(lang)-1]||ja;
   for (const el of document.querySelectorAll('[data-t]')) el.textContent=label(el.dataset.t,el.textContent);
-  document.title=label('title','レンガ村のご案内・開催日')+'｜innocent world';
+  document.title=label('title','レンガ村へようこそ')+'｜innocent world';
   if(lang!=='ja'){
     for(const a of document.querySelectorAll('a[href="../"],a[href^="../#"],a[href="../book-library/"]')){
       const u=new URL(a.href);u.searchParams.set('lang',lang);a.href=u.href;
