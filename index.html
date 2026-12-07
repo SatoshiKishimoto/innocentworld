@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#182c2a">
-<meta name="description" content="岸本 暁（Satoshi Kishimoto）が手がける innocent world の公式サイト。レンガ村の絵本3冊、ARパレード、innocent world recordsの音楽を紹介します。">
+<meta name="description" content="岸本 暁（Satoshi Kishimoto）が手がける innocent world の公式サイト。レンガ村の絵本、ARパレード、NICOHAとKANORIAの音楽を楽しめます。">
 <title>innocent world｜岸本 暁の絵本・音楽・AR</title>
 <link rel="icon" href="icon-192.png">
 <link rel="stylesheet" href="portal/style.css?v=7">
@@ -21,7 +21,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="innocent world">
 <meta property="og:title" content="innocent world｜岸本 暁の絵本・音楽・AR">
-<meta property="og:description" content="岸本 暁（Satoshi Kishimoto）が手がける innocent world の公式サイト。レンガ村の絵本3冊、ARパレード、innocent world recordsの音楽を紹介します。">
+<meta property="og:description" content="岸本 暁（Satoshi Kishimoto）が手がける innocent world の公式サイト。レンガ村の絵本、ARパレード、NICOHAとKANORIAの音楽を楽しめます。">
 <meta property="og:url" content="https://satoshikishimoto.github.io/innocentworld/">
 <meta property="og:image" content="https://satoshikishimoto.github.io/innocentworld/portal/innocent-world-logo.webp">
 <meta name="twitter:card" content="summary_large_image">
@@ -83,6 +83,9 @@
         },
         {
           "@id": "https://satoshikishimoto.github.io/innocentworld/#kanoria"
+        },
+        {
+          "@id": "https://satoshikishimoto.github.io/innocentworld/book-library/nico-last-roll/"
         }
       ]
     },
@@ -169,22 +172,107 @@
         "@id": "https://satoshikishimoto.github.io/innocentworld/#records"
       },
       "alternateName": "Beyond the Green Light",
-      "subjectOf": {
-        "@type": "Article",
-        "url": "https://kishimotoland.com/archives/1083869403.html",
-        "name": "【innocent world records】クリスマスソングを作ってみました"
-      },
       "url": "https://www.youtube.com/watch?v=xvgQJhYFIGE"
+    },
+    {
+      "@type": "Book",
+      "@id": "https://satoshikishimoto.github.io/innocentworld/book-library/nico-last-roll/",
+      "url": "https://satoshikishimoto.github.io/innocentworld/book-library/nico-last-roll/",
+      "name": "ニコと さいごの まるパン",
+      "inLanguage": "ja",
+      "image": "https://satoshikishimoto.github.io/innocentworld/book-library/nico-last-roll/art/cover.webp",
+      "isAccessibleForFree": true,
+      "creator": {
+        "@id": "https://satoshikishimoto.github.io/innocentworld/#satoshi-kishimoto"
+      }
     }
   ]
 }
 </script>
+
+<style>
+:root{--paper:#fffaf1;--ink:#232f2a;--muted:#505e52;--line:#e4dccc;--home-accent:#8d3d2e}
+.home-ja,.home-en,.home-bn,.home-ne{display:none}
+html:lang(ja) .home-ja,html:lang(en) .home-en,html:lang(bn) .home-bn,html:lang(ne) .home-ne{display:revert}
+.home-header{background:#fffaf1;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:.45rem clamp(.85rem,2.4vw,2rem);align-items:center;padding:.55rem max(4vw,1rem)}
+.home-brand{display:inline-flex;align-items:center;gap:.5rem;width:max-content;min-height:44px}
+.home-brand img{object-fit:contain;border-radius:50%}
+.home-brand h1{font:700 clamp(1.25rem,2.5vw,1.65rem)/1 var(--serif);letter-spacing:-.035em}
+.home-header nav{justify-content:center;column-gap:clamp(.5rem,2vw,1.45rem);row-gap:0}
+.home-header nav a,.home-footer-nav a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;text-decoration:none}
+.home-header nav a:hover,.home-footer-nav a:hover{text-decoration:underline}
+.home-header .language-picker select{min-height:44px}
+.home-skip{position:absolute;left:.75rem;top:0;padding:.5rem .8rem;background:#fff;transform:translateY(-180%);z-index:5}
+.home-skip:focus{transform:translateY(.25rem)}
+.home-feature{color:#fff9ee;background:#292a26}
+.home-feature-inner{position:relative;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);width:min(100%,94rem);margin:auto;min-height:clamp(27rem,40vw,40rem);isolation:isolate}
+.home-feature-copy{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:2.2rem 0 2.2rem max(5.5vw,1.25rem);position:relative;z-index:1}
+.home-kicker{font-size:.77rem;font-weight:850;letter-spacing:.13em;color:var(--home-accent);margin-bottom:.35rem}
+.home-feature .home-kicker{color:#f4c785}
+.home-feature h2{font:800 clamp(2.35rem,4.4vw,4.6rem)/1.17 var(--serif);letter-spacing:-.035em;margin:.25rem 0 .7rem;text-wrap:balance}
+.home-feature-summary{color:#f7e8d4;max-width:30ch;margin-bottom:1.25rem}
+.home-feature-image{display:block;width:100%;height:100%;position:absolute;inset:0 0 0 auto;width:64%;object-fit:cover;object-position:55% 52%;z-index:-2}
+.home-feature-inner:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#292a26 33%,#292a2640 58%,transparent 82%);z-index:-1;pointer-events:none}
+.home-pill,.home-text-link{display:inline-flex;align-items:center;gap:.35rem;min-height:44px;font-weight:800}
+.home-pill{padding:.55rem 1rem;background:#ffe3a6;color:#28221b;border:1px solid #ffe3a6;border-radius:999px;text-decoration:none}
+.home-pill:hover{background:#fff2cc}
+.home-text-link{color:#7a362a}
+.home-section{width:min(91%,76rem);padding:clamp(2.5rem,5.5vw,5rem) 0}
+.home-section-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:.3rem 1rem;margin-bottom:1.25rem}
+.home-section h2{font-size:clamp(1.65rem,3.4vw,2.75rem);line-height:1.22;overflow-wrap:anywhere}
+.home-section-deck{margin:-.45rem 0 1.25rem;max-width:65ch;color:var(--muted)}
+#about .home-section-deck{margin:.85rem 0 0}
+.home-grid{display:grid;gap:clamp(.65rem,2vw,1.3rem)}
+.home-grid-books,.home-villager-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.home-grid-pair{grid-template-columns:repeat(2,minmax(0,1fr))}
+.home-card,.home-person{display:flex;flex-direction:column;min-width:0;overflow:hidden;text-decoration:none;background:#fffcf7;border:1px solid #dfd6c5;border-radius:1rem;box-shadow:0 4px 14px #46321b0d}
+.home-card:hover,.home-person:hover{border-color:#a87966;box-shadow:0 5px 19px #46321b1c}
+.home-card:hover .home-card-cta,.home-person:hover .home-card-cta{text-decoration:underline}
+.home-card-art{display:block;aspect-ratio:16/9;background:#e9e0d2;overflow:hidden}
+.home-card-art img{display:block;width:100%;height:100%;object-fit:cover}
+.home-book .home-card-art{aspect-ratio:4/3;background:#f2e9da}
+.home-book .home-card-art img{object-fit:contain}
+.home-video .home-card-art img{object-position:center}
+.home-card-copy{display:flex;flex-direction:column;align-items:flex-start;flex:1;padding:clamp(.75rem,2vw,1.3rem);overflow-wrap:anywhere}
+.home-card-copy>strong{line-height:1.4;font-size:clamp(.94rem,2vw,1.18rem)}
+.home-card-copy small{font-weight:850;letter-spacing:.08em;color:var(--muted);margin-bottom:.2rem}
+.home-card-cta{font-size:.84rem;font-weight:750;color:#7a362a;margin-top:auto;padding-top:.45rem;line-height:1.45}
+.home-tint{border-block:1px solid var(--line)}
+.home-music{background:#f4ede5}
+.home-villagers{background:#edf1e8}
+.home-villager-grid{display:grid;gap:.75rem}
+.home-person{align-items:center;text-align:center;padding:.8rem .45rem;color:var(--ink);overflow-wrap:anywhere}
+.home-person img{object-fit:contain;width:min(100%,8rem);height:auto;aspect-ratio:1}
+.home-person strong{margin-top:.4rem}
+.home-person small{color:var(--muted);line-height:1.35}
+.home-footer-nav{padding-bottom:.5rem}
+@media(max-width:890px){
+ .home-header{grid-template-columns:minmax(0,1fr) auto}
+ .home-header nav{grid-column:1/-1;grid-row:2;justify-content:flex-start;column-gap:clamp(.7rem,3vw,1.5rem)}
+ .home-header .language-picker{grid-column:2;grid-row:1}
+}
+@media(max-width:650px){
+ .home-header nav a{font-size:.83rem}
+ .home-header .language-picker label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .home-feature-inner{grid-template-columns:1fr;min-height:0}
+ .home-feature-inner:after{display:none}
+ .home-feature-image{position:static;grid-row:1;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;z-index:auto}
+ .home-feature-copy{padding:1.25rem max(4.5vw,1rem) 1.6rem}
+ .home-feature h2{font-size:clamp(1.8rem,7.4vw,2.8rem)}
+ .home-feature-summary{max-width:45ch;margin-bottom:.95rem}
+ .home-grid-books,.home-villager-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .home-grid-pair{grid-template-columns:1fr}
+}
+@media(max-width:345px){.home-brand img{display:none}}
+</style>
 </head>
 <body>
-<header class="masthead">
-  <a class="brand" href="./">innocent world</a>
+
+<a class="home-skip" href="#main-content"><span class="home-ja" lang="ja">本文へ移動</span><span class="home-en" lang="en">Skip to content</span><span class="home-bn" lang="bn">মূল বিষয়বস্তুতে যান</span><span class="home-ne" lang="ne">मुख्य सामग्रीमा जानुहोस्</span></a>
+<header class="masthead home-header">
+  <a class="brand home-brand" href="./"><img src="icon-192.png" alt="" width="36" height="36"> <h1>innocent world</h1></a>
   <nav aria-label="サイト内ナビゲーション" data-nav-label>
-    <a href="#about"><span class="iw-ja">作品と制作者</span><span class="iw-en" lang="en">About &amp; works</span></a><a href="#daily" data-text="daily">今日の情報</a><a href="#news" data-text="news">美しいニュース</a><a href="#explore" data-text="explore">物語とAR</a>
+    <a href="#books"><span class="home-ja" lang="ja">絵本</span><span class="home-en" lang="en">Picture books</span><span class="home-bn" lang="bn">ছবির বই</span><span class="home-ne" lang="ne">चित्रपुस्तक</span></a><a href="#records"><span class="home-ja" lang="ja">音楽</span><span class="home-en" lang="en">Music</span><span class="home-bn" lang="bn">সংগীত</span><span class="home-ne" lang="ne">सङ्गीत</span></a><a href="#explore"><span class="home-ja" lang="ja">レンガ村</span><span class="home-en" lang="en">Renga Village</span><span class="home-bn" lang="bn">রেঙ্গা গ্রাম</span><span class="home-ne" lang="ne">रेङ्गा गाउँ</span></a><a href="#villagers"><span class="home-ja" lang="ja">住人たち</span><span class="home-en" lang="en">Villagers</span><span class="home-bn" lang="bn">গ্রামের বাসিন্দা</span><span class="home-ne" lang="ne">गाउँका बासिन्दा</span></a><a href="#daily"><span class="home-ja" lang="ja">村の便り</span><span class="home-en" lang="en">Village bulletin</span><span class="home-bn" lang="bn">গ্রামের খবর</span><span class="home-ne" lang="ne">गाउँको खबर</span></a>
   </nav>
   <div class="language-picker">
     <label for="portal-language" data-text="language">言語</label>
@@ -196,48 +284,54 @@
     </select>
   </div>
 </header>
-<main>
-  <section class="hero" aria-labelledby="hero-title">
-    <div class="hero-content">
-      <p data-text="hero">季節の便りとレンガ村</p>
-      <h1 id="hero-title">innocent world</h1>
-      <a class="button" href="ar.html" data-text="startAR">ARパレードを体験する</a>
-      <a class="hero-link" href="story/" data-text="story">レンガ村の物語</a>
+<main id="main-content">
+
+  <section class="home-feature" aria-labelledby="feature-title">
+    <div class="home-feature-inner">
+      <div class="home-feature-copy">
+        <p class="home-kicker"><span class="home-ja" lang="ja">いま読んでほしい絵本</span><span class="home-en" lang="en">Featured picture book</span><span class="home-bn" lang="bn">নির্বাচিত ছবির বই</span><span class="home-ne" lang="ne">विशेष चित्रपुस्तक</span></p>
+        <h2 id="feature-title"><span class="home-ja" lang="ja">ニコと さいごの まるパン</span><span class="home-en" lang="en">Niko and the Last Round Roll</span><span class="home-bn" lang="bn">নিকো ও শেষ গোল পাউরুটি</span><span class="home-ne" lang="ne">निको र अन्तिम गोलो पाउरोटी</span></h2>
+        <p class="home-feature-summary"><span class="home-ja" lang="ja">パン屋さんに残った、さいごのひとつ。そこへ、小さなお客さんがやってきて……。</span><span class="home-en" lang="en">Only one roll is left in the bakery when a little customer comes to the door.</span><span class="home-bn" lang="bn">দোকানে আর একটি পাউরুটি বাকি। ঠিক তখনই এক ছোট্ট খদ্দের এল।</span><span class="home-ne" lang="ne">पसलमा एउटा मात्र पाउरोटी बाँकी छ। त्यही बेला एक जना सानो ग्राहक आइपुग्छ।</span></p>
+        <a class="home-pill" href="book-library/nico-last-roll/"><span class="home-ja" lang="ja">絵本を読む</span><span class="home-en" lang="en">Read the book</span><span class="home-bn" lang="bn">বই পড়ুন</span><span class="home-ne" lang="ne">पुस्तक पढ्नुहोस्</span><span aria-hidden="true"> →</span></a>
+      </div>
+      <img class="home-feature-image" src="book-library/nico-last-roll/art/cover.webp" width="1536" height="1024" alt="" fetchpriority="high">
     </div>
   </section>
-  <section id="about" class="section iw-about" aria-labelledby="iw-about-title">
-    <div class="iw-intro">
-      <p class="iw-kicker"><span class="iw-ja">innocent world について</span><span class="iw-en" lang="en">About innocent world</span></p>
-      <h2 id="iw-about-title"><span class="iw-ja">岸本 暁が手がける絵本・音楽・AR</span><span class="iw-en" lang="en">Picture books, music, and AR by Satoshi Kishimoto</span></h2>
-      <div class="iw-ja">
-        <p>innocent worldは、岸本 暁（Satoshi Kishimoto）が手がける創作プロジェクトです。レンガ村を舞台にした絵本とARパレードを公開しています。音楽は innocent world records として、NICOHAとKANORIAの作品を発表しています。</p>
-      </div>
-      <div class="iw-en" lang="en">
-        <p>innocent world is a creative project by Satoshi Kishimoto (岸本 暁). Explore the picture books and augmented-reality parade set in Renga Village, or discover music by NICOHA and KANORIA, released through innocent world records.</p>
-      </div>
-      <p class="iw-author"><a href="https://kishimotoland.com/">Kishimotoland</a><a href="https://note.com/kishimotoland">岸本 暁の note</a></p>
-    </div>
-    <div class="iw-works">
-      <section class="card">
-        <h3><span class="iw-ja">レンガ村の絵本・AR</span><span class="iw-en" lang="en">Renga Village books and AR</span></h3>
-        <ul>
-          <li><a href="book-library/index.html?shelf=4#niko" data-iw-book="niko"><span class="iw-ja">ニコのちいさなパン</span><span class="iw-en" lang="en">Niko’s Little Loaf</span></a></li>
-          <li><a href="book-library/red-bookmark/" data-iw-book="red-bookmark"><span class="iw-ja">リリィと ヌールと あかいしおり</span><span class="iw-en" lang="en">Lily, Noor, and the Red Bookmark</span></a></li>
-          <li><a href="book-library/luke-rain/" data-iw-book="luke-rain"><span class="iw-ja">ルークと あめあがりの おと</span><span class="iw-en" lang="en">Luke and the Sound After the Rain</span></a></li>
-          <li><a href="ar.html"><span class="iw-ja">レンガ村のARパレード</span><span class="iw-en" lang="en">Renga Village AR Parade</span></a></li>
-        </ul>
-      </section>
-      <section class="card" id="records">
-        <h3>innocent world records</h3>
-        <p><span class="iw-ja">innocent world recordsは、innocent worldの音楽レーベルです。NICOHAとKANORIAの作品を届けています。</span><span class="iw-en" lang="en">innocent world records is the music label of innocent world. It releases music by NICOHA and KANORIA.</span></p>
-        <p><span class="iw-ja">公式ミュージックビデオ</span><span class="iw-en" lang="en">Official music videos</span></p>
-        <ul>
-          <li><a href="https://www.youtube.com/watch?v=oeRi5Lj0in8">NICOHA「Merry Christmas for me」</a></li>
-          <li><a href="https://www.youtube.com/watch?v=xvgQJhYFIGE">KANORIA<span class="iw-ja">「青信号の向こう」</span><span class="iw-en" lang="en"> “Beyond the Green Light”</span></a></li>
-        </ul>
-      </section>
+  <section id="books" class="section home-section" aria-labelledby="books-title">
+    <div class="home-section-head"><div><p class="home-kicker">PICTURE BOOKS</p><h2 id="books-title"><span class="home-ja" lang="ja">レンガ村の絵本</span><span class="home-en" lang="en">Renga Village picture books</span><span class="home-bn" lang="bn">রেঙ্গা গ্রামের ছবির বই</span><span class="home-ne" lang="ne">रेङ्गा गाउँका चित्रपुस्तक</span></h2></div><a class="home-text-link" id="library-link" href="book-library/index.html?shelf=4"><span class="home-ja" lang="ja">図書館へ</span><span class="home-en" lang="en">Visit the library</span><span class="home-bn" lang="bn">গ্রন্থাগারে যান</span><span class="home-ne" lang="ne">पुस्तकालयमा जानुहोस्</span> <span aria-hidden="true">→</span></a></div>
+    <div class="home-grid home-grid-books">
+      <a class="home-card home-book" href="book-library/nico-last-roll/" ><span class="home-card-art"><img src="book-library/nico-last-roll/art/cover.webp" alt="" loading="lazy" decoding="async"></span><span class="home-card-copy"><strong><span class="home-ja" lang="ja">ニコと さいごの まるパン</span><span class="home-en" lang="en">Niko and the Last Round Roll</span><span class="home-bn" lang="bn">নিকো ও শেষ গোল পাউরুটি</span><span class="home-ne" lang="ne">निको र अन्तिम गोलो पाउरोटी</span></strong><span class="home-card-cta"><span class="home-ja" lang="ja">絵本を読む</span><span class="home-en" lang="en">Read the book</span><span class="home-bn" lang="bn">বই পড়ুন</span><span class="home-ne" lang="ne">पुस्तक पढ्नुहोस्</span><span aria-hidden="true"> →</span></span></span></a>
+      <a class="home-card home-book" href="book-library/index.html?shelf=4#niko" data-iw-book="niko"><span class="home-card-art"><img src="book-library/ja-0.webp" alt="" loading="lazy" decoding="async"></span><span class="home-card-copy"><strong><span class="home-ja" lang="ja">ニコのちいさなパン</span><span class="home-en" lang="en">Niko’s Little Loaf</span><span class="home-bn" lang="bn">নিকোর ছোট্ট পাউরুটি</span><span class="home-ne" lang="ne">निकोको सानो पाउरोटी</span></strong><span class="home-card-cta"><span class="home-ja" lang="ja">絵本を読む</span><span class="home-en" lang="en">Read the book</span><span class="home-bn" lang="bn">বই পড়ুন</span><span class="home-ne" lang="ne">पुस्तक पढ्नुहोस्</span><span aria-hidden="true"> →</span></span></span></a>
+      <a class="home-card home-book" href="book-library/red-bookmark/" data-iw-book="red-bookmark"><span class="home-card-art"><img src="book-library/red-bookmark/art/p-0.webp" alt="" loading="lazy" decoding="async"></span><span class="home-card-copy"><strong><span class="home-ja" lang="ja">リリィと ヌールと あかいしおり</span><span class="home-en" lang="en">Lily, Noor, and the Red Bookmark</span><span class="home-bn" lang="bn">লিলি, নুর ও লাল বুকমার্ক</span><span class="home-ne" lang="ne">लिली, नूर र रातो पुस्तकचिनो</span></strong><span class="home-card-cta"><span class="home-ja" lang="ja">絵本を読む</span><span class="home-en" lang="en">Read the book</span><span class="home-bn" lang="bn">বই পড়ুন</span><span class="home-ne" lang="ne">पुस्तक पढ्नुहोस्</span><span aria-hidden="true"> →</span></span></span></a>
+      <a class="home-card home-book" href="book-library/luke-rain/" data-iw-book="luke-rain"><span class="home-card-art"><img src="book-library/luke-rain/art/p-0.webp" alt="" loading="lazy" decoding="async"></span><span class="home-card-copy"><strong><span class="home-ja" lang="ja">ルークと あめあがりの おと</span><span class="home-en" lang="en">Luke and the Sound After the Rain</span><span class="home-bn" lang="bn">লুক ও বৃষ্টির পরের শব্দ</span><span class="home-ne" lang="ne">लुक र पानी परेपछिको आवाज</span></strong><span class="home-card-cta"><span class="home-ja" lang="ja">絵本を読む</span><span class="home-en" lang="en">Read the book</span><span class="home-bn" lang="bn">বই পড়ুন</span><span class="home-ne" lang="ne">पुस्तक पढ्नुहोस्</span><span aria-hidden="true"> →</span></span></span></a>
     </div>
   </section>
+  <div class="home-tint home-music">
+    <section id="records" class="section home-section" aria-labelledby="records-title">
+      <div class="home-section-head"><div><p class="home-kicker">MUSIC</p><h2 id="records-title">innocent world records</h2></div></div>
+      <p class="home-section-deck"><span class="home-ja" lang="ja">innocent world recordsは、innocent worldの音楽レーベルです。NICOHAとKANORIAの作品を届けています。</span><span class="home-en" lang="en">innocent world records is the music label of innocent world. It releases music by NICOHA and KANORIA.</span><span class="home-bn" lang="bn">innocent world records হলো innocent world-এর সংগীত লেবেল। এখানে NICOHA ও KANORIA-র গান প্রকাশিত হয়।</span><span class="home-ne" lang="ne">innocent world records, innocent world को सङ्गीत लेबल हो। यसले NICOHA र KANORIA का गीतहरू सार्वजनिक गर्छ।</span></p>
+      <div class="home-grid home-grid-pair">
+        <a class="home-card home-video" href="https://www.youtube.com/watch?v=oeRi5Lj0in8" id="nicoha"><span class="home-card-art"><img src="https://i.ytimg.com/vi/oeRi5Lj0in8/hqdefault.jpg" alt="" loading="lazy" decoding="async"></span><span class="home-card-copy"><small>NICOHA</small><strong>Merry Christmas for me</strong><span class="home-card-cta"><span class="home-ja" lang="ja">MVを見る</span><span class="home-en" lang="en">Watch the music video</span><span class="home-bn" lang="bn">মিউজিক ভিডিও দেখুন</span><span class="home-ne" lang="ne">सङ्गीत भिडियो हेर्नुहोस्</span><span aria-hidden="true"> →</span></span></span></a>
+        <a class="home-card home-video" href="https://www.youtube.com/watch?v=xvgQJhYFIGE" id="kanoria"><span class="home-card-art"><img src="https://i.ytimg.com/vi/xvgQJhYFIGE/hqdefault.jpg" alt="" loading="lazy" decoding="async"></span><span class="home-card-copy"><small>KANORIA</small><strong><span class="home-ja" lang="ja">青信号の向こう</span><span class="home-en" lang="en">Beyond the Green Light</span><span class="home-bn" lang="bn">সবুজ সংকেতের ওপারে</span><span class="home-ne" lang="ne">हरियो सङ्केतपारि</span></strong><span class="home-card-cta"><span class="home-ja" lang="ja">MVを見る</span><span class="home-en" lang="en">Watch the music video</span><span class="home-bn" lang="bn">মিউজিক ভিডিও দেখুন</span><span class="home-ne" lang="ne">सङ्गीत भिडियो हेर्नुहोस्</span><span aria-hidden="true"> →</span></span></span></a>
+      </div>
+    </section>
+  </div>
+  <section id="explore" class="section home-section" aria-labelledby="explore-title">
+    <div class="home-section-head"><div><p class="home-kicker">RENGA VILLAGE</p><h2 id="explore-title"><span class="home-ja" lang="ja">レンガ村で遊ぶ</span><span class="home-en" lang="en">Explore Renga Village</span><span class="home-bn" lang="bn">রেঙ্গা গ্রাম ঘুরে দেখুন</span><span class="home-ne" lang="ne">रेङ्गा गाउँ घुम्नुहोस्</span></h2></div></div>
+    <p class="home-section-deck"><span class="home-ja" lang="ja">絵本の舞台へ。村を歩いて住人に会ったり、ARでパレードを楽しんだり。</span><span class="home-en" lang="en">Step into the setting of the books. Meet the villagers or enjoy the parade in AR.</span><span class="home-bn" lang="bn">বইয়ের জগতে পা রাখুন। গ্রামের বাসিন্দাদের সঙ্গে দেখা করুন অথবা এআর প্যারেড উপভোগ করুন।</span><span class="home-ne" lang="ne">पुस्तकको संसारमा पाइला राख्नुहोस्। गाउँका बासिन्दालाई भेट्नुहोस् वा एआर परेडको आनन्द लिनुहोस्।</span></p>
+    <div class="home-grid home-grid-pair">
+      <a class="home-card " href="story/" ><span class="home-card-art"><img src="story/art/scenes/plaza/far.webp" alt="" loading="lazy" decoding="async"></span><span class="home-card-copy"><strong><span class="home-ja" lang="ja">レンガ村の物語</span><span class="home-en" lang="en">Stories of Renga Village</span><span class="home-bn" lang="bn">রেঙ্গা গ্রামের গল্প</span><span class="home-ne" lang="ne">रेङ्गा गाउँका कथा</span></strong><span class="home-card-cta"><span class="home-ja" lang="ja">レンガ村へ</span><span class="home-en" lang="en">Visit Renga Village</span><span class="home-bn" lang="bn">রেঙ্গা গ্রামে যান</span><span class="home-ne" lang="ne">रेङ्गा गाउँ जानुहोस्</span><span aria-hidden="true"> →</span></span></span></a>
+      <a class="home-card " href="ar.html" ><span class="home-card-art"><img src="poster.jpg" alt="" loading="lazy" decoding="async"></span><span class="home-card-copy"><strong><span class="home-ja" lang="ja">レンガ村のARパレード</span><span class="home-en" lang="en">Renga Village AR Parade</span><span class="home-bn" lang="bn">রেঙ্গা গ্রামের এআর প্যারেড</span><span class="home-ne" lang="ne">रेङ्गा गाउँको एआर परेड</span></strong><span class="home-card-cta"><span class="home-ja" lang="ja">ARパレードを体験する</span><span class="home-en" lang="en">Try the AR parade</span><span class="home-bn" lang="bn">এআর প্যারেড দেখুন</span><span class="home-ne" lang="ne">एआर परेड हेर्नुहोस्</span><span aria-hidden="true"> →</span></span></span></a>
+    </div>
+  </section>
+  <div class="home-tint home-villagers">
+    <section id="villagers" class="section home-section" aria-labelledby="villagers-title">
+      <div class="home-section-head"><div><p class="home-kicker">CHARACTERS</p><h2 id="villagers-title"><span class="home-ja" lang="ja">レンガ村の住人たち</span><span class="home-en" lang="en">Meet the villagers</span><span class="home-bn" lang="bn">গ্রামের বাসিন্দাদের সঙ্গে পরিচয়</span><span class="home-ne" lang="ne">गाउँका बासिन्दालाई चिन्नुहोस्</span></h2></div><a class="home-text-link" href="story/"><span class="home-ja" lang="ja">レンガ村へ</span><span class="home-en" lang="en">Visit Renga Village</span><span class="home-bn" lang="bn">রেঙ্গা গ্রামে যান</span><span class="home-ne" lang="ne">रेङ्गा गाउँ जानुहोस्</span> <span aria-hidden="true">→</span></a></div>
+      <div class="home-villager-grid">
+        <a class="home-person" href="book-library/index.html?shelf=4#niko" data-iw-book="niko"><img src="characters2/niko.png" width="144" height="144" loading="lazy" decoding="async" alt=""><strong><span class="home-ja" lang="ja">ニコ</span><span class="home-en" lang="en">Niko</span><span class="home-bn" lang="bn">নিকো</span><span class="home-ne" lang="ne">निको</span></strong><small><span class="home-ja" lang="ja">パン屋さん</span><span class="home-en" lang="en">The baker</span><span class="home-bn" lang="bn">রুটি বানান</span><span class="home-ne" lang="ne">पाउरोटी बनाउँछन्</span></small><span class="home-card-cta"><span class="home-ja" lang="ja">絵本を読む</span><span class="home-en" lang="en">Read the book</span><span class="home-bn" lang="bn">বই পড়ুন</span><span class="home-ne" lang="ne">पुस्तक पढ्नुहोस्</span> <span aria-hidden="true">→</span></span></a><a class="home-person" href="book-library/red-bookmark/" data-iw-book="red-bookmark"><img src="characters2/lily.png" width="144" height="144" loading="lazy" decoding="async" alt=""><strong><span class="home-ja" lang="ja">リリィ</span><span class="home-en" lang="en">Lily</span><span class="home-bn" lang="bn">লিলি</span><span class="home-ne" lang="ne">लिली</span></strong><small><span class="home-ja" lang="ja">図書館と花が好き</span><span class="home-en" lang="en">Loves the library and flowers</span><span class="home-bn" lang="bn">গ্রন্থাগার ও ফুল ভালোবাসেন</span><span class="home-ne" lang="ne">पुस्तकालय र फूल मन पराउँछिन्</span></small><span class="home-card-cta"><span class="home-ja" lang="ja">絵本を読む</span><span class="home-en" lang="en">Read the book</span><span class="home-bn" lang="bn">বই পড়ুন</span><span class="home-ne" lang="ne">पुस्तक पढ्नुहोस्</span> <span aria-hidden="true">→</span></span></a><a class="home-person" href="book-library/red-bookmark/" data-iw-book="red-bookmark"><img src="characters2/nuru.png" width="144" height="144" loading="lazy" decoding="async" alt=""><strong><span class="home-ja" lang="ja">ヌール</span><span class="home-en" lang="en">Noor</span><span class="home-bn" lang="bn">নুর</span><span class="home-ne" lang="ne">नूर</span></strong><small><span class="home-ja" lang="ja">図書館で調べもの</span><span class="home-en" lang="en">Looks for answers at the library</span><span class="home-bn" lang="bn">গ্রন্থাগারে উত্তর খোঁজেন</span><span class="home-ne" lang="ne">पुस्तकालयमा उत्तर खोज्छन्</span></small><span class="home-card-cta"><span class="home-ja" lang="ja">絵本を読む</span><span class="home-en" lang="en">Read the book</span><span class="home-bn" lang="bn">বই পড়ুন</span><span class="home-ne" lang="ne">पुस्तक पढ्नुहोस्</span> <span aria-hidden="true">→</span></span></a><a class="home-person" href="book-library/luke-rain/" data-iw-book="luke-rain"><img src="characters2/luke.png" width="144" height="144" loading="lazy" decoding="async" alt=""><strong><span class="home-ja" lang="ja">ルーク</span><span class="home-en" lang="en">Luke</span><span class="home-bn" lang="bn">লুক</span><span class="home-ne" lang="ne">लुक</span></strong><small><span class="home-ja" lang="ja">時計台の住人</span><span class="home-en" lang="en">Lives at the clock tower</span><span class="home-bn" lang="bn">ঘড়ির টাওয়ারে থাকেন</span><span class="home-ne" lang="ne">घडीको टावरमा बस्छन्</span></small><span class="home-card-cta"><span class="home-ja" lang="ja">絵本を読む</span><span class="home-en" lang="en">Read the book</span><span class="home-bn" lang="bn">বই পড়ুন</span><span class="home-ne" lang="ne">पुस्तक पढ्नुहोस्</span> <span aria-hidden="true">→</span></span></a>
+      </div>
+    </section>
+  </div>
   <section id="daily" class="section" aria-labelledby="daily-title">
     <div class="section-heading"><h2 id="daily-title" data-text="daily">今日の情報</h2><time id="today"></time></div>
     <div class="daily-grid">
@@ -295,17 +389,24 @@
     <div class="section-heading"><h2 id="news-title" data-text="news">美しいニュース</h2><p data-text="newsIntro">自然、文化、人のやさしさを伝える便り。</p></div>
     <div class="news-grid" id="news-items"><p data-text="newsLoading">記事を読み込んでいます。</p></div>
   </section>
-  <section id="explore" class="section" aria-labelledby="explore-title">
-    <div class="section-heading"><h2 id="explore-title" data-text="explore">物語とAR</h2></div>
-    <div class="daily-grid">
-      <a class="experience" href="story/"><img src="story/art/scenes/plaza/far.webp" alt="" loading="lazy"><span data-text="story">レンガ村の物語</span></a>
-      <a class="experience" href="ar.html"><img src="poster.jpg" alt="" loading="lazy"><span data-text="parade">ARパレード</span></a>
-      <a class="experience" id="library-link" href="book-library/index.html?shelf=4"><img src="book-library/ja-0.webp" alt="" loading="lazy"><span data-text="library">リリィとヌールの図書館</span></a>
+  <section id="about" class="section iw-about" aria-labelledby="iw-about-title">
+    <div class="iw-intro">
+      <p class="iw-kicker"><span class="iw-ja">innocent world について</span><span class="iw-en" lang="en">About innocent world</span></p>
+      <h2 id="iw-about-title"><span class="iw-ja">岸本 暁が手がける絵本・音楽・AR</span><span class="iw-en" lang="en">Picture books, music, and AR by Satoshi Kishimoto</span></h2>
+      <div class="iw-ja">
+        <p>innocent worldは、岸本 暁（Satoshi Kishimoto）が手がける創作プロジェクトです。レンガ村を舞台にした絵本とARパレードを公開しています。音楽は innocent world records として、NICOHAとKANORIAの作品を発表しています。</p>
+      </div>
+      <div class="iw-en" lang="en">
+        <p>innocent world is a creative project by Satoshi Kishimoto (岸本 暁). Explore the picture books and augmented-reality parade set in Renga Village, or discover music by NICOHA and KANORIA, released through innocent world records.</p>
+      </div>
+      <p class="iw-author"><a href="https://kishimotoland.com/">Kishimotoland</a><a href="https://note.com/kishimotoland">岸本 暁の note</a></p>
     </div>
+    <p class="home-section-deck"><span class="home-ja" lang="ja">絵本や音楽を入り口に、インターネット上でレンガ村を歩いて楽しめる場所を育てています。ゆくゆくは、イベント会場でも村の物語をお届けします。</span><span class="home-en" lang="en">Books and music are the doorway to Renga Village, an online world we are building for visitors to explore. In the future, we hope to bring its stories to in-person events as well.</span><span class="home-bn" lang="bn">ছবির বই ও গান দিয়ে শুরু হয় রেঙ্গা গ্রামের যাত্রা। আমরা গ্রামটিকে অনলাইনে ঘুরে দেখার মতো করে গড়ছি। ভবিষ্যতে সরাসরি অনুষ্ঠানেও এর গল্প তুলে ধরতে চাই।</span><span class="home-ne" lang="ne">चित्रपुस्तक र सङ्गीतबाट रेङ्गा गाउँको यात्रा सुरु हुन्छ। हामी यसलाई अनलाइन घुम्न मिल्ने ठाउँ बनाउँदै छौँ। भविष्यमा प्रत्यक्ष कार्यक्रममा पनि गाउँका कथा सुनाउने योजना छ।</span></p>
   </section>
   <noscript><p class="section">天気や占い、ニュースの表示にはJavaScriptが必要です。</p></noscript>
 </main>
 <footer>
+  <nav class="home-footer-nav" aria-label="Footer"><a href="#about"><span class="home-ja" lang="ja">このサイトについて</span><span class="home-en" lang="en">About</span><span class="home-bn" lang="bn">সাইট সম্পর্কে</span><span class="home-ne" lang="ne">साइटबारे</span></a><a href="#news"><span data-text="news">美しいニュース</span></a><a href="#character-quiz"><span class="home-ja" lang="ja">性格診断</span><span class="home-en" lang="en">Character quiz</span><span class="home-bn" lang="bn">চরিত্রের কুইজ</span><span class="home-ne" lang="ne">पात्रको प्रश्नोत्तरी</span></a></nav>
   <img src="portal/innocent-world-logo.webp" alt="innocent world / イノセント ワールド" width="864" height="288" loading="lazy" decoding="async" style="display:block;width:min(238px,100%);height:auto;border-radius:8px">
 </footer>
 </body>
