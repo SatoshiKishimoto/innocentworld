@@ -1,0 +1,119 @@
+<!doctype html><html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#39291f">
+<title>ニコと さいごの まるパン｜レンガ村の絵本｜innocent world</title>
+<meta name="description" content="閉店まぎわのパン屋さんに、最後のまるパンがひとつ。ニコと小さなお客さんの、はんぶんこから始まるお話。レンガ村の読み聞かせ絵本。">
+<meta property="og:type" content="book"><meta property="og:title" content="ニコと さいごの まるパン">
+<meta property="og:description" content="パンがひとつ。お客さんがひとり。ニコはどうする？ レンガ村の読み聞かせ絵本。">
+<meta property="og:image" content="https://satoshikishimoto.github.io/innocentworld/book-library/nico-last-roll/art/cover.webp">
+<style>
+:root{color-scheme:light;--ink:#33231b;--dark:#39291f;--paper:#fff3df;--rose:#813c2a;--gold:#f5d6a2}
+*{box-sizing:border-box}html{background:var(--dark)}body{margin:0;color:var(--ink);font:16px/1.65 system-ui,"Noto Sans CJK JP","Hiragino Sans","Yu Gothic",sans-serif;background:#f8ead6}
+button,a{font:inherit}button{cursor:pointer}button:disabled{opacity:.46;cursor:default}a{color:#813c2a}button:focus-visible,a:focus-visible{outline:3px solid #1777a6;outline-offset:3px}
+.shell{max-width:1120px;margin:auto;padding:max(12px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(18px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+nav,.controls{display:flex;align-items:center;justify-content:space-between;gap:8px}nav{margin-bottom:10px;font-size:.9rem}
+nav a{text-decoration:none;font-weight:700}button{border:1px solid #b99878;background:#fff9ed;color:var(--ink);border-radius:999px;padding:.48rem .88rem;min-height:44px;white-space:nowrap}
+#next,.begin{background:var(--rose);color:white;border-color:var(--rose);font-weight:700}
+main h1{margin:0;font-size:clamp(1.55rem,4.5vw,2.65rem);line-height:1.24;letter-spacing:.015em}
+.head{margin:0 0 14px}.head p{margin:.35rem 0 0;font-size:.96rem}
+.kicker{color:var(--rose);font-weight:750;letter-spacing:.09em}
+.reader{max-width:100%;margin:auto}
+.frame{position:relative;perspective:1500px;min-width:0}
+.spread{display:grid;grid-template-columns:1fr 1fr;background:var(--paper);border-radius:13px;overflow:hidden;box-shadow:0 5px 22px #46322233;isolation:isolate;min-height:clamp(245px,39vw,500px)}
+.spread.reverse .art{grid-column:1;grid-row:1}.spread.reverse .copy{grid-column:2;grid-row:1}
+.copy{align-content:center;padding:clamp(14px,3vw,40px);position:relative;z-index:1}
+.copy p{font-size:clamp(1.02rem,2.2vw,1.52rem);line-height:1.69;margin:0;white-space:pre-line;font-weight:600;text-wrap:pretty}
+.copy h2{font-size:clamp(1.1rem,2.1vw,1.55rem);margin:0 0 .66rem;color:var(--rose);line-height:1.31}
+.art{width:100%;height:100%;min-height:0;min-width:0;display:block;object-fit:contain;background:#e9cfaa}
+.spread.hero{grid-template-columns: 1fr 1.35fr}
+.spread.hero .copy h2{font:800 clamp(1.45rem,4vw,3.45rem)/1.22 Georgia,"Yu Mincho",serif;color:var(--ink)}
+.spread.hero .copy p{font-size:1rem;color:var(--rose)} .begin{margin-top:1rem}
+.spread.feature{display:block;position:relative}
+.spread.feature .art{height:clamp(205px,34vw,438px)}
+.spread.feature .copy{padding:10px 20px 14px}.spread.feature .copy p{font-size:clamp(1.0rem,2vw,1.2rem)}
+.spread.feature .copy h2{margin-bottom:.2rem}
+.controls{margin-top:10px}.small{font-size:.86rem}.help{margin:.65rem 0;color:#594133;text-align:center;font-size:.82rem}
+.turn{position:absolute;top:0;bottom:0;width:50%;pointer-events:none;z-index:3;backface-visibility:hidden;border-radius:0 12px 12px 0;background:linear-gradient(96deg,#e7c398ed,#fff3dfea 48%,#fffcec);box-shadow:8px 0 22px #39291f50}
+.turn{overflow:hidden}.turn .spread{position:absolute;top:0;width:200%;margin:0;pointer-events:none;box-shadow:none}.turn.forward .spread{right:0}.turn.backward .spread{left:0}.turn:after{content:"";position:absolute;inset:0;background:linear-gradient(96deg,#ac6c3644,transparent 38%,#fff8e161)}
+.turn.forward{right:0;transform-origin:left center;animation:flip 500ms cubic-bezier(.48,.09,.3,.94) forwards}.turn.backward{left:0;transform-origin:right center;animation:flipBack 500ms cubic-bezier(.48,.09,.3,.94) forwards}
+@keyframes flip{0%{transform:rotateY(0);opacity:.35}34%{opacity:1}100%{transform:rotateY(-150deg);opacity:0}}
+@keyframes flipBack{0%{transform:rotateY(0);opacity:.35}34%{opacity:1}100%{transform:rotateY(150deg);opacity:0}}
+[hidden]{display:none!important}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+body.immersive{background:var(--dark)}body.immersive .shell{position:fixed;inset:0;z-index:10;margin:auto;max-width:1200px;overflow:auto;overscroll-behavior:contain;background:var(--dark);color:white}
+body.immersive .head,body.immersive .help,body.immersive .shelf,body.immersive .credit{display:none}body.immersive nav{justify-content:flex-end}body.immersive .spread{color:var(--ink)}body.immersive .frame{max-width:min(100%,calc((100dvh - 104px) * 2.12));margin:auto}body.immersive .spread{min-height:0}
+body.immersive .art{max-height:calc(100dvh - 117px)}
+body.immersive .spread.feature .art{height:min(30vw,calc(100dvh - 218px));min-height:95px}
+body.immersive .controls{max-width:min(100%,calc((100dvh - 104px) * 2.12));margin:10px auto 0}
+@media(max-width:620px) and (orientation:portrait){
+.spread,.spread.hero{display:flex;flex-direction:column}.spread .copy{order:2}.spread .art,.spread.feature .art{height:auto;aspect-ratio:2/1}
+.spread.hero .art{aspect-ratio:1.5/1}.spread .copy{padding:16px 19px 20px}.spread.feature .copy{padding:16px 19px 20px}
+body.immersive .art{max-height:41dvh}body.immersive .spread.feature .art{height:auto;min-height:0}.head p{font-size:.9rem}
+}
+@media(max-height:520px) and (orientation:landscape){
+body.immersive .frame,body.immersive .controls{width:100%;max-width:900px}
+body.immersive .spread.feature{display:grid;grid-template-columns:1fr 1.15fr}
+body.immersive .spread.feature .art{height:100%;min-height:0;max-height:calc(100dvh - 112px)}
+body.immersive .shell{padding-top:max(4px,env(safe-area-inset-top));padding-bottom:max(4px,env(safe-area-inset-bottom))}
+body.immersive nav{margin-bottom:4px}body.immersive .controls{margin-top:4px}
+body.immersive .copy{padding:10px 14px}body.immersive .copy h2{margin-bottom:.35rem}
+body.immersive .copy p{font-size:clamp(.92rem,2.2vw,1.15rem);line-height:1.5}body.immersive .spread.feature .copy p{line-height:1.42}
+body.immersive .art{max-height:calc(100dvh - 112px)}
+}
+@media(prefers-reduced-motion:reduce){.turn{display:none;animation:none}}
+</style><link rel="canonical" href="https://satoshikishimoto.github.io/innocentworld/book-library/nico-last-roll/"><meta property="og:url" content="https://satoshikishimoto.github.io/innocentworld/book-library/nico-last-roll/"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Book", "name": "ニコと さいごの まるパン", "author": {"@type": "Person", "name": "岸本 暁", "alternateName": "Satoshi Kishimoto"}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "レンガ村のものがたり"}, "inLanguage": "ja", "genre": "絵本", "url": "https://satoshikishimoto.github.io/innocentworld/book-library/nico-last-roll/", "image": "https://satoshikishimoto.github.io/innocentworld/book-library/nico-last-roll/art/cover.webp", "isAccessibleForFree": true}</script></head><body>
+<div class="shell" id="shell">
+<nav aria-label="絵本のメニュー"><a class="shelf" href="../index.html?lang=ja">← ヌールの図書館</a><button id="wide" type="button" aria-pressed="false">全画面で読む</button></nav>
+<main><header class="head"><div class="kicker">innocent world ・ レンガ村のものがたり</div><h1>ニコと さいごの まるパン</h1><p>パンが ひとつ。おきゃくさんが ひとり。ニコは どうする？</p></header>
+<section class="reader" aria-label="絵本ビューワー">
+<div class="frame" id="frame">
+<article class="spread hero" id="spread" aria-label="絵本の表紙"><div class="copy"><h2 id="heading">ニコと さいごの まるパン</h2><p id="prose">レンガ村のものがたり</p><button class="begin" id="begin" type="button">よみはじめる</button></div>
+<img class="art" id="art" src="art/cover.webp" width="1536" height="1024" alt="夕焼けのレンガ村で、パン屋のニコが小さなお客さんを迎える"></article>
+</div>
+<div class="controls"><button id="prev" type="button" disabled>← まえ</button><span class="small" id="count">表紙</span><button id="next" type="button">つぎ →</button></div>
+<p class="help">ボタン、スワイプ、またはキーボードの矢印でめくれます。</p><span id="announce" class="sr" aria-live="polite"></span>
+</section><footer class="credit small">岸本 暁（Satoshi Kishimoto）　・　<a href="../../?about=1#about">innocent world</a></footer><noscript><details open><summary>絵本の本文</summary><h2>ゆうがたの パンやさん</h2><p>レンガむらの やねが、ゆうひで あかく なりました。<br>ニコの パンやさんには、まるパンが ひとつ。</p><h2>ニコの ばんごはん</h2><p>「これは、ぼくの ばんごはん」<br>ニコは おさらに パンを のせました。<br>そのとき、ドアが ちりん。</p><h2>ちいさな おきゃくさん</h2><p>「まるパン、ありますか？」<br>ちいさな おきゃくさんが、りょうてで おさいふを にぎっています。<br>「おかあさんが かえってきたら、いっしょに たべたいの」</p><h2>おさらの うえ</h2><p>ニコは おさらを みました。パンは、ひとつ。<br>おなかが、ぐう。<br>おきゃくさんは、おさいふを そっと とじました。</p><h2>はんぶんこ</h2><p>「まって。はんぶんこなら できるよ」<br>ニコが まるパンを わると、ふわっ。<br>やきたての においが ひろがりました。</p><h2>ふくろの なか</h2><p>「この はんぶんを、ふたりで たべるね」<br>おきゃくさんは パンの ふくろを だいて、<br>とん、とん、とん。レンガの みちを かけていきました。</p><h2>ふたつの まど</h2><p>ニコは おみせで、パンを ひとくち。<br>むこうの いえでは、おかあさんが もらった はんぶんを、もう いちど はんぶんこ。<br>「おかえり、おかあさん」<br>「ただいま。いっしょに たべよう」</p><h2>つぎの あさ</h2><p>ちりん。きのうの おきゃくさんです。<br>きょうは、おかあさんも いっしょ。<br>「きのうの パンね、ふたりで たべたよ。ありがとう」</p><h2>きょうは ふたつ</h2><p>「まるパンを、ふたつ ください」<br>ニコは ふくろを ひらきました。<br>「ふくろも ふたつ？」<br>「ううん。ひとつに いれて」</p><h2>いっしょに</h2><p>ふたりは ベンチで、まるパンを ひとつずつ。<br>「おいしいね」<br>あさの パンやさんに、その こえが きこえました。</p><h2>おしまい</h2><p>ここは、やさしさでできたせかい。</p></details></noscript></main>
+</div>
+<script>
+"use strict";
+const pages=[["ニコと さいごの まるパン","レンガ村のものがたり","cover","夕焼けのレンガ村で、パン屋のニコが小さなお客さんを迎える"],["ゆうがたの パンやさん","レンガむらの やねが、ゆうひで あかく なりました。\nニコの パンやさんには、まるパンが ひとつ。","p01","夕焼けのレンガ村と赤い日よけのパン屋"],["ニコの ばんごはん","「これは、ぼくの ばんごはん」\nニコは おさらに パンを のせました。\nそのとき、ドアが ちりん。","p02","ニコが青い皿にまるパンをのせる"],["ちいさな おきゃくさん","「まるパン、ありますか？」\nちいさな おきゃくさんが、りょうてで おさいふを にぎっています。\n「おかあさんが かえってきたら、いっしょに たべたいの」","p03","緑の上着を着た小さなリスが赤いおさいふを手にしている"],["おさらの うえ","ニコは おさらを みました。パンは、ひとつ。\nおなかが、ぐう。\nおきゃくさんは、おさいふを そっと とじました。","p04","お皿にはまるパンがひとつ。ニコがおなかをおさえる"],["はんぶんこ","「まって。はんぶんこなら できるよ」\nニコが まるパンを わると、ふわっ。\nやきたての においが ひろがりました。","p05","ニコがまるパンをふたつに割る"],["ふくろの なか","「この はんぶんを、ふたりで たべるね」\nおきゃくさんは パンの ふくろを だいて、\nとん、とん、とん。レンガの みちを かけていきました。","p06","パンの紙袋を抱えた小さなリスがレンガの道をかけていく"],["ふたつの まど","ニコは おみせで、パンを ひとくち。\nむこうの いえでは、おかあさんが もらった はんぶんを、もう いちど はんぶんこ。\n「おかえり、おかあさん」\n「ただいま。いっしょに たべよう」","p07","ふたつの窓に明かりがともり、ニコとリスの親子がそれぞれパンを食べる"],["つぎの あさ","ちりん。きのうの おきゃくさんです。\nきょうは、おかあさんも いっしょ。\n「きのうの パンね、ふたりで たべたよ。ありがとう」","p08","次の朝、リスのお母さんと子どもがパン屋に来る"],["きょうは ふたつ","「まるパンを、ふたつ ください」\nニコは ふくろを ひらきました。\n「ふくろも ふたつ？」\n「ううん。ひとつに いれて」","p09","ニコがふたつのまるパンをひとつの紙袋に入れる"],["いっしょに","ふたりは ベンチで、まるパンを ひとつずつ。\n「おいしいね」\nあさの パンやさんに、その こえが きこえました。","p10","お店の前のベンチでリスの親子がパンを食べる"],["おしまい","ここは、やさしさでできたせかい。","back","朝日を浴びたレンガ村の屋根"]];
+const q=id=>document.getElementById(id), root=q("shell"), art=q("art"), frame=q("frame"), prev=q("prev"), next=q("next"), wide=q("wide");
+let n=0, turnTimer, finger, requestedWide=false;
+const reduce=matchMedia("(prefers-reduced-motion: reduce)");
+function show(i,animate=true){
+ if(i<0||i>=pages.length||i===n && animate)return;
+ const old=n;const live=q("spread");const h=live.getBoundingClientRect().height;
+ const oldFace=animate&&!reduce.matches?live.cloneNode(true):null;
+ if(oldFace){oldFace.removeAttribute("id");oldFace.querySelectorAll("[id]").forEach(el=>el.removeAttribute("id"));oldFace.querySelectorAll("button").forEach(el=>el.remove());oldFace.style.height=h+"px";}
+ n=i;const [title,story,img,alt]=pages[n];
+ const layout=n===0?"hero":n===5?"feature":[2,4,7,9].includes(n)?"reverse":"";
+ q("spread").className="spread "+layout;
+ q("spread").setAttribute("aria-label",n===0?"絵本の表紙":n===11?"絵本の裏表紙":`見開き ${n}：${title}`);
+ q("heading").textContent=title;q("prose").textContent=story;art.src="art/"+img+".webp";art.alt=alt;
+ q("begin").hidden=n!==0;prev.disabled=n===0;next.textContent=n===11?"もういちど ↻":"つぎ →";
+ q("count").textContent=n===0?"表紙":n===11?"裏表紙":`${n} / 10`;
+ if(animate)q("announce").textContent=`${q("count").textContent}　${title}。\n${story}`;
+ if(oldFace){
+  const prevLeaf=frame.querySelector(".turn");if(prevLeaf)prevLeaf.remove();clearTimeout(turnTimer);
+  const leaf=document.createElement("span");leaf.className="turn "+(i>old?"forward":"backward");leaf.setAttribute("aria-hidden","true");leaf.append(oldFace);frame.append(leaf);turnTimer=setTimeout(()=>leaf.remove(),530);
+ }
+ if(pages[n+1]){const im=new Image();im.src="art/"+pages[n+1][2]+".webp"}
+}
+prev.onclick=()=>show(n-1);next.onclick=()=>show(n===11?0:n+1);
+q("begin").onclick=()=>{show(1);next.focus({preventScroll:true})};
+function setWide(show){document.body.classList.toggle("immersive",show);wide.textContent=show?"全画面をとじる":"全画面で読む";wide.setAttribute("aria-pressed",String(show));}
+async function toggleWide(){
+ if(document.body.classList.contains("immersive")){requestedWide=false;setWide(false);if(document.fullscreenElement && document.exitFullscreen){try{await document.exitFullscreen()}catch{}}return;}
+ setWide(true);if(root.requestFullscreen){try{await root.requestFullscreen();requestedWide=true}catch{}}
+}
+wide.onclick=toggleWide;
+document.addEventListener("fullscreenchange",()=>{if(requestedWide&&!document.fullscreenElement){requestedWide=false;setWide(false)}});
+document.addEventListener("keydown",event=>{if(event.altKey||event.metaKey||event.ctrlKey)return;
+ if(event.key==="ArrowRight"){event.preventDefault();show(n+1)}
+ if(event.key==="ArrowLeft"){event.preventDefault();show(n-1)}
+ if(event.key==="Escape"&&document.body.classList.contains("immersive")&&!document.fullscreenElement){setWide(false)}
+});
+frame.addEventListener("touchstart",e=>{if(e.touches.length===1)finger=[e.touches[0].clientX,e.touches[0].clientY]}, {passive:true});
+frame.addEventListener("touchend",e=>{if(!finger)return;let x=e.changedTouches[0].clientX-finger[0],y=e.changedTouches[0].clientY-finger[1];finger=null;if(Math.abs(x)>48&&Math.abs(x)>1.6*Math.abs(y))show(n+(x<0?1:-1));},{passive:true});
+frame.addEventListener("touchcancel",()=>finger=null);
+show(0,false);
+</script></body></html>
