@@ -210,7 +210,8 @@ html:lang(ja) .home-ja,html:lang(en) .home-en,html:lang(bn) .home-bn,html:lang(n
 .home-kicker{font-size:.77rem;font-weight:850;letter-spacing:.13em;color:var(--home-accent);margin-bottom:.35rem}
 .home-feature .home-kicker{color:#f4c785}
 .home-feature h2{font:800 clamp(2.35rem,4.4vw,4.6rem)/1.17 var(--serif);letter-spacing:-.035em;margin:.25rem 0 .7rem;text-wrap:balance}
-.home-feature-summary{color:#f7e8d4;max-width:30ch;margin-bottom:1.25rem}
+.home-phrase{display:inline-block;white-space:nowrap}
+.home-feature-summary{color:#f7e8d4;max-width:min(100%,24em);margin-bottom:1.25rem;text-wrap:pretty}
 .home-feature-image{display:block;width:100%;height:100%;position:absolute;inset:0 0 0 auto;width:64%;object-fit:cover;object-position:55% 52%;z-index:-2}
 .home-feature-inner:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#292a26 33%,#292a2640 58%,transparent 82%);z-index:-1;pointer-events:none}
 .home-pill,.home-text-link{display:inline-flex;align-items:center;gap:.35rem;min-height:44px;font-weight:800}
@@ -290,7 +291,7 @@ html:lang(ja) .home-ja,html:lang(en) .home-en,html:lang(bn) .home-bn,html:lang(n
     <div class="home-feature-inner">
       <div class="home-feature-copy">
         <p class="home-kicker"><span class="home-ja" lang="ja">いま読んでほしい絵本</span><span class="home-en" lang="en">Featured picture book</span><span class="home-bn" lang="bn">নির্বাচিত ছবির বই</span><span class="home-ne" lang="ne">विशेष चित्रपुस्तक</span></p>
-        <h2 id="feature-title"><span class="home-ja" lang="ja">ニコと さいごの まるパン</span><span class="home-en" lang="en">Niko and the Last Round Roll</span><span class="home-bn" lang="bn">নিকো ও শেষ গোল পাউরুটি</span><span class="home-ne" lang="ne">निको र अन्तिम गोलो पाउरोटी</span></h2>
+        <h2 id="feature-title"><span class="home-ja" lang="ja"><span class="home-phrase">ニコと</span> <span class="home-phrase">さいごの</span> <span class="home-phrase">まるパン</span></span><span class="home-en" lang="en">Niko and the Last Round Roll</span><span class="home-bn" lang="bn">নিকো ও শেষ গোল পাউরুটি</span><span class="home-ne" lang="ne">निको र अन्तिम गोलो पाउरोटी</span></h2>
         <p class="home-feature-summary"><span class="home-ja" lang="ja">パン屋さんに残った、さいごのひとつ。そこへ、小さなお客さんがやってきて……。</span><span class="home-en" lang="en">Only one roll is left in the bakery when a little customer comes to the door.</span><span class="home-bn" lang="bn">দোকানে আর একটি পাউরুটি বাকি। ঠিক তখনই এক ছোট্ট খদ্দের এল।</span><span class="home-ne" lang="ne">पसलमा एउटा मात्र पाउरोटी बाँकी छ। त्यही बेला एक जना सानो ग्राहक आइपुग्छ।</span></p>
         <a class="home-pill" href="book-library/nico-last-roll/"><span class="home-ja" lang="ja">絵本を読む</span><span class="home-en" lang="en">Read the book</span><span class="home-bn" lang="bn">বই পড়ুন</span><span class="home-ne" lang="ne">पुस्तक पढ्नुहोस्</span><span aria-hidden="true"> →</span></a>
       </div>
