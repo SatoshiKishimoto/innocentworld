@@ -279,6 +279,9 @@ html:lang(ja) .home-ja,html:lang(en) .home-en,html:lang(bn) .home-bn,html:lang(n
 .home-slider-controls[hidden]{display:none}
 .home-slider-controls button{cursor:pointer;color:#fff9ee;border:none;background:transparent;display:grid;place-items:center;padding:0;margin:0;width:44px;height:44px;font:700 1.35rem/1 system-ui;border-radius:100%}
 .home-slider-controls button:hover{background:#fff2}
+.home-slider-controls .home-rotate{width:auto;min-width:44px;padding-inline:.65rem;font-size:.78rem;border-radius:999px;white-space:nowrap;border:1px solid #fff4}
+.home-rotate[data-playing="true"] .home-play-label,.home-rotate[data-playing="false"] .home-pause-label{display:none}
+@media(max-width:365px){.home-slider-controls{gap:.15rem;padding-inline:.35rem}.home-slider-controls .home-rotate{padding-inline:.48rem}}
 .home-slide-dots{display:flex;align-items:center}
 .home-slide-dots button::before{content:"";width:.5rem;height:.5rem;border-radius:50%;background:#c2b7a2}
 .home-slide-dots button[aria-current="true"]::before{background:#ffe3a6;box-shadow:0 0 0 3px #ffe3a645}
@@ -347,6 +350,7 @@ html:lang(ja) .home-ja,html:lang(en) .home-en,html:lang(bn) .home-bn,html:lang(n
       </div>
     </div>
     <div class="home-slider-controls" hidden>
+      <button type="button" class="home-rotate" data-rotate data-playing="true"><span class="home-pause-label"><span aria-hidden="true">Ⅱ </span><span class="home-ja" lang="ja">一時停止</span><span class="home-en" lang="en">Pause</span><span class="home-bn" lang="bn">বিরতি</span><span class="home-ne" lang="ne">रोक्नुहोस्</span></span><span class="home-play-label"><span aria-hidden="true">▶ </span><span class="home-ja" lang="ja">再生</span><span class="home-en" lang="en">Play</span><span class="home-bn" lang="bn">চালু করুন</span><span class="home-ne" lang="ne">चलाउनुहोस्</span></span></button>
       <button type="button" class="home-slide-arrow" data-step="-1"><span aria-hidden="true">←</span><span class="home-sr"><span class="home-ja" lang="ja">前の特集</span><span class="home-en" lang="en">Previous feature</span><span class="home-bn" lang="bn">আগের আকর্ষণ</span><span class="home-ne" lang="ne">अघिल्लो आकर्षण</span></span></button>
       <div class="home-slide-dots"><button type="button" data-goto="0" aria-current="true"><span class="home-sr"><span class="home-ja" lang="ja">絵本の特集</span><span class="home-en" lang="en">Picture book</span><span class="home-bn" lang="bn">ছবির বই</span><span class="home-ne" lang="ne">चित्रपुस्तक</span></span></button><button type="button" data-goto="1" ><span class="home-sr"><span class="home-ja" lang="ja">音楽の特集</span><span class="home-en" lang="en">Music</span><span class="home-bn" lang="bn">সংগীত</span><span class="home-ne" lang="ne">सङ्गीत</span></span></button><button type="button" data-goto="2" ><span class="home-sr"><span class="home-ja" lang="ja">レンガ村の特集</span><span class="home-en" lang="en">Renga Village</span><span class="home-bn" lang="bn">রেঙ্গা গ্রাম</span><span class="home-ne" lang="ne">रेङ्गा गाउँ</span></span></button></div>
       <button type="button" class="home-slide-arrow" data-step="1"><span aria-hidden="true">→</span><span class="home-sr"><span class="home-ja" lang="ja">次の特集</span><span class="home-en" lang="en">Next feature</span><span class="home-bn" lang="bn">পরের আকর্ষণ</span><span class="home-ne" lang="ne">अर्को आकर्षण</span></span></button>
@@ -478,7 +482,10 @@ html:lang(ja) .home-ja,html:lang(en) .home-en,html:lang(bn) .home-bn,html:lang(n
  const slides=Array.from(track.querySelectorAll('[data-slide]'));
  const controls=slider.querySelector('.home-slider-controls');
  const dots=Array.from(controls.querySelectorAll('[data-goto]'));
- let pos=0, frame=0;
+ const rotate=controls.querySelector('[data-rotate]');
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+ const delay=8000;
+ let pos=0, frame=0, timer=0, playing=!reduce.matches, inView=false, hovering=false;
  const nearest=()=> Math.max(0,Math.min(slides.length-1,Math.round(track.scrollLeft/Math.max(1,track.clientWidth))));
  function sync() {
    const next=nearest();
@@ -489,23 +496,46 @@ html:lang(ja) .home-ja,html:lang(en) .home-en,html:lang(bn) .home-bn,html:lang(n
  }
  function go(i) {
    const target=(i+slides.length)%slides.length;
-   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
    const wrap=Math.abs(target-nearest())>1;
-   track.scrollTo({left:track.clientWidth*target,behavior:reduce||wrap?'auto':'smooth'});
+   track.scrollTo({left:track.clientWidth*target,behavior:reduce.matches||wrap?'auto':'smooth'});
+   if(wrap&&!reduce.matches&&track.animate)track.animate([{opacity:.52},{opacity:1}],{duration:340,easing:'ease-out'});
+ }
+ function schedule() {
+   clearTimeout(timer);
+   if(!playing||!inView||hovering||document.hidden)return;
+   timer=setTimeout(()=>{go(nearest()+1);schedule();},delay);
+ }
+ function setPlaying(next) {
+   playing=next;
+   rotate.dataset.playing=String(playing);
+   schedule();
  }
  track.addEventListener('scroll',()=>{cancelAnimationFrame(frame);frame=requestAnimationFrame(sync);},{passive:true});
+ track.addEventListener('pointerdown',()=>setPlaying(false),{passive:true});
  track.addEventListener('keydown',e=>{
    if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key) || e.altKey || e.ctrlKey || e.metaKey) return;
    e.preventDefault();
+   setPlaying(false);
    go(e.key==='Home'?0:e.key==='End'?slides.length-1:nearest()+(e.key==='ArrowRight'?1:-1));
  });
  controls.addEventListener('click',e=>{
    const button=e.target.closest('button');
    if(!button) return;
+   if(button===rotate){setPlaying(!playing);return;}
+   setPlaying(false);
    go(button.hasAttribute('data-goto')?Number(button.dataset.goto):nearest()+Number(button.dataset.step));
  });
+ slider.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){hovering=true;schedule();}});
+ slider.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'){hovering=false;schedule();}});
+ slider.addEventListener('focusin',e=>{if(e.target!==rotate)setPlaying(false);});
+ document.addEventListener('visibilitychange',schedule);
+ reduce.addEventListener('change',()=>{if(reduce.matches)setPlaying(false);});
+ if('IntersectionObserver' in window){
+   new IntersectionObserver(([entry])=>{inView=entry.isIntersecting&&entry.intersectionRatio>=.3;schedule();},{threshold:.3}).observe(slider);
+ }else{inView=true;}
  controls.hidden=false;
  sync();
+ setPlaying(playing);
 })();
 </script>
 <script>
