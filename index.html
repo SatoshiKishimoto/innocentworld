@@ -484,8 +484,8 @@ html:lang(ja) .home-ja,html:lang(en) .home-en,html:lang(bn) .home-bn,html:lang(n
  const dots=Array.from(controls.querySelectorAll('[data-goto]'));
  const rotate=controls.querySelector('[data-rotate]');
  const reduce=matchMedia('(prefers-reduced-motion: reduce)');
- const delay=8000;
- let pos=0, frame=0, timer=0, playing=!reduce.matches, inView=false, hovering=false;
+ const delay=6000;
+ let pos=0, frame=0, timer=0, playing=!reduce.matches, inView=false;
  const nearest=()=> Math.max(0,Math.min(slides.length-1,Math.round(track.scrollLeft/Math.max(1,track.clientWidth))));
  function sync() {
    const next=nearest();
@@ -502,7 +502,7 @@ html:lang(ja) .home-ja,html:lang(en) .home-en,html:lang(bn) .home-bn,html:lang(n
  }
  function schedule() {
    clearTimeout(timer);
-   if(!playing||!inView||hovering||document.hidden)return;
+   if(!playing||!inView||document.hidden)return;
    timer=setTimeout(()=>{go(nearest()+1);schedule();},delay);
  }
  function setPlaying(next) {
@@ -525,8 +525,6 @@ html:lang(ja) .home-ja,html:lang(en) .home-en,html:lang(bn) .home-bn,html:lang(n
    setPlaying(false);
    go(button.hasAttribute('data-goto')?Number(button.dataset.goto):nearest()+Number(button.dataset.step));
  });
- slider.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){hovering=true;schedule();}});
- slider.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'){hovering=false;schedule();}});
  slider.addEventListener('focusin',e=>{if(e.target!==rotate)setPlaying(false);});
  document.addEventListener('visibilitychange',schedule);
  reduce.addEventListener('change',()=>{if(reduce.matches)setPlaying(false);});

@@ -16,6 +16,10 @@
       /* iPhone Home Screen mode draws the status bar over the web view. */
       padding-top:calc(24px + env(safe-area-inset-top,0px));
     }
+    .shelf-home-nav{width:min(100%,1100px);margin:0 auto 10px;display:flex;justify-content:flex-start}
+    .shelf-home-nav a{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:12px;background:#273d47;color:#fffaf0;text-decoration:none;font-weight:750;box-shadow:0 2px 6px #273d4722}
+    .shelf-home-nav a:hover{background:#365663;text-decoration:underline}
+    .shelf-home-nav a:focus-visible{outline:3px solid #9a672e;outline-offset:3px}
     h1{font-size:clamp(22px,5vw,36px);margin:8px}
     button,select{font:inherit;padding:12px 18px;border:1px solid #c6b493;border-radius:12px;background:white;color:#273a49;cursor:pointer}
     button:disabled{opacity:.4}
@@ -108,14 +112,14 @@
       }
     }
   </style>
-  <script src="reader.js?v=unified-1" defer></script>
+  <script src="reader.js?v=unified-2" defer></script>
 <link rel="canonical" href="https://satoshikishimoto.github.io/innocentworld/book-library/">
 <meta name="description" content="レンガ村の絵本を日本語・英語で読める公式図書館。『ニコのちいさなパン』『リリィと ヌールと あかいしおり』『ルークと あめあがりの おと』。">
 <link rel="stylesheet" href="reader-controls.css?v=1"><script src="reader-controls.js?v=1"></script>
 </head>
 <body class="iw-controls iw-original">
   <header>
-    <a id="home" href="../#explore">innocent world</a>
+    <div class="shelf-home-nav"><a id="home" href="../">← トップページへ戻る</a></div>
     <h1 id="heading">リリィとヌールの図書館</h1>
     <p id="tag">ここは、やさしさでできたせかい。</p>
     <select id="lang" aria-label="言語">

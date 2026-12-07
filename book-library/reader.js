@@ -145,7 +145,8 @@ function renderLanguage() {
   document.title = 'innocent world | ' + text.heading;
   languagePicker.value = language;
   languagePicker.setAttribute('aria-label', text.language);
-  get('home').href = '../?lang=' + language + '#explore';
+  get('home').href = '../?lang=' + encodeURIComponent(language);
+  get('home').textContent = ({ja:'← トップページへ戻る',en:'← Back to homepage',bn:'← মূল পাতায় ফিরুন',ne:'← गृहपृष्ठमा फर्कनुहोस्'})[language] || '← Back to homepage';
   for (const id of ['heading', 'tag', 'read', 'back', 'welcome', 'note']) {
     get(id).textContent = text[id];
   }
