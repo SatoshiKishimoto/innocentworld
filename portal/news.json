@@ -194,5 +194,33 @@
         "source": "जापान लोककला संग्रहालय"
       }
     }
+  },
+  {
+    "date": "2026-12-09",
+    "category": "季節の花",
+    "title": "大阪・長居植物園でヒマラヤザクラが咲き始め",
+    "summary": "大阪市立長居植物園の12月8日の開花情報によると、ヒマラヤザクラが咲き始めました。ジュウガツザクラやカンツバキ、サザンカも見頃を迎えています。",
+    "source": "大阪市立長居植物園",
+    "url": "https://botanical-garden.nagai-park.jp/flowering/16699/",
+    "translations": {
+      "en": {
+        "category": "Seasonal flowers",
+        "title": "Himalayan cherry blossoms begin to open at Osaka’s Nagai Botanical Garden",
+        "summary": "In its December 8, 2026 bloom report, Nagai Botanical Garden said its Himalayan cherry trees had begun flowering. Jugatsuzakura cherry trees, winter camellias and sasanqua camellias were also at their best.",
+        "source": "Nagai Botanical Garden"
+      },
+      "bn": {
+        "category": "ঋতুর ফুল",
+        "title": "ওসাকার নাগাই উদ্ভিদ উদ্যানে ফুটতে শুরু করেছে হিমালয়ান চেরি",
+        "summary": "২০২৬ সালের ৮ ডিসেম্বরের ফুল ফোটার প্রতিবেদনে নাগাই উদ্ভিদ উদ্যান জানিয়েছে, হিমালয়ান চেরি ফুটতে শুরু করেছে। জুগাৎসুজাকুরা চেরি, শীতকালীন ক্যামেলিয়া ও সাসানকাও তখন দেখার সেরা সময়ে ছিল।",
+        "source": "নাগাই উদ্ভিদ উদ্যান"
+      },
+      "ne": {
+        "category": "मौसमी फूल",
+        "title": "ओसाकाको नागाइ वनस्पति उद्यानमा हिमाली चेरी फुल्न थाल्यो",
+        "summary": "८ डिसेम्बर २०२६ को फूल फुल्ने अवस्थाबारेको विवरणमा नागाइ वनस्पति उद्यानले हिमाली चेरी फुल्न थालेको जनाएको छ। जुगात्सुजाकुरा चेरी, हिउँदे क्यामेलिया र सासान्का पनि हेर्न उपयुक्त अवस्थामा थिए।",
+        "source": "नागाइ वनस्पति उद्यान"
+      }
+    }
   }
 ]
