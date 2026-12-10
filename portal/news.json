@@ -222,5 +222,33 @@
         "source": "नागाइ वनस्पति उद्यान"
       }
     }
+  },
+  {
+    "date": "2026-12-11",
+    "category": "文化・祭礼",
+    "title": "絵画や古文書でたどる、奈良の春日若宮おん祭",
+    "summary": "奈良国立博物館で、春日若宮おん祭の歴史を紹介する特別陳列が2026年12月12日から2027年1月17日まで開かれます。絵画や古文書、芸能に関する資料から、行列や奉納の芸能が受け継がれてきた様子をたどります。",
+    "source": "奈良県公式観光サイト なら旅ネット",
+    "url": "https://yamatoji.nara-kankou.or.jp/04public/02museum/01north_area/nara-kokuritsuhakubutsukan/event/sleo46h62c/",
+    "translations": {
+      "en": {
+        "category": "Culture and festivals",
+        "title": "Nara’s Kasuga Wakamiya On-Matsuri through paintings and old documents",
+        "summary": "Nara National Museum will explore the history of the Kasuga Wakamiya On-Matsuri festival from December 12, 2026, to January 17, 2027. Paintings, historical documents and materials on performing arts show how the festival procession and ceremonial performances have been passed down.",
+        "source": "Nara Prefecture’s official tourism website"
+      },
+      "bn": {
+        "category": "সংস্কৃতি ও উৎসব",
+        "title": "চিত্রকর্ম ও পুরোনো দলিলে নারার কাসুগা ওয়াকামিয়া অন-মাৎসুরি",
+        "summary": "নারা জাতীয় জাদুঘরে ২০২৬ সালের ১২ ডিসেম্বর থেকে ২০২৭ সালের ১৭ জানুয়ারি পর্যন্ত কাসুগা ওয়াকামিয়া অন-মাৎসুরি উৎসবের ইতিহাস নিয়ে বিশেষ প্রদর্শনী হবে। চিত্রকর্ম, পুরোনো দলিল ও পরিবেশনাশিল্পের উপকরণে দেখা যাবে কীভাবে উৎসবের শোভাযাত্রা ও আচারভিত্তিক পরিবেশনার ঐতিহ্য টিকে আছে।",
+        "source": "নারা প্রিফেকচারের সরকারি পর্যটন ওয়েবসাইট"
+      },
+      "ne": {
+        "category": "संस्कृति र उत्सव",
+        "title": "चित्र र पुराना दस्तावेजमा नाराको कासुगा वाकामिया ओन-मात्सुरी",
+        "summary": "नारा राष्ट्रिय संग्रहालयमा १२ डिसेम्बर २०२६ देखि १७ जनवरी २०२७ सम्म कासुगा वाकामिया ओन-मात्सुरी उत्सवको इतिहासबारे विशेष प्रदर्शनी हुनेछ। चित्र, पुराना दस्तावेज र प्रस्तुतिकलासम्बन्धी सामग्रीले उत्सवको शोभायात्रा र अनुष्ठानिक प्रस्तुतिको परम्परा कसरी पुस्तान्तरण भयो भन्ने देखाउँछन्।",
+        "source": "नारा प्रिफेक्चरको आधिकारिक पर्यटन वेबसाइट"
+      }
+    }
   }
 ]
