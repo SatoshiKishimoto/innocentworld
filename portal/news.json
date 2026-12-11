@@ -250,5 +250,33 @@
         "source": "नारा प्रिफेक्चरको आधिकारिक पर्यटन वेबसाइट"
       }
     }
+  },
+  {
+    "date": "2026-12-12",
+    "category": "絵本・文化",
+    "title": "絵本『パンどろぼう』の原画が横浜赤レンガ倉庫に",
+    "summary": "柴田ケイコさんの絵本シリーズを紹介する「パンどろぼう展」が、横浜赤レンガ倉庫1号館で2026年12月12日から2027年1月11日まで開かれます。150点を超える原画に加え、キャラクターのデザイン画やラフスケッチも展示されます。",
+    "source": "パンどろぼう展 公式サイト",
+    "url": "https://www.pandorobou-ten.com/outline",
+    "translations": {
+      "en": {
+        "category": "Picture books and culture",
+        "title": "Original art from Bread Thief comes to Yokohama Red Brick Warehouse",
+        "summary": "An exhibition of Keiko Shibata’s Bread Thief picture-book series runs at Yokohama Red Brick Warehouse Building No. 1 from December 12, 2026, to January 11, 2027. It features more than 150 original illustrations, along with character designs and rough sketches.",
+        "source": "Bread Thief Exhibition official website"
+      },
+      "bn": {
+        "category": "ছবির বই ও সংস্কৃতি",
+        "title": "ইয়োকোহামার লাল ইটের গুদামে ‘পাউরুটি চোর’-এর মূল আঁকা",
+        "summary": "কেইকো শিবাতার ছবির বইয়ের সিরিজ ‘পাউরুটি চোর’ নিয়ে প্রদর্শনী হবে ইয়োকোহামা রেড ব্রিক ওয়্যারহাউসের ১ নম্বর ভবনে, ২০২৬ সালের ১২ ডিসেম্বর থেকে ২০২৭ সালের ১১ জানুয়ারি পর্যন্ত। দেড়শোর বেশি মূল চিত্রের পাশাপাশি চরিত্রের নকশা ও খসড়া আঁকাও থাকবে।",
+        "source": "‘পাউরুটি চোর’ প্রদর্শনীর আনুষ্ঠানিক ওয়েবসাইট"
+      },
+      "ne": {
+        "category": "चित्रपुस्तक र संस्कृति",
+        "title": "योकोहामाको रातो इँटाको गोदाममा ‘रोटी चोर’का मौलिक चित्र",
+        "summary": "केइको शिबाताको ‘रोटी चोर’ चित्रपुस्तक शृङ्खलाको प्रदर्शनी योकोहामा रेड ब्रिक वेयरहाउसको भवन नं. १ मा १२ डिसेम्बर २०२६ देखि ११ जनवरी २०२७ सम्म चल्नेछ। १५० भन्दा बढी मौलिक चित्रसँगै पात्रका डिजाइन र प्रारम्भिक रेखाचित्र पनि राखिनेछन्।",
+        "source": "‘रोटी चोर’ प्रदर्शनीको आधिकारिक वेबसाइट"
+      }
+    }
   }
 ]
