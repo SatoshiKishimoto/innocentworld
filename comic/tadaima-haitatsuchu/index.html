@@ -31,15 +31,16 @@ summary{cursor:pointer;color:#78382a;font-weight:700}
 li+li{margin-top:.45rem}
 footer{margin-block:1.5rem 2rem;border-top:1px solid #e4cfb1}
 footer nav{display:flex;flex-wrap:wrap;gap:.25rem 1.2rem}
+.picker{display:flex;align-items:center;gap:.5rem}.picker select{font:inherit;color:inherit;background:white;border:1px solid #b79877;border-radius:.3rem;padding:.35rem}.art{position:relative;container-type:inline-size}.letter{position:absolute;display:grid;place-items:center;transform:translate(-50%,-50%);text-align:center;white-space:pre-line;background:#fffaf0;color:#39261f;font:bold clamp(8px,3.6cqw,25px)/1.15 system-ui,sans-serif;border-radius:45%}.letter[hidden]{display:none}.letter:nth-of-type(1),.letter:nth-of-type(2){font-size:clamp(11px,5.4cqw,37px);border-radius:12%;background:#fff2d7}.letter:nth-of-type(4),.letter:nth-of-type(6){font-size:clamp(7px,2.4cqw,17px);background:#f9dfae;border-radius:8%;transform:translate(-50%,-50%) rotate(-5deg)}.letter:nth-of-type(7){font-size:clamp(11px,5.5cqw,38px)}
 </style>
 </head>
 <body>
-<header><a href="../../">innocent world</a><nav aria-label="サイト内"><a href="../../#comics">← トップページの漫画欄へ</a></nav></header>
+<header><a href="../../">innocent world</a><div class="picker"><label for="comic-language">言語</label><select id="comic-language"><option value="ja">日本語</option><option value="ja-easy">やさしい日本語</option><option value="en" lang="en">English</option><option value="bn" lang="bn">বাংলা</option><option value="ne" lang="ne">नेपाली</option></select></div></header>
 <main>
   <article aria-labelledby="episode-title">
     <div class="intro"><p class="series">きょうのレンガ村｜第1話</p><h1 id="episode-title">ただいま配達中</h1><p class="hint">下にスクロールして、4コマをお楽しみください。</p></div>
-    <figure><img src="episode-01.webp" alt="ニコとハルのお話「ただいま配達中」の縦読み4コマ。下に文字で読める版があります。" width="724" height="2172" fetchpriority="high"></figure>
-    <details><summary>文字で読む</summary><ol>
+    <figure class="art" aria-hidden="true"><img src="episode-01.webp" alt="ニコとハルのお話「ただいま配達中」の縦読み4コマ。下に文字で読める版があります。" width="724" height="2172" fetchpriority="high"><span class="letter" hidden style="left:50%;top:3.263888888888889%;width:61.458333333333336%;height:4.583333333333333%"></span><span class="letter" hidden style="left:50%;top:8.680555555555555%;width:73.95833333333334%;height:3.6805555555555554%"></span><span class="letter" hidden style="left:81.25%;top:15.208333333333332%;width:24.791666666666668%;height:4.305555555555555%"></span><span class="letter" hidden style="left:30.208333333333336%;top:19.444444444444443%;width:15.833333333333334%;height:3.4027777777777777%"></span><span class="letter" hidden style="left:18.541666666666668%;top:37.43055555555556%;width:24.375%;height:4.444444444444445%"></span><span class="letter" hidden style="left:79.375%;top:42.15277777777778%;width:14.583333333333334%;height:3.194444444444444%"></span><span class="letter" hidden style="left:49.375%;top:59.375%;width:18.333333333333336%;height:3.0555555555555554%"></span><span class="letter" hidden style="left:21.458333333333336%;top:80.55555555555556%;width:29.375%;height:4.166666666666667%"></span></figure>
+    <details open><summary>文字で読む</summary><ol>
       <li>パン屋のニコは「はいたつちゅう」の札を出して、丸パンをかごに入れて出かけます。「ハルに まるパン！」</li>
       <li>入れちがいで、ハルが木の実を持ってパン屋へやってきます。「ニコに きのみ！」</li>
       <li>石の橋の上で、ふたりはばったり出会います。「あっ！」</li>
@@ -48,5 +49,33 @@ footer nav{display:flex;flex-wrap:wrap;gap:.25rem 1.2rem}
   </article>
 </main>
 <footer><nav aria-label="読み終わったら"><a href="../../#comics">← トップページの漫画欄へ</a><a href="../../village/">レンガ村の広場へ →</a></nav></footer>
+<script>
+const translations={"ja":["きょうのレンガ村｜第1話","ただいま配達中","下にスクロールして、4コマをお楽しみください。","トップページの漫画欄へ","レンガ村の広場へ","文字で読む","言語",[],["パン屋のニコは「はいたつちゅう」の札を出して、丸パンをかごに入れて出かけます。「ハルに まるパン！」","入れちがいで、ハルが木の実を持ってパン屋へやってきます。「ニコに きのみ！」","石の橋の上で、ふたりはばったり出会います。「あっ！」","ニコが「ここが おとどけさき！」と言って、ふたりは橋の上でパンと木の実を分け合います。"]],"ja-easy":["きょうの レンガむら｜だい1わ","いま、とどけに いっています","したに うごかすと、つづきが よめます。","トップの まんがへ","レンガむらの ひろばへ","ことばで よむ","ことば",["きょうの レンガむら","いま、とどけに いっています","ハルに パンを！","とどけに\nいってます","ニコに きのみを！","あっ！","ここで\nわたそう！"],["パンやの ニコは、まるい パンを かごに いれます。『ハルに パンを！』。ニコは パンを とどけに いきます。","ニコが でかけた あと、ハルが パンやに きます。『ニコに きのみを！』","ふたりは いしの はしで あいます。『あっ！』","ニコは『ここで わたそう！』と いいます。ふたりは はしの うえで、パンと きのみを わけます。"]],"en":["Today in Renga Village · Episode 1","Out on a Delivery","Scroll down to read all four panels.","Back to comics","Visit the village square","Read the transcript","Language",["Today in Renga Village","Out on a Delivery","A roll\nfor Hal!","Out on\ndelivery","Berries\nfor Niko!","Oh!","This is\nour stop!"],["Niko the baker puts up an “Out on delivery” sign, packs a bread roll in a basket, and heads out. “A roll for Hal!”","Just after Niko leaves, Hal arrives at the bakery with berries. “Berries for Niko!”","The two bump into each other on the stone bridge. “Oh!”","“This is our stop!” says Niko. They share the bread and berries right there on the bridge."]],"bn":["আজ রেঙ্গা গ্রামে · পর্ব ১","পৌঁছে দিতে বেরিয়েছি","চারটি ফ্রেম পড়তে নিচে স্ক্রল করুন।","কমিকের তালিকায় ফিরুন","গ্রামের চত্বরে যান","লেখা পড়ুন","ভাষা",["আজ রেঙ্গা গ্রামে","পৌঁছে দিতে বেরিয়েছি","হালের জন্য\nরুটি!","বিলি করতে\nগেছি","নিকোর জন্য\nবুনো ফল!","ওহ্!","এখানেই\nদিই!"],["নিকো রুটির দোকানে ‘বিলি করতে গেছি’ লেখা বোর্ড ঝুলিয়ে ঝুড়িতে গোল রুটি নিয়ে বের হয়। ‘হালের জন্য রুটি!’","নিকো বেরোনোর পরেই হাল বুনো ফল নিয়ে দোকানে আসে। ‘নিকোর জন্য বুনো ফল!’","পাথরের সেতুর ওপর দুজনের হঠাৎ দেখা হয়। ‘ওহ্!’","নিকো বলে, ‘এখানেই দিই!’ দুজন সেতুর ওপরেই রুটি আর বুনো ফল ভাগ করে খায়।"]],"ne":["आज रेङ्गा गाउँमा · भाग १","पुर्‍याउन निस्केका छौँ","चारै प्यानल पढ्न तल स्क्रोल गर्नुहोस्।","कमिकको सूचीमा फर्कनुहोस्","गाउँको चोकमा जानुहोस्","लिखित कथा पढ्नुहोस्","भाषा",["आज रेङ्गा गाउँमा","पुर्‍याउन निस्केका छौँ","हालका लागि\nरोटी!","पुर्‍याउन\nगएका छौँ","निकोका लागि\nवनका फल!","ओहो!","यहीँ\nदिऔँ!"],["निकोले रोटी पसलमा ‘पुर्‍याउन गएका छौँ’ लेखिएको पाटी झुन्ड्याउँछ र गोलो रोटी टोकरीमा राखेर निस्कन्छ। ‘हालका लागि रोटी!’","निको निस्किएलगत्तै हाल वनका फल लिएर रोटी पसलमा आइपुग्छ। ‘निकोका लागि वनका फल!’","ढुङ्गाको पुलमा दुवैको अचानक भेट हुन्छ। ‘ओहो!’","निको भन्छ, ‘यहीँ दिऔँ!’ उनीहरू पुलमै बसेर रोटी र फल बाँडेर खान्छन्।"]]};
+const picker=document.querySelector('#comic-language');
+const letters=[...document.querySelectorAll('.letter')];
+const labels=['.series','#episode-title','.hint','footer a:first-child','footer a:last-child','summary','.picker label'];
+const links=[...document.querySelectorAll('footer a')];
+const requested=new URL(location.href).searchParams.get('lang');
+let saved;try{saved=localStorage.getItem('iw-language')}catch{}
+function render(mode){
+  const copy=translations[mode];
+  const lang=mode==='ja-easy'?'ja':mode;
+  picker.value=mode;
+  document.documentElement.lang=lang;
+  labels.forEach((selector,i)=>{document.querySelector(selector).textContent=copy[i]});
+  document.title=copy[1]+' | '+copy[0]+' | innocent world';
+  letters.forEach((label,i)=>{label.textContent=copy[7][[0,1,2,3,4,3,5,6][i]]??'';label.hidden=mode==='ja'});
+  document.querySelectorAll('ol li').forEach((li,i)=>{li.textContent=copy[8][i]});
+  links.forEach(link=>{const url=new URL(link.href);url.searchParams.set('lang',lang);link.href=url.href});
+}
+render([requested,saved,navigator.language?.split('-')[0]].find(key=>Object.hasOwn(translations,key))??'ja');
+picker.addEventListener('change',()=>{
+  const url=new URL(location.href);
+  url.searchParams.set('lang',picker.value);
+  history.replaceState(null,'',url);
+  render(picker.value);
+  try{localStorage.setItem('iw-language',document.documentElement.lang)}catch{}
+});
+</script>
 </body>
 </html>
