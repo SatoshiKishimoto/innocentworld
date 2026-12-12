@@ -278,5 +278,33 @@
         "source": "‘रोटी चोर’ प्रदर्शनीको आधिकारिक वेबसाइट"
       }
     }
+  },
+  {
+    "date": "2026-12-13",
+    "category": "文化",
+    "title": "東京・山種美術館で、東山魁夷が描いた四季に出会う",
+    "summary": "東京の山種美術館で12月12日、開館60周年の特別展が始まりました。東山魁夷の《春静》《緑潤う》《秋彩》《年暮る》など、戦後から現代の日本画を紹介します。会期は2027年3月7日までです。",
+    "source": "山種美術館",
+    "url": "https://www.yamatane-museum.jp/exhibitions/2026/yamatane-collection2.html",
+    "translations": {
+      "en": {
+        "category": "Culture",
+        "title": "The seasons through Kaii Higashiyama’s paintings in Tokyo",
+        "summary": "Tokyo’s Yamatane Museum of Art opened its 60th anniversary exhibition on December 12. It features postwar and contemporary Japanese painting, including four seasonal works by Kaii Higashiyama. The exhibition runs through March 7, 2027.",
+        "source": "Yamatane Museum of Art"
+      },
+      "bn": {
+        "category": "সংস্কৃতি",
+        "title": "টোকিওতে কাইই হিগাশিয়ামার ছবিতে চার ঋতু",
+        "summary": "টোকিওর ইয়ামাতানে শিল্প জাদুঘরে ১২ ডিসেম্বর প্রতিষ্ঠার ৬০ বছর পূর্তি উপলক্ষে বিশেষ প্রদর্শনী শুরু হয়েছে। কাইই হিগাশিয়ামার চার ঋতুর চারটি ছবিসহ যুদ্ধোত্তর ও সমকালীন জাপানি চিত্রকর্ম এখানে স্থান পেয়েছে। প্রদর্শনী চলবে ২০২৭ সালের ৭ মার্চ পর্যন্ত।",
+        "source": "ইয়ামাতানে শিল্প জাদুঘর"
+      },
+      "ne": {
+        "category": "संस्कृति",
+        "title": "टोकियोमा काइई हिगाशियामाका चित्रमा चार ऋतु",
+        "summary": "टोकियोको यामाताने कला सङ्ग्रहालयमा स्थापनाको ६०औँ वार्षिकोत्सवको विशेष प्रदर्शनी डिसेम्बर १२ मा सुरु भयो। काइई हिगाशियामाले चार ऋतुलाई चित्रण गरेका चार कृतिसहित युद्धपछिका र समकालीन जापानी चित्रकला प्रदर्शनीमा छन्। प्रदर्शनी सन् २०२७ को मार्च ७ सम्म चल्छ।",
+        "source": "यामाताने कला सङ्ग्रहालय"
+      }
+    }
   }
 ]
