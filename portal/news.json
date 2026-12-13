@@ -306,5 +306,33 @@
         "source": "यामाताने कला सङ्ग्रहालय"
       }
     }
+  },
+  {
+    "date": "2026-12-14",
+    "category": "季節の風景",
+    "title": "箱根強羅公園の噴水池に、冬の光が浮かぶ",
+    "summary": "箱根強羅公園では12月14日から2027年1月14日まで、噴水池にやわらかく光る球を浮かべます。午後2時30分から4時30分まで、日が傾くにつれて水面の光が際立ちます。",
+    "source": "小田急箱根",
+    "url": "https://www.hakonenavi.jp/_wp/wp-content/uploads/2026/12/63899b1db4f8adaf1207757a0924b34d.pdf",
+    "translations": {
+      "en": {
+        "category": "Seasonal scenery",
+        "title": "Winter lights float on the fountain pond at Hakone Gora Park",
+        "summary": "Softly glowing spheres float on the fountain pond at Hakone Gora Park from December 14 through January 14, 2027. The lights stand out as daylight fades during the 2:30–4:30 p.m. display.",
+        "source": "Odakyu Hakone"
+      },
+      "bn": {
+        "category": "ঋতুর দৃশ্য",
+        "title": "হাকোনে গোরা পার্কের ফোয়ারার পুকুরে ভাসছে শীতের আলো",
+        "summary": "১৪ ডিসেম্বর থেকে ২০২৭ সালের ১৪ জানুয়ারি পর্যন্ত হাকোনে গোরা পার্কের ফোয়ারার পুকুরে মৃদু আলো ছড়ানো গোলক ভাসবে। দুপুর ২টা ৩০ থেকে বিকেল ৪টা ৩০ পর্যন্ত আলো দেখা যাবে। দিনের আলো ফিকে হলে জলের ওপরের আলো আরও স্পষ্ট হয়ে উঠবে।",
+        "source": "ওদাকিউ হাকোনে"
+      },
+      "ne": {
+        "category": "मौसमी दृश्य",
+        "title": "हाकोने गोरा पार्कको फोहराको पोखरीमा तैरिने हिउँदे उज्यालो",
+        "summary": "डिसेम्बर १४ देखि सन् २०२७ को जनवरी १४ सम्म हाकोने गोरा पार्कको फोहराको पोखरीमा मधुरो उज्यालो दिने गोलाहरू तैराइनेछन्। दिउँसो २:३० देखि ४:३० सम्म, दिनको उज्यालो मन्द हुँदै जाँदा पानीमाथिका बत्तीहरू अझ प्रस्ट देखिनेछन्।",
+        "source": "ओदाक्यु हाकोने"
+      }
+    }
   }
 ]
