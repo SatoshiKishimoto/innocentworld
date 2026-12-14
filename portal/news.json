@@ -334,5 +334,33 @@
         "source": "ओदाक्यु हाकोने"
       }
     }
+  },
+  {
+    "date": "2026-12-15",
+    "category": "文化",
+    "title": "仙台市博物館に、昔ながらの大きな門松",
+    "summary": "仙台市博物館は12月15日から、地元で受け継がれてきた門松を再現し、1階の入口ホールに展示します。常設展では、仙台の門松や正月にまつわる古文書や絵画も紹介します。門松の展示は2027年1月31日までです。",
+    "source": "仙台市博物館",
+    "url": "https://www.city.sendai.jp/museum/shisetsuannai/huyuhaku2026.html",
+    "translations": {
+      "en": {
+        "category": "Culture",
+        "title": "Traditional New Year decorations return to Sendai City Museum",
+        "summary": "From December 15, Sendai City Museum will display large replicas of traditional local kadomatsu, decorations that welcome the New Year, in its first-floor entrance hall. The permanent exhibition also features historical documents and paintings about Sendai’s New Year traditions. The kadomatsu display runs through January 31, 2027.",
+        "source": "Sendai City Museum"
+      },
+      "bn": {
+        "category": "সংস্কৃতি",
+        "title": "সেন্দাই নগর জাদুঘরে নববর্ষের ঐতিহ্যবাহী সাজ",
+        "summary": "১৫ ডিসেম্বর থেকে সেন্দাই নগর জাদুঘরের প্রবেশ হলে স্থানীয় রীতিতে তৈরি বড় কাদোমাৎসু, জাপানি নববর্ষের ঐতিহ্যবাহী সাজ, প্রদর্শিত হবে। স্থায়ী প্রদর্শনীতে সেন্দাইয়ের নববর্ষের রীতি নিয়ে পুরোনো দলিল ও ছবিও থাকবে। কাদোমাৎসুর প্রদর্শনী চলবে ২০২৭ সালের ৩১ জানুয়ারি পর্যন্ত।",
+        "source": "সেন্দাই নগর জাদুঘর"
+      },
+      "ne": {
+        "category": "संस्कृति",
+        "title": "सेन्दाइ नगर सङ्ग्रहालयमा नयाँ वर्षको परम्परागत सजावट",
+        "summary": "डिसेम्बर १५ देखि सेन्दाइ नगर सङ्ग्रहालयको प्रवेश कक्षमा स्थानीय परम्पराअनुसार जापानी नयाँ वर्षका लागि बनाइएका ठूला कादोमात्सु सजावट राखिनेछन्। स्थायी प्रदर्शनीमा सेन्दाइका नयाँ वर्षका चलनसम्बन्धी पुराना कागजात र चित्रहरू पनि देखाइनेछन्। कादोमात्सु प्रदर्शनी सन् २०२७ को जनवरी ३१ सम्म चल्नेछ।",
+        "source": "सेन्दाइ नगर सङ्ग्रहालय"
+      }
+    }
   }
 ]
