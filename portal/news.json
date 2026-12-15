@@ -362,5 +362,33 @@
         "source": "सेन्दाइ नगर सङ्ग्रहालय"
       }
     }
+  },
+  {
+    "date": "2026-12-16",
+    "category": "文化",
+    "title": "京都で「共生の芸術祭」、6人の作品から街の暮らしを見つめる",
+    "summary": "京都市美術館別館で12月16日から20日まで、共生の芸術祭「街の中の絵の中」が開かれます。障害のある6人の作家の絵画を中心に、作品が生まれる背景にある日々の暮らしや人とのつながりに目を向けます。入場無料です。",
+    "source": "京都府",
+    "url": "https://www.pref.kyoto.jp/press/documents/26121004.pdf",
+    "translations": {
+      "en": {
+        "category": "Culture",
+        "title": "Six artists explore everyday life at Kyoto’s Symbiosis Art Festival",
+        "summary": "In a Town, In a Painting runs December 16–20 at the Kyoto Municipal Museum of Art Annex. The free exhibition focuses on paintings by six artists with disabilities and invites visitors to consider the everyday lives and relationships behind the works.",
+        "source": "Kyoto Prefecture"
+      },
+      "bn": {
+        "category": "সংস্কৃতি",
+        "title": "কিয়োতোর শিল্প উৎসবে ছয় শিল্পীর কাজে শহরের দৈনন্দিন জীবন",
+        "summary": "১৬ থেকে ২০ ডিসেম্বর কিয়োতো পৌর শিল্প জাদুঘরের সংলগ্ন ভবনে অনুষ্ঠিত হবে ‘শহরের ভেতর, ছবির ভেতর’ প্রদর্শনী। প্রতিবন্ধী ছয় শিল্পীর চিত্রকর্মকে কেন্দ্র করে এই প্রদর্শনী তাঁদের দৈনন্দিন জীবন ও মানুষের সঙ্গে সম্পর্কের দিকে নজর দিতে আমন্ত্রণ জানায়। প্রবেশ বিনামূল্যে।",
+        "source": "কিয়োতো প্রিফেকচার"
+      },
+      "ne": {
+        "category": "संस्कृति",
+        "title": "क्योतोको कला उत्सवमा छ कलाकारका कृतिमार्फत सहरको दैनिकी",
+        "summary": "डिसेम्बर १६ देखि २० सम्म क्योतो नगर कला सङ्ग्रहालयको अर्को भवनमा ‘सहरभित्र, चित्रभित्र’ प्रदर्शनी हुँदै छ। अपाङ्गता भएका छ कलाकारका चित्रमा केन्द्रित यो प्रदर्शनीले कृतिपछाडिको दैनिकी र मानवीय सम्बन्धबारे सोच्न आमन्त्रण गर्छ। प्रवेश निःशुल्क छ।",
+        "source": "क्योतो प्रिफेक्चर"
+      }
+    }
   }
 ]
