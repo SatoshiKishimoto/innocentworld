@@ -390,5 +390,33 @@
         "source": "क्योतो प्रिफेक्चर"
       }
     }
+  },
+  {
+    "date": "2026-12-17",
+    "category": "季節の風景",
+    "title": "東京・町田の忠生公園に、ロウバイの甘い香り",
+    "summary": "東京都町田市の忠生公園は12月16日、マンゲツロウバイが咲き、園路に甘い香りが漂っていると伝えました。園内ではマンゲツロウバイとソシンロウバイの特徴や開花時期も案内しています。",
+    "source": "忠生公園",
+    "url": "https://machida-tadaopark.com/blog/blog-3833/",
+    "translations": {
+      "en": {
+        "category": "Seasonal scenery",
+        "title": "Wintersweet scents the paths at Tadao Park in Tokyo",
+        "summary": "On December 16, Tadao Park in Machida, Tokyo, reported that Mangetsu wintersweet was in bloom and its sweet fragrance drifted along the paths. Signs explain the features and flowering seasons of the park’s two varieties, Mangetsu and Soshin.",
+        "source": "Tadao Park"
+      },
+      "bn": {
+        "category": "ঋতুর দৃশ্য",
+        "title": "টোকিওর তাদাও পার্কের পথে শীতের ফুলের মিষ্টি সুবাস",
+        "summary": "১৬ ডিসেম্বর টোকিওর মাচিদা শহরের তাদাও পার্ক জানিয়েছে, মাঙ্গেৎসু উইন্টারসুইট ফুটেছে আর তার মিষ্টি সুবাস পার্কের পথে ছড়িয়ে পড়েছে। পার্কের ফলকে মাঙ্গেৎসু ও সোশিন জাতের বৈশিষ্ট্য এবং ফুল ফোটার সময়ের কথা জানানো হয়েছে।",
+        "source": "তাদাও পার্ক"
+      },
+      "ne": {
+        "category": "मौसमी दृश्य",
+        "title": "टोकियोको तादाओ पार्कका बाटामा हिउँदे फूलको मीठो सुगन्ध",
+        "summary": "डिसेम्बर १६ मा टोकियोको माचिदास्थित तादाओ पार्कले माङ्गेत्सु विन्टरस्विट फुलेको र त्यसको मीठो सुगन्ध पार्कका बाटामा फैलिएको जनाएको छ। पार्कका सूचनापाटीमा माङ्गेत्सु र सोसिन जातका विशेषता र फूल फुल्ने समयबारे जानकारी दिइएको छ।",
+        "source": "तादाओ पार्क"
+      }
+    }
   }
 ]
