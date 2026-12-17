@@ -418,5 +418,33 @@
         "source": "तादाओ पार्क"
       }
     }
+  },
+  {
+    "date": "2026-12-18",
+    "category": "文化",
+    "title": "岐阜・養老町に伝わる室原文楽、人形と舞台を県庁で展示",
+    "summary": "岐阜県庁1階のGALLERY GIFUで12月18日から2027年1月11日まで、養老町に伝わる室原文楽を紹介する企画展が開かれます。上演に使われる人形や衣装、小道具、実物の舞台が並び、20日には片手で人形を操る体験会もあります。",
+    "source": "岐阜県",
+    "url": "https://www.pref.gifu.lg.jp/site/pressrelease/530024.html",
+    "translations": {
+      "en": {
+        "category": "Culture",
+        "title": "Puppets and stage from Yoro’s Murohara Bunraku on display in Gifu",
+        "summary": "From December 18 through January 11, 2027, GALLERY GIFU at the Gifu Prefectural Government Building presents Yoro’s Murohara Bunraku tradition. The exhibition features puppets, costumes, props and the stage used in performances. On December 20, visitors can try operating a puppet with one hand.",
+        "source": "Gifu Prefecture"
+      },
+      "bn": {
+        "category": "সংস্কৃতি",
+        "title": "গিফুতে ইয়োরোর মুরোহারা বুনরাকুর পুতুল ও মঞ্চের প্রদর্শনী",
+        "summary": "১৮ ডিসেম্বর থেকে ২০২৭ সালের ১১ জানুয়ারি পর্যন্ত গিফু প্রিফেকচারের প্রশাসনিক ভবনের গ্যালারি গিফুতে ইয়োরোর ঐতিহ্যবাহী মুরোহারা বুনরাকু নিয়ে প্রদর্শনী হবে। সেখানে পরিবেশনায় ব্যবহৃত পুতুল, পোশাক, মঞ্চসামগ্রী ও আসল মঞ্চ দেখা যাবে। ২০ ডিসেম্বর দর্শকেরা এক হাতে পুতুল চালিয়ে দেখতে পারবেন।",
+        "source": "গিফু প্রিফেকচার"
+      },
+      "ne": {
+        "category": "संस्कृति",
+        "title": "गिफुमा योरोको मुरोहारा बुनराकुका पुतली र मञ्चको प्रदर्शनी",
+        "summary": "डिसेम्बर १८ देखि सन् २०२७ को जनवरी ११ सम्म गिफु प्रिफेक्चरको प्रशासनिक भवनस्थित ग्यालरी गिफुमा योरोको परम्परागत मुरोहारा बुनराकुको प्रदर्शनी हुनेछ। प्रस्तुतिमा प्रयोग हुने पुतली, पोसाक, सामग्री र वास्तविक मञ्च राखिनेछन्। डिसेम्बर २० मा आगन्तुकले एक हातले पुतली चलाएर हेर्न पाउनेछन्।",
+        "source": "गिफु प्रिफेक्चर"
+      }
+    }
   }
 ]
