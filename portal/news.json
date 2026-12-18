@@ -446,5 +446,33 @@
         "source": "गिफु प्रिफेक्चर"
       }
     }
+  },
+  {
+    "date": "2026-12-19",
+    "category": "自然",
+    "title": "香川・四国水族館で、未年にちなんだ色鮮やかな生きもの展",
+    "summary": "「魚」と「羊」を合わせると「鮮」。香川県宇多津町の四国水族館では、2027年の未年にちなみ、ニシキテグリやヒオウギガイなど色鮮やかな6種を紹介します。色や模様が生きものの暮らしにどう役立つかも学べます。会期は12月18日から2027年1月24日までです。",
+    "source": "四国水族館",
+    "url": "https://www.shikoku-aquarium.jp/pressrelease/upload/2026/11/release_20261201.pdf",
+    "translations": {
+      "en": {
+        "category": "Nature",
+        "title": "Six colourful species welcome the Year of the Sheep at Shikoku Aquarium",
+        "summary": "The characters for fish (魚) and sheep (羊) form 鮮, meaning vivid. Inspired by this wordplay, Shikoku Aquarium in Utazu, Kagawa, presents six colourful species, including the mandarinfish and noble scallop, and explains how colours and patterns help them survive. The exhibition runs December 18 through January 24, 2027.",
+        "source": "Shikoku Aquarium"
+      },
+      "bn": {
+        "category": "প্রকৃতি",
+        "title": "শিকোকু অ্যাকোয়ারিয়ামে ভেড়ার বছরকে স্বাগত জানাচ্ছে ছয় রঙিন প্রজাতি",
+        "summary": "মাছ (魚) ও ভেড়ার (羊) চিহ্ন মিলে তৈরি হয় 鮮, যার অর্থ উজ্জ্বল। এই শব্দের খেলাকে কেন্দ্র করে কাগাওয়ার উতাজু শহরের শিকোকু অ্যাকোয়ারিয়ামে ম্যান্ডারিন মাছ ও নোবল স্ক্যালপসহ ছয়টি রঙিন প্রজাতি দেখানো হচ্ছে। তাদের রং ও নকশা কীভাবে বেঁচে থাকতে সাহায্য করে, তাও জানা যাবে। প্রদর্শনী ১৮ ডিসেম্বর থেকে ২০২৭ সালের ২৪ জানুয়ারি পর্যন্ত।",
+        "source": "শিকোকু অ্যাকোয়ারিয়াম"
+      },
+      "ne": {
+        "category": "प्रकृति",
+        "title": "भेडा वर्षको स्वागतमा शिकोकु एक्वेरियममा छ रङ्गीन प्रजाति",
+        "summary": "माछा (魚) र भेडा (羊) का चिह्न मिलेर ‘चम्किलो’ अर्थ दिने 鮮 बन्छ। यही शब्दखेलबाट प्रेरित भएर कागावाको उताजुस्थित शिकोकु एक्वेरियमले म्यान्डरिन माछा र नोबल स्क्यालपसहित छ रङ्गीन प्रजाति देखाउँदै छ। तिनका रङ र बुट्टाले बाँच्न कसरी सघाउँछन् भन्ने पनि प्रदर्शनीमा बुझ्न सकिन्छ। प्रदर्शनी डिसेम्बर १८ देखि सन् २०२७ को जनवरी २४ सम्म चल्छ।",
+        "source": "शिकोकु एक्वेरियम"
+      }
+    }
   }
 ]
