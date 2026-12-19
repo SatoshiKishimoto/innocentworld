@@ -474,5 +474,33 @@
         "source": "शिकोकु एक्वेरियम"
       }
     }
+  },
+  {
+    "date": "2026-12-20",
+    "category": "文化",
+    "title": "船橋の子ども美術館で、落ち枝に実る「光の実」",
+    "summary": "ふなばしアンデルセン公園の子ども美術館で12月19日、企画展「その先に、実る」が始まりました。アーティストユニット「デイジーバルーン」が、公園で拾った枝にバルーンで「光の実」を実らせます。会期は2027年3月7日までです。",
+    "source": "ふなばしアンデルセン公園 子ども美術館",
+    "url": "https://www.park-funabashi.or.jp/and/kodomo/exhibition.php?id=48",
+    "translations": {
+      "en": {
+        "category": "Culture",
+        "title": "Fruit of light grows on fallen branches at Funabashi’s children’s museum",
+        "summary": "The exhibition opened December 19 at the Children’s Art Museum in Funabashi H.C. Andersen Park. The artist duo Daisy Balloon turns balloons into fruit of light on fallen branches gathered in the park. The exhibition runs through March 7, 2027.",
+        "source": "Funabashi H.C. Andersen Park Children’s Art Museum"
+      },
+      "bn": {
+        "category": "সংস্কৃতি",
+        "title": "ফুনাবাশির শিশু শিল্প জাদুঘরে ঝরে পড়া ডালে ‘আলোর ফল’",
+        "summary": "ফুনাবাশি এইচ. সি. অ্যান্ডারসেন পার্কের শিশু শিল্প জাদুঘরে ১৯ ডিসেম্বর প্রদর্শনীটি শুরু হয়েছে। শিল্পী জুটি ডেইজি বেলুন পার্ক থেকে কুড়িয়ে আনা ডালে বেলুন দিয়ে ‘আলোর ফল’ ফুটিয়ে তুলেছে। প্রদর্শনী চলবে ২০২৭ সালের ৭ মার্চ পর্যন্ত।",
+        "source": "ফুনাবাশি এইচ. সি. অ্যান্ডারসেন পার্কের শিশু শিল্প জাদুঘর"
+      },
+      "ne": {
+        "category": "संस्कृति",
+        "title": "फुनाबासीको बाल कला सङ्ग्रहालयमा झरेका हाँगामा ‘उज्यालोका फल’",
+        "summary": "फुनाबासी एच. सी. एन्डरसन पार्कको बाल कला सङ्ग्रहालयमा डिसेम्बर १९ मा प्रदर्शनी सुरु भयो। कलाकार जोडी ‘डेजी बलुन’ले पार्कमा भेटिएका झरेका हाँगामा बेलुनबाट ‘उज्यालोका फल’ बनाएको छ। प्रदर्शनी सन् २०२७ को मार्च ७ सम्म चल्छ।",
+        "source": "फुनाबासी एच. सी. एन्डरसन पार्कको बाल कला सङ्ग्रहालय"
+      }
+    }
   }
 ]
