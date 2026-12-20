@@ -502,5 +502,33 @@
         "source": "फुनाबासी एच. सी. एन्डरसन पार्कको बाल कला सङ्ग्रहालय"
       }
     }
+  },
+  {
+    "date": "2026-12-21",
+    "category": "季節の風景",
+    "title": "伊豆・下田の爪木崎で、白い水仙が咲き始める",
+    "summary": "静岡県下田市の爪木崎で12月20日、下田温泉水仙まつりが始まりました。下田市観光協会によると、開幕時点では水仙が咲き始めたところです。開花が進むと、白い花と青い海の対比が楽しめます。まつりは2027年1月31日までです。",
+    "source": "下田市観光協会",
+    "url": "https://www.shimoda-city.info/post/20261210",
+    "translations": {
+      "en": {
+        "category": "Seasonal scenery",
+        "title": "White narcissus begins to bloom at Cape Tsumekizaki in Shimoda",
+        "summary": "The Shimoda Onsen Narcissus Festival began December 20 at Cape Tsumekizaki in Shizuoka. The Shimoda tourism association reported that the flowers were just starting to bloom on opening day. As more flowers open, their white petals will stand out against the blue sea. The festival runs through January 31, 2027.",
+        "source": "Shimoda Tourism Association"
+      },
+      "bn": {
+        "category": "ঋতুর দৃশ্য",
+        "title": "শিমোদার ৎসুমেকিজাকি অন্তরীপে সাদা নার্সিসাস ফুটতে শুরু করেছে",
+        "summary": "শিজুওকার শিমোদা শহরের ৎসুমেকিজাকি অন্তরীপে ২০ ডিসেম্বর শিমোদা ওনসেন নার্সিসাস উৎসব শুরু হয়েছে। শিমোদা পর্যটন সমিতি জানিয়েছে, উদ্বোধনের দিন ফুল সবে ফুটতে শুরু করেছিল। আরও ফুল ফুটলে নীল সমুদ্রের পাশে সাদা পাপড়িগুলো ফুটে উঠবে। উৎসব চলবে ২০২৭ সালের ৩১ জানুয়ারি পর্যন্ত।",
+        "source": "শিমোদা পর্যটন সমিতি"
+      },
+      "ne": {
+        "category": "मौसमी दृश्य",
+        "title": "शिमोदाको त्सुमेकिजाकीमा सेता नार्सिसस फुल्न थाले",
+        "summary": "शिजुओकाको शिमोदा सहरस्थित त्सुमेकिजाकीमा डिसेम्बर २० मा शिमोदा ओन्सेन नार्सिसस महोत्सव सुरु भयो। शिमोदा पर्यटन सङ्घका अनुसार उद्घाटनका दिन फूल भर्खर फुल्न थालेका थिए। थप फूल फुल्दै जाँदा नीलो समुद्रको पृष्ठभूमिमा सेता फूल झन् प्रस्ट देखिनेछन्। महोत्सव सन् २०२७ को जनवरी ३१ सम्म चल्छ।",
+        "source": "शिमोदा पर्यटन सङ्घ"
+      }
+    }
   }
 ]
