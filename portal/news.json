@@ -530,5 +530,33 @@
         "source": "शिमोदा पर्यटन सङ्घ"
       }
     }
+  },
+  {
+    "date": "2026-12-23",
+    "category": "自然",
+    "title": "札幌・旭山記念公園の冬の森に、シマエナガ2羽",
+    "summary": "札幌の旭山記念公園は12月22日、園内の「学びの森」でシマエナガ2羽が観察されたと伝えました。この日の野鳥情報には、シラカンバ林で見られたハチジョウツグミの記録も載っています。",
+    "source": "旭山記念公園",
+    "url": "https://www.sapporo-park.or.jp/asahiyama/?p=27139",
+    "translations": {
+      "en": {
+        "category": "Nature",
+        "title": "Two long-tailed tits spotted in a winter woodland in Sapporo",
+        "summary": "On December 22, Sapporo’s Asahiyama Memorial Park reported that two Shima-enaga, Hokkaido’s long-tailed tits, were spotted in its Learning Forest. The birdwatching report also records a Naumann’s thrush in a white birch grove.",
+        "source": "Asahiyama Memorial Park"
+      },
+      "bn": {
+        "category": "প্রকৃতি",
+        "title": "সাপ্পোরোর শীতের বনে দেখা মিলল দুটি লম্বা লেজের টিট পাখির",
+        "summary": "২২ ডিসেম্বর সাপ্পোরোর আসাহিয়ামা স্মৃতি উদ্যান জানিয়েছে, উদ্যানের ‘শেখার বন’-এ দুটি শিমা-এনাগা দেখা গেছে। এগুলো হোক্কাইদোর লম্বা লেজের টিট পাখি। ওই দিনের পাখি পর্যবেক্ষণ প্রতিবেদনে সাদা বার্চের বনে একটি নাউমানের থ্রাশ দেখার কথাও রয়েছে।",
+        "source": "আসাহিয়ামা স্মৃতি উদ্যান"
+      },
+      "ne": {
+        "category": "प्रकृति",
+        "title": "साप्पोरोको हिउँदे वनमा दुई लामो पुच्छरे टिट चरा देखिए",
+        "summary": "डिसेम्बर २२ मा साप्पोरोको आसाहियामा स्मृति उद्यानले आफ्नो ‘सिकाइ वन’मा दुई शिमा-एनागा देखिएको जनाएको छ। यी होक्काइदोका लामो पुच्छरे टिट चरा हुन्। त्यस दिनको अवलोकन विवरणमा सेता बर्चका रूख भएको वनमा नाउमान्स थ्रस देखिएको कुरा पनि छ।",
+        "source": "आसाहियामा स्मृति उद्यान"
+      }
+    }
   }
 ]
