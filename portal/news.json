@@ -558,5 +558,33 @@
         "source": "आसाहियामा स्मृति उद्यान"
       }
     }
+  },
+  {
+    "date": "2026-12-24",
+    "category": "季節の風景",
+    "title": "東京・昭和記念公園で、スノードロップが咲き始める",
+    "summary": "国営昭和記念公園は12月23日、花木園の園路沿いでスノードロップが咲き始めたと伝えました。小さな白い花が、冬の散歩道を彩ります。",
+    "source": "国営昭和記念公園",
+    "url": "https://www.showakinen-koen.jp/season/",
+    "translations": {
+      "en": {
+        "category": "Seasonal scenery",
+        "title": "Snowdrops begin to bloom at Showa Kinen Park in Tokyo",
+        "summary": "On December 23, Showa Kinen Park reported that snowdrops had begun to bloom beside a path in its Flower and Tree Garden. The small white flowers brighten the winter walkway.",
+        "source": "Showa Kinen Park"
+      },
+      "bn": {
+        "category": "ঋতুর দৃশ্য",
+        "title": "টোকিওর শোওয়া কিনেন পার্কে স্নোড্রপ ফুটতে শুরু করেছে",
+        "summary": "২৩ ডিসেম্বর শোওয়া কিনেন পার্ক জানিয়েছে, ফুল ও গাছের বাগানের হাঁটাপথের পাশে স্নোড্রপ ফুটতে শুরু করেছে। ছোট সাদা ফুলগুলো শীতের হাঁটাপথ সাজিয়ে তুলছে।",
+        "source": "শোওয়া কিনেন পার্ক"
+      },
+      "ne": {
+        "category": "मौसमी दृश्य",
+        "title": "टोकियोको शोवा किनेन पार्कमा स्नोड्रप फुल्न थाले",
+        "summary": "डिसेम्बर २३ मा शोवा किनेन पार्कले फूल र रूखहरूको बगैँचाको बाटोछेउमा स्नोड्रप फुल्न थालेको जनाएको छ। साना सेता फूलले हिउँदको पैदलमार्ग सजाएका छन्।",
+        "source": "शोवा किनेन पार्क"
+      }
+    }
   }
 ]
