@@ -586,5 +586,33 @@
         "source": "शोवा किनेन पार्क"
       }
     }
+  },
+  {
+    "date": "2026-12-26",
+    "category": "文化",
+    "title": "春日部の大凧が、東京スカイツリータウンへ",
+    "summary": "東京スカイツリータウンでは12月27日から2027年1月7日まで、埼玉県春日部市の大凧を地下3階の入口壁面に展示します。最大で縦約6メートル、横約4メートルの大凧が、新年を迎える館内を彩ります。",
+    "source": "東京スカイツリータウン",
+    "url": "https://www.tokyo-skytree.jp/datas/files/2026/11/27/774a56f9107092c2a3608734a725f7d40742c2b5.pdf#page=7",
+    "translations": {
+      "en": {
+        "category": "Culture",
+        "title": "Kasukabe’s giant kite comes to Tokyo Skytree Town",
+        "summary": "From December 27 through January 7, 2027, Tokyo Skytree Town will display a giant kite from Kasukabe, Saitama, on the entrance wall of its third basement level. Measuring up to about six metres tall and four metres wide, the kite will decorate the entrance for the New Year.",
+        "source": "Tokyo Skytree Town"
+      },
+      "bn": {
+        "category": "সংস্কৃতি",
+        "title": "টোকিও স্কাইট্রি টাউনে কাসুকাবের বিশাল ঘুড়ি",
+        "summary": "২৭ ডিসেম্বর থেকে ২০২৭ সালের ৭ জানুয়ারি পর্যন্ত টোকিও স্কাইট্রি টাউনের ভূগর্ভস্থ তৃতীয় তলার প্রবেশপথের দেয়ালে সাইতামার কাসুকাবে শহরের একটি বিশাল ঘুড়ি প্রদর্শিত হবে। প্রায় ছয় মিটার উঁচু ও চার মিটার চওড়া পর্যন্ত এই ঘুড়ি নববর্ষে প্রবেশপথ সাজাবে।",
+        "source": "টোকিও স্কাইট্রি টাউন"
+      },
+      "ne": {
+        "category": "संस्कृति",
+        "title": "कासुकाबेको विशाल चङ्गा टोकियो स्काइट्री टाउनमा",
+        "summary": "डिसेम्बर २७ देखि सन् २०२७ को जनवरी ७ सम्म टोकियो स्काइट्री टाउनको भूमिगत तेस्रो तलाको प्रवेशद्वारको भित्तामा साइतामाको कासुकाबे सहरको विशाल चङ्गा प्रदर्शनीमा राखिनेछ। करिब छ मिटर अग्लो र चार मिटर चौडासम्मको यो चङ्गाले नयाँ वर्षका लागि प्रवेशद्वार सजाउनेछ।",
+        "source": "टोकियो स्काइट्री टाउन"
+      }
+    }
   }
 ]
