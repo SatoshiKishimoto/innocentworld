@@ -614,5 +614,33 @@
         "source": "टोकियो स्काइट्री टाउन"
       }
     }
+  },
+  {
+    "date": "2026-12-27",
+    "category": "文化",
+    "title": "富山・宇奈月温泉を照らす、子どもたちの手作り行燈100個",
+    "summary": "富山県黒部市の宿「宇奈月温泉 やまのは」で12月26日、地元の子どもたちが手がけた100個の行燈が渡り廊下を照らす冬の企画が始まりました。黒部市歴史民俗資料館の協力で、温泉街の歴史も紹介します。開催は2027年2月28日までです。",
+    "source": "黒部・宇奈月温泉 やまのは",
+    "url": "https://yamanoha.orixhotelsandresorts.com/news/6332/",
+    "translations": {
+      "en": {
+        "category": "Culture",
+        "title": "100 lanterns made by local children light up Unazuki Onsen",
+        "summary": "A winter exhibition opened December 26 at Yamanoha in Kurobe, Toyama, where 100 lanterns made by local children light a connecting corridor. An exhibit developed with Kurobe’s history and folklore museum tells the story of the hot spring town. The event runs through February 28, 2027.",
+        "source": "Kurobe Unazuki Onsen Yamanoha"
+      },
+      "bn": {
+        "category": "সংস্কৃতি",
+        "title": "উনাজুকি ওনসেনে আলো ছড়াচ্ছে স্থানীয় শিশুদের তৈরি ১০০টি লণ্ঠন",
+        "summary": "তোয়ামার কুরোবে শহরের ইয়ামানোহা সরাইয়ে ২৬ ডিসেম্বর শীতকালীন প্রদর্শনী শুরু হয়েছে। স্থানীয় শিশুদের তৈরি ১০০টি লণ্ঠন ভবন দুটির সংযোগপথ আলোকিত করছে। কুরোবে শহরের ইতিহাস ও লোকসংস্কৃতি জাদুঘরের সহযোগিতায় উষ্ণ প্রস্রবণের শহরটির ইতিহাসও তুলে ধরা হয়েছে। আয়োজন চলবে ২০২৭ সালের ২৮ ফেব্রুয়ারি পর্যন্ত।",
+        "source": "কুরোবে উনাজুকি ওনসেন ইয়ামানোহা"
+      },
+      "ne": {
+        "category": "संस्कृति",
+        "title": "स्थानीय बालबालिकाले बनाएका १०० लालटिनले उज्यालियो उनाजुकी ओन्सेन",
+        "summary": "तोयामाको कुरोबे सहरस्थित यामानोहामा डिसेम्बर २६ मा हिउँदे प्रदर्शनी सुरु भयो। स्थानीय बालबालिकाले बनाएका १०० लालटिनले भवनहरू जोड्ने गल्ली उज्यालो बनाएका छन्। कुरोबेको इतिहास तथा लोकसंस्कृति सङ्ग्रहालयको सहयोगमा तातोपानीको यस सहरको इतिहास पनि देखाइएको छ। कार्यक्रम सन् २०२७ को फेब्रुअरी २८ सम्म चल्छ।",
+        "source": "कुरोबे उनाजुकी ओन्सेन यामानोहा"
+      }
+    }
   }
 ]
