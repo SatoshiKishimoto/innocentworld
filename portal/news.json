@@ -642,5 +642,33 @@
         "source": "कुरोबे उनाजुकी ओन्सेन यामानोहा"
       }
     }
+  },
+  {
+    "date": "2026-12-28",
+    "category": "文化",
+    "title": "東京・向島百花園で、春の七草を籠に仕立てる",
+    "summary": "東京の向島百花園では、大きな七草籠と地植えの春の七草を12月28日と2027年1月4日から7日に公開します。江戸時代に七草を籠に植えて年末の贈り物にした習わしを受け継ぎ、職員が育てた草を仕立てた「献上七草籠」も1月4日から7日に展示されます。",
+    "source": "東京都公園協会",
+    "url": "https://www.tokyo-park.or.jp/park/mukojima-hyakkaen/news/2026/2027_2026_12_21_2027_1_7.html",
+    "translations": {
+      "en": {
+        "category": "Culture",
+        "title": "Seven spring herbs in baskets at Tokyo’s Mukojima-Hyakkaen Garden",
+        "summary": "On December 28 and January 4–7, 2027, the garden displays a large basket of the seven spring herbs alongside herbs growing in the ground. Continuing an Edo-period custom of giving herbs in baskets at year’s end, staff grow and arrange the herbs for a ceremonial basket that will also be on display January 4–7.",
+        "source": "Tokyo Metropolitan Park Association"
+      },
+      "bn": {
+        "category": "সংস্কৃতি",
+        "title": "টোকিওর মুকোজিমা হিয়াক্কায়েন উদ্যানে ঝুড়িতে বসন্তের সাত শাক",
+        "summary": "২৮ ডিসেম্বর এবং ২০২৭ সালের ৪ থেকে ৭ জানুয়ারি উদ্যানে দেখা যাবে বসন্তের সাত শাকের বড় ঝুড়ি ও মাটিতে লাগানো সেই শাক। বছরের শেষে ঝুড়িতে শাক উপহার দেওয়ার এদো যুগের রীতি ধরে রেখে কর্মীরা নিজেরাই শাক ফলিয়ে একটি আনুষ্ঠানিক ঝুড়ি সাজান। সেটিও ৪ থেকে ৭ জানুয়ারি প্রদর্শিত হবে।",
+        "source": "টোকিও মহানগর উদ্যান সমিতি"
+      },
+      "ne": {
+        "category": "संस्कृति",
+        "title": "टोकियोको मुकोजिमा ह्याक्काएन उद्यानमा डालीमा सजाइएका वसन्तका सात साग",
+        "summary": "डिसेम्बर २८ र सन् २०२७ को जनवरी ४ देखि ७ सम्म उद्यानमा वसन्तका सात सागको ठूलो डाली र जमिनमा रोपिएका ती साग हेर्न पाइनेछ। वर्षको अन्त्यमा डालीमा साग उपहार दिने एदो कालको चलनलाई निरन्तरता दिँदै कर्मचारीले आफैँ साग उमारेर विशेष डाली सजाउँछन्। त्यो डाली पनि जनवरी ४ देखि ७ सम्म राखिनेछ।",
+        "source": "टोकियो महानगर उद्यान संघ"
+      }
+    }
   }
 ]
