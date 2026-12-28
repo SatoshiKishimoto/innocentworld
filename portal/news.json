@@ -670,5 +670,33 @@
         "source": "टोकियो महानगर उद्यान संघ"
       }
     }
+  },
+  {
+    "date": "2026-12-29",
+    "category": "季節の風景",
+    "title": "名古屋・徳川園で、わら囲いに包まれた冬牡丹",
+    "summary": "名古屋の徳川園では、2027年1月2日から2月14日まで冬牡丹を展示します。白や赤、黄、紫、ピンクなど20種類、70鉢の冬牡丹が、わら囲いに包まれて園内を彩ります。",
+    "source": "徳川園",
+    "url": "https://www.tokugawaen.aichi.jp/event/20261213/index.html",
+    "translations": {
+      "en": {
+        "category": "Seasonal scenery",
+        "title": "Winter peonies under straw shelters at Nagoya’s Tokugawaen Garden",
+        "summary": "Tokugawaen Garden in Nagoya will display winter peonies from January 2 to February 14, 2027. Seventy pots of peonies in 20 varieties, with flowers in white, red, yellow, purple and pink, will be displayed under straw shelters throughout the garden.",
+        "source": "Tokugawaen Garden"
+      },
+      "bn": {
+        "category": "ঋতুর দৃশ্য",
+        "title": "নাগোয়ার তোকুগাওয়ায়েন বাগানে খড়ের ছাউনির নিচে শীতের পিওনি",
+        "summary": "নাগোয়ার তোকুগাওয়ায়েন বাগানে ২০২৭ সালের ২ জানুয়ারি থেকে ১৪ ফেব্রুয়ারি পর্যন্ত শীতের পিওনি প্রদর্শন করা হবে। বাগানের নানা জায়গায় খড়ের ছাউনির নিচে থাকবে ২০ জাতের পিওনির ৭০টি টব। ফুলের রঙের মধ্যে রয়েছে সাদা, লাল, হলুদ, বেগুনি ও গোলাপি।",
+        "source": "তোকুগাওয়ায়েন বাগান"
+      },
+      "ne": {
+        "category": "मौसमी दृश्य",
+        "title": "नागोयाको तोकुगावाएन बगैँचामा परालको छानोमुनि हिउँदे पियोनी",
+        "summary": "नागोयाको तोकुगावाएन बगैँचामा सन् २०२७ को जनवरी २ देखि फेब्रुअरी १४ सम्म हिउँदे पियोनीको प्रदर्शनी हुनेछ। बगैँचाका विभिन्न ठाउँमा परालका छानामुनि २० जातका पियोनीका ७० वटा गमला राखिनेछन्। फूलहरू सेतो, रातो, पहेँलो, बैजनी र गुलाबी लगायतका रङमा हुनेछन्।",
+        "source": "तोकुगावाएन बगैँचा"
+      }
+    }
   }
 ]
