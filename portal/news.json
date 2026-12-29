@@ -698,5 +698,33 @@
         "source": "तोकुगावाएन बगैँचा"
       }
     }
+  },
+  {
+    "date": "2026-12-30",
+    "category": "文化",
+    "title": "良い初夢を願う宝船絵、江戸東京たてもの園で",
+    "summary": "東京・小金井の江戸東京たてもの園では、2027年1月2日と3日に宝船絵を配ります。枕の下に敷いて眠ると良い初夢が見られるとされる縁起物です。各日なくなり次第終了で、園内では昔ながらの羽根つきも楽しめます。",
+    "source": "江戸東京たてもの園",
+    "url": "https://www.tatemonoen.jp/event/page/2027_newyear.php",
+    "translations": {
+      "en": {
+        "category": "Culture",
+        "title": "Treasure ship prints for good New Year dreams at Tokyo’s open-air museum",
+        "summary": "The Edo-Tokyo Open Air Architectural Museum in Koganei will give out treasure ship prints on January 2 and 3, 2027. Traditionally, placing one under your pillow is said to bring a good first dream of the year. Prints are available while supplies last each day, and visitors can also try the traditional shuttlecock game hanetsuki.",
+        "source": "Edo-Tokyo Open Air Architectural Museum"
+      },
+      "bn": {
+        "category": "সংস্কৃতি",
+        "title": "নববর্ষের শুভ স্বপ্নের আশায় এদো-টোকিও জাদুঘরে ধনভরা জাহাজের ছবি",
+        "summary": "টোকিওর কোগানেইতে এদো-টোকিও মুক্তাঙ্গন স্থাপত্য জাদুঘর ২০২৭ সালের ২ ও ৩ জানুয়ারি ধনভরা জাহাজের ছাপা ছবি বিতরণ করবে। প্রচলিত বিশ্বাস অনুযায়ী, ছবিটি বালিশের নিচে রেখে ঘুমালে বছরের প্রথম স্বপ্নটি ভালো হয়। প্রতিদিন মজুত থাকা পর্যন্ত ছবি দেওয়া হবে। দর্শনার্থীরা ঐতিহ্যবাহী হানেতসুকি খেলাও খেলতে পারবেন।",
+        "source": "এদো-টোকিও মুক্তাঙ্গন স্থাপত্য জাদুঘর"
+      },
+      "ne": {
+        "category": "संस्कृति",
+        "title": "नयाँ वर्षको शुभ सपनाका लागि एदो–टोकियो सङ्ग्रहालयमा खजानाले भरिएको जहाजको चित्र",
+        "summary": "टोकियोको कोगानेइस्थित एदो–टोकियो खुला वास्तुकला सङ्ग्रहालयले सन् २०२७ को जनवरी २ र ३ मा खजानाले भरिएको जहाजका छापिएका चित्र बाँड्नेछ। सिरानीमुनि यो चित्र राखेर सुत्दा वर्षको पहिलो सपना राम्रो हुन्छ भन्ने परम्परागत मान्यता छ। हरेक दिन चित्र सकिएसम्म वितरण गरिनेछ। आगन्तुकले परम्परागत हानेत्सुकी खेल पनि खेल्न सक्नेछन्।",
+        "source": "एदो–टोकियो खुला वास्तुकला सङ्ग्रहालय"
+      }
+    }
   }
 ]
