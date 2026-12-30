@@ -726,5 +726,33 @@
         "source": "एदो–टोकियो खुला वास्तुकला सङ्ग्रहालय"
       }
     }
+  },
+  {
+    "date": "2026-12-31",
+    "category": "自然",
+    "title": "新年の夜明け前に、しぶんぎ座流星群",
+    "summary": "国立天文台によると、しぶんぎ座流星群の見頃は2027年1月4日の未明です。東京付近では空が明るくなる直前の午前5時頃が観察しやすく、空の暗い場所では1時間に15〜20個ほどの流星が見えると予想されています。",
+    "source": "国立天文台",
+    "url": "https://www.nao.ac.jp/astro/sky/2027/01-topics03.html",
+    "translations": {
+      "en": {
+        "category": "Nature",
+        "title": "Quadrantid meteors before dawn in the new year",
+        "summary": "The National Astronomical Observatory of Japan expects the Quadrantid meteor shower to be best viewed before dawn on January 4, 2027. Near Tokyo, the best time is around 5 a.m., just before the sky starts to brighten. Under dark skies, observers may see about 15 to 20 meteors per hour.",
+        "source": "National Astronomical Observatory of Japan"
+      },
+      "bn": {
+        "category": "প্রকৃতি",
+        "title": "নতুন বছরের ভোরের আগে কোয়াড্রান্টিড উল্কাবৃষ্টি",
+        "summary": "জাপানের জাতীয় জ্যোতির্বিজ্ঞান পর্যবেক্ষণাগারের মতে, ২০২৭ সালের ৪ জানুয়ারি ভোরের আগে কোয়াড্রান্টিড উল্কাবৃষ্টি দেখার সবচেয়ে ভালো সময়। টোকিওর আশপাশে আকাশ ফর্সা হওয়ার ঠিক আগে, ভোর ৫টার দিকে, দেখার সম্ভাবনা সবচেয়ে বেশি। অন্ধকার আকাশে ঘণ্টায় প্রায় ১৫ থেকে ২০টি উল্কা দেখা যেতে পারে।",
+        "source": "জাপানের জাতীয় জ্যোতির্বিজ্ঞান পর্যবেক্ষণাগার"
+      },
+      "ne": {
+        "category": "प्रकृति",
+        "title": "नयाँ वर्षको बिहानीअघि क्वाड्रान्टिड उल्कावर्षा",
+        "summary": "जापानको राष्ट्रिय खगोलीय वेधशालाका अनुसार सन् २०२७ को जनवरी ४ मा उज्यालो हुनुअघि क्वाड्रान्टिड उल्कावर्षा हेर्न सबैभन्दा उपयुक्त हुनेछ। टोकियो वरपर आकाश उज्यालिन थाल्नुभन्दा ठीक अघि, बिहान ५ बजेतिर, हेर्ने राम्रो समय हो। आकाश अँध्यारो भएको ठाउँमा प्रतिघण्टा करिब १५ देखि २० वटा उल्का देखिन सक्छन्।",
+        "source": "जापानको राष्ट्रिय खगोलीय वेधशाला"
+      }
+    }
   }
 ]
