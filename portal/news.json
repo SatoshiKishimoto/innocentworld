@@ -754,5 +754,33 @@
         "source": "जापानको राष्ट्रिय खगोलीय वेधशाला"
       }
     }
+  },
+  {
+    "date": "2027-01-01",
+    "category": "季節の風景",
+    "title": "横浜中華街の冬の夜を彩る、赤い提灯と龍のランタン",
+    "summary": "横浜中華街では、春節に向けた「春節燈花」が開催中です。中華街大通りと上海路には龍をかたどったランタンが飾られ、朝陽門から山下公園へ続く道も、中国結びをあしらった灯りで彩られます。点灯は午後4時から午後11時までです。",
+    "source": "横浜中華街公式サイト",
+    "url": "https://www.chinatown.or.jp/event/event/shunsetsutouka2027/",
+    "translations": {
+      "en": {
+        "category": "Seasonal scenery",
+        "title": "Red lanterns and glowing dragons light up winter nights in Yokohama Chinatown",
+        "summary": "Yokohama Chinatown is lighting up for the Lunar New Year. Dragon-shaped lanterns hang over Chinatown’s main street and Shanghai Road, while lights adorned with Chinese knots line the route from Choyomon Gate to Yamashita Park. The lights are on from 4 to 11 p.m.",
+        "source": "Official Yokohama Chinatown website"
+      },
+      "bn": {
+        "category": "ঋতুর দৃশ্য",
+        "title": "ইয়োকোহামার চায়নাটাউনের শীতের রাত সাজাচ্ছে লাল লণ্ঠন ও আলোকিত ড্রাগন",
+        "summary": "চন্দ্র নববর্ষ উপলক্ষে ইয়োকোহামার চায়নাটাউনে চলছে আলোকসজ্জা। চায়নাটাউনের প্রধান সড়ক ও সাংহাই রোডে ঝুলছে ড্রাগনের আকৃতির লণ্ঠন। চোয়োমোন গেট থেকে ইয়ামাশিতা পার্ক পর্যন্ত পথ সাজানো হয়েছে চীনা গিঁটের নকশাযুক্ত আলো দিয়ে। বিকেল ৪টা থেকে রাত ১১টা পর্যন্ত আলো জ্বলে।",
+        "source": "ইয়োকোহামা চায়নাটাউনের আনুষ্ঠানিক ওয়েবসাইট"
+      },
+      "ne": {
+        "category": "मौसमी दृश्य",
+        "title": "योकोहामाको चाइनाटाउनको हिउँदे रात सजाउँदै राता लालटिन र उज्याला ड्र्यागन",
+        "summary": "चन्द्र नयाँ वर्षको स्वागतमा योकोहामाको चाइनाटाउनमा झिलिमिली बत्ती बालिएका छन्। चाइनाटाउनको मुख्य सडक र साङ्घाई रोडमा ड्र्यागन आकारका लालटिन झुन्ड्याइएका छन्। चोयोमोन द्वारदेखि यामाशिता पार्कसम्मको बाटो चिनियाँ शैलीका सजावटी गाँठासहितका बत्तीले सजाइएको छ। बत्ती अपराह्न ४ बजेदेखि राति ११ बजेसम्म बल्छन्।",
+        "source": "योकोहामा चाइनाटाउनको आधिकारिक वेबसाइट"
+      }
+    }
   }
 ]
