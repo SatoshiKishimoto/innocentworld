@@ -782,5 +782,33 @@
         "source": "योकोहामा चाइनाटाउनको आधिकारिक वेबसाइट"
       }
     }
+  },
+  {
+    "date": "2027-01-02",
+    "category": "文化",
+    "title": "蛍の光跡をフィルムに、東京都写真美術館の日中写真・映像展",
+    "summary": "東京都写真美術館の「デュエット――アジアン・コンテンポラリー」では、日本と中国の作家6人の写真や映像を紹介しています。ジャン・ポンイーの作品には、蛍が放つ光の軌跡がカメラを使わずフィルムに記録されています。会期は2027年1月17日までで、1月2日・3日は観覧無料です。",
+    "source": "東京都写真美術館",
+    "url": "https://topmuseum.jp/exhibition/5421/",
+    "translations": {
+      "en": {
+        "category": "Culture",
+        "title": "Firefly trails on film at a Japanese and Chinese photography exhibition in Tokyo",
+        "summary": "The Tokyo Photographic Art Museum’s Duet exhibition presents photography and moving-image works by six artists from Japan and China. In Jiang Pengyi’s work, the light trails of fireflies are recorded directly on film without a camera. The exhibition runs through January 17, 2027, with free admission on January 2 and 3.",
+        "source": "Tokyo Photographic Art Museum"
+      },
+      "bn": {
+        "category": "সংস্কৃতি",
+        "title": "টোকিওর জাপান–চীন আলোকচিত্র প্রদর্শনীতে ফিল্মে ধরা জোনাকির আলোর রেখা",
+        "summary": "টোকিও আলোকচিত্র শিল্প জাদুঘরের ‘ডুয়েট’ প্রদর্শনীতে জাপান ও চীনের ছয়জন শিল্পীর আলোকচিত্র ও চলমান চিত্রকর্ম রয়েছে। জিয়াং পেংইয়ির কাজে ক্যামেরা ছাড়াই সরাসরি ফিল্মে ধরা হয়েছে জোনাকির আলোর রেখা। প্রদর্শনী চলবে ২০২৭ সালের ১৭ জানুয়ারি পর্যন্ত। ২ ও ৩ জানুয়ারি বিনা মূল্যে দেখা যাবে।",
+        "source": "টোকিও আলোকচিত্র শিল্প জাদুঘর"
+      },
+      "ne": {
+        "category": "संस्कृति",
+        "title": "टोकियोको जापान–चीन फोटोग्राफी प्रदर्शनीमा फिल्ममा कैद जुनकिरीको उज्यालो",
+        "summary": "टोकियो फोटोग्राफिक आर्ट म्युजियमको ‘डुएट’ प्रदर्शनीमा जापान र चीनका छ जना कलाकारका तस्बिर र चलायमान दृश्यका कृति राखिएका छन्। जियाङ पेङयीको कृतिमा क्यामेरा प्रयोग नगरी जुनकिरीको प्रकाशको बाटो सिधै फिल्ममा कैद गरिएको छ। प्रदर्शनी सन् २०२७ को जनवरी १७ सम्म चल्छ। जनवरी २ र ३ मा प्रवेश निःशुल्क छ।",
+        "source": "टोकियो फोटोग्राफिक आर्ट म्युजियम"
+      }
+    }
   }
 ]
